@@ -105,3 +105,7 @@ Verbindlich fuer alle Agenten (Vibe, Claude, Codex, Gemini) in Org-Kontexten
 8. Uebersicht/Rang: `TASKRC=~/.local/state/vitalos-org/taskrc \
    ~/.org/venv/bin/python ~/aos/bin/aos door plan quadrants --json`
    (Eisenhower-Sicht Q1–Q4).
+
+## Optionaler Clarity-Modus (2026-11-28)
+
+[CLARITY-SWITCH.md](CLARITY-SWITCH.md) beschreibt das optionale JournalV2-Feature, Originaltext-/Retry-Persistenz und den separaten Tracker-Opt-in. Der private Standardaufruf bleibt strukturiert; Produkt-Observe aktiviert Clarity in der Meta-Shell. Keine zweite View im Meta-Repo kopieren. Gesamtbericht: ~/vitalos/docs/ARBEITSSTAND-2026-11-28.md.

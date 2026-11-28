@@ -76,3 +76,7 @@
 
 - [ ] Composer-Zuklapp Wiring in `JournalForm.jsx` erst nach CEO/CTO-Freigabe + Gerätetest (`composerCollapse.js` Vertrag); nicht vorziehen.
 - [x] 2026-11-10: Org-Task eeb9d722 smartLogErrorText fail-closed umgesetzt (`40c1fdc`).
+
+## Clarity Switch — Folgearbeiten 2026-11-28
+
+- [ ] Angemeldete Clarity-Abnahme im Produkt-Observe auf vitalos-prod.web.app: Spiegelung, Korrektur, Vertiefung, Journal-only vs. Tracker-Opt-in, Retry, Reload, Kontowechsel und Moduswechsel. Der Standalone-Standard hat claritySwitch=false; dort nicht irrtümlich einen aktivierten Produktmodus voraussetzen. Prüfplan: CLARITY-SWITCH.md.
