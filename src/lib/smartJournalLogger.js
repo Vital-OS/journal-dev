@@ -14,10 +14,10 @@ export async function getSmartLogQuota(expectedUid) {
   return data;
 }
 
-export async function analyzeSmartJournal({ text, date, habits = [], tags = [], requestId, expectedUid }) {
+export async function analyzeSmartJournal({ text, date, habits = [], tags = [], requestId, expectedUid, framework }) {
   if (!expectedUid || auth?.currentUser?.uid !== expectedUid) throw new Error("smart_account_changed");
   const request_id = requestId || newSmartRequestId();
   const call = httpsCallable(getFunctions(app, "europe-west1"), "analyzeSmartLog");
-  const { data } = await call({ request_id, text: String(text), date, habits: habits.map(({ name }) => ({ name })), tags, expected_uid: expectedUid });
+  const { data } = await call({ ...(framework ? { framework } : {}), request_id, text: String(text), date, habits: habits.map(({ name }) => ({ name })), tags, expected_uid: expectedUid });
   return validateSmartAnalysis(data);
 }

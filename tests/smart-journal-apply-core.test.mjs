@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   createSmartJournalApplier,
+  clarityJournalOnly,
   mergeSmartNutritionLog,
   smartAnalysisForRetry,
   smartPendingPlannerIndexes,
@@ -297,4 +298,30 @@ test('future journal dates cannot mark habits done or start partial writes', asy
   const apply = createSmartJournalApplier({ today: () => '2026-11-04', saveJournal: async () => { writes++; }, recordHabit: async () => { writes++; } });
   await assert.rejects(apply({ date: '2026-11-05', analysis: analysis({ meals: [], water_ml: 0 }), habits: [{ uuid: 'a', name: 'Meditieren' }] }), /smart_future_habit_not_allowed/);
   assert.equal(writes, 0);
+});
+
+test('Clarity reflection survives saving and retry without creating inferred actions', async () => {
+  const clarity = { truth: 'Eine Bewertung ist noch kein Fakt.', light: 'Traurigkeit wurde genannt.', way: 'Vorschlag: eine Beobachtung aufschreiben.', question: 'Was hast du tatsächlich beobachtet?' };
+  const data = analysis({ clarity, meals: [], habits_done: [], water_ml: 0 });
+  assert.deepEqual(validateSmartAnalysis(data).clarity, clarity);
+  assert.throws(() => validateSmartAnalysis({ ...data, clarity: { ...clarity, extra: 'x' } }), /unknown_field/);
+  assert.throws(() => validateSmartAnalysis({ ...data, clarity: { ...clarity, way: 'x'.repeat(501) } }), /invalid/);
+  const statuses = [];
+  const apply = createSmartJournalApplier({ saveJournal: async () => {}, updateJournal: async () => {}, updateStatus: async (...args) => statuses.push(args.at(-1)), now: () => '2026-11-28T12:00:00Z', today: () => '2026-11-28' });
+  const result = await apply({ date: '2026-11-28', analysis: data });
+  assert.deepEqual(result.clarity, clarity);
+  assert.equal(result.planner, 0);
+  assert.equal(result.fitness, 0);
+  assert.deepEqual(result.planner_suggestions, []);
+  assert.ok(statuses.some(status => status.applied?.clarity?.way === clarity.way));
+});
+
+test('Clarity journals only until the user opts into tracker writes', () => {
+  const data = analysis({ clarity: { truth: 'Text', light: '', way: 'Vorschlag', question: '' }, planner_tasks: [{ title: 'Prüfen', date: null, time: null, notes: '' }] });
+  const only = validateSmartAnalysis(clarityJournalOnly(data));
+  assert.equal(only.original_text, data.original_text);
+  assert.deepEqual(only.clarity, data.clarity);
+  for (const key of ['meals', 'habits_done', 'fitness_sessions', 'relax_sessions', 'planner_tasks']) assert.deepEqual(only[key], []);
+  assert.equal(only.water_ml, 0);
+  assert.equal(data.meals.length, 1);
 });

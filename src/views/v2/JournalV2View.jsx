@@ -1,3 +1,5 @@
+import { clarityJournalOnly } from "../../lib/smartJournalApplyCore.js";
+import ClarityReflection from "./ClarityReflection.jsx";
 // JournalV2View — Journal v2 im Design "Raster" (Schweizer Logbuch).
 // Erreichbar über den Hash #v2 bzw. #v2/<yyyy-mm-dd|today> (siehe main.jsx).
 // Nutzt dieselben Datenquellen wie die v1-Timeline (@journal-db), schreibt
@@ -75,7 +77,7 @@ const tagTokenRe = (tag) => new RegExp(`(?:^|\\s)\\+${tag}\\b`, "gi");
 const FIT_KUERZEL_RE = /(^|\s)\/fit\b/g;
 const expandFitKuerzel = (text) => String(text || "").replace(FIT_KUERZEL_RE, (_, ws) => `${ws}+fitness`);
 
-export default function JournalV2View({ date, onDateChange, user, mode = "tag", onModeChange = () => {}, onNavigateJournal, onStartVoice, startSmart = false, allowSmartLogging = !IS_STORE_BUILD, onSetHabitCompletion }) {
+export default function JournalV2View({ date, onDateChange, user, mode = "tag", onModeChange = () => {}, onNavigateJournal, onStartVoice, startSmart = false, allowSmartLogging = !IS_STORE_BUILD, claritySwitch = false, onSetHabitCompletion }) {
   const qc = useQueryClient();
   // Vollbild: Seitenhintergrund + Statusleiste papierfarben, solange v2 offen ist
   useEffect(() => {
@@ -108,6 +110,7 @@ export default function JournalV2View({ date, onDateChange, user, mode = "tag", 
   const [editablePlannerIndexes, setEditablePlannerIndexes] = useState([]);
   const [resumeDate, setResumeDate] = useState(null);
   const [smartMsg, setSmartMsg] = useState("");
+  const [includeTrackers, setIncludeTrackers] = useState(false);
   const [busy, setBusy] = useState(false);
   const day = parseISO(date);
   const uid = user?.uid ?? null;
@@ -130,7 +133,7 @@ export default function JournalV2View({ date, onDateChange, user, mode = "tag", 
   }, [uid]);
   // Eingabe-Entwurf (Journal/Smart Logger) übersteht Reload und Absturz; nach dem Speichern wird er geleert
   const [draft, setDraft] = usePersistedText(`${uid}:jv2:compose`);
-  const smartRequestKey = smartLogRequestKey(uid || "anonymous", date);
+  const smartRequestKey = smartLogRequestKey(uid || "anonymous", date) + (claritySwitch ? ":clarity-switch-v1" : "");
   const [smartRequestId, setSmartRequestId] = useState(() => readSmartLogRequestId(browserStorage(), smartRequestKey));
   useEffect(() => {
     setSmartRequestId(readSmartLogRequestId(browserStorage(), smartRequestKey));
@@ -286,8 +289,10 @@ export default function JournalV2View({ date, onDateChange, user, mode = "tag", 
     setSmartMsg("");
     try {
       const { tags } = extractTags(draft);
-      const result = await analyzeSmartJournal({ text: draft, date, habits: allHabits, tags, requestId, expectedUid: uid });
+      const result = await analyzeSmartJournal({ text: draft, date, habits: allHabits, tags, requestId, expectedUid: uid, ...(claritySwitch ? { framework: "clarity-switch-v1" } : {}) });
       if (account.current.generation !== generation) return;
+      if (claritySwitch && !result.clarity) throw new Error("Clarity Switch ist serverseitig noch nicht verfügbar.");
+      setIncludeTrackers(false);
       setAnalysis(result);
       setPreviewGeneration(generation);
       setAnalysisDate(date);
@@ -345,7 +350,7 @@ export default function JournalV2View({ date, onDateChange, user, mode = "tag", 
     setSmartMsg("");
     try {
       const applyDate = resumeDate || analysisDate || date;
-      const res = await applySmartAnalysis({ date: applyDate, analysis, habits: allHabits });
+      const res = await applySmartAnalysis({ date: applyDate, analysis: claritySwitch && !includeTrackers && !retryLocked ? clarityJournalOnly(analysis) : analysis, habits: allHabits });
       if (account.current.generation !== generation) return;
       const pending = res.planner_pending || [];
       setPlannerPending(pending);
@@ -510,7 +515,7 @@ export default function JournalV2View({ date, onDateChange, user, mode = "tag", 
             </div>
           </div>
         )}
-        {mode === "woche" && <WeekView day={day} entries={range.data || []} habits={habitList} events={eventsByDate} onPick={pick} />}
+        {mode === "woche" && <WeekView showDeposits={!claritySwitch} day={day} entries={range.data || []} habits={habitList} events={eventsByDate} onPick={pick} />}
         {mode === "habits" && uid && <HabitsView date={date} today={db.localToday()} habits={habits.data || []} onToggle={toggleHabit} onAdd={addNew} onUpdate={editHabit} onArchive={archive} onRestore={restore} pending={habitPending} loading={habits.isPending} error={habits.isError && !habits.data ? "Habits konnten nicht geladen werden." : ""} onRetry={() => { habitMutation.reset(); habits.refetch(); }} />}
         {mode === "jahr" && <YearView day={day} entries={range.data || []} onPick={pick} onPickMonth={(d) => { onDateChange(d); onModeChange("monat"); }} />}
         {mode === "monat" && <MonthView day={day} entries={range.data || []} habits={habitList} events={eventsByDate} onPick={pick} />}
@@ -583,7 +588,8 @@ export default function JournalV2View({ date, onDateChange, user, mode = "tag", 
         {list.map((e) => {
           const { title, body } = splitEntry(e.text);
           const tags = e.tags || [];
-          const dailyDeposits = IS_STORE_BUILD ? null : e.smartLog?.applied?.daily_deposits;
+          const clarity = e.smartLog?.applied?.clarity;
+          const dailyDeposits = claritySwitch ? null : e.smartLog?.applied?.daily_deposits;
           const savedDepositCount = dailyDeposits ? DAILY_DEPOSITS.filter(([key]) => String(dailyDeposits[key] || "").trim()).length : 0;
           return (
             <div key={e.id} className={`jv2-entry${tags.includes("offen") ? " open" : ""}`}>
@@ -609,6 +615,7 @@ export default function JournalV2View({ date, onDateChange, user, mode = "tag", 
                   <div className="jv2-body">
                     {title && <h3>{title}</h3>}
                     {body && <p>{body}</p>}
+                    {clarity && <ClarityReflection value={clarity} readOnly />}
                     {dailyDeposits && <div className="jv2-deposits-wrap">
                       <div className="jv2-deposit-summary"><b>Tages-Deposits · {savedDepositCount}/4</b><button type="button" className="jv2-link" onClick={() => setDepositEdit({ id: e.id, values: Object.fromEntries(DAILY_DEPOSITS.map(([key]) => [key, String(dailyDeposits[key] || "")])) })}>{depositEdit?.id === e.id ? "Schließen" : "Bearbeiten"}</button></div>
                       {depositEdit?.id === e.id ? <div className="jv2-deposit-editor" role="group" aria-label="Tages-Deposits bearbeiten">{DAILY_DEPOSITS.map(([key, label]) => <label className="jv2-deposit-input" key={`edit-${e.id}-${key}`}><b>{label}</b><textarea rows={2} maxLength={500} aria-label={`${label}-Deposit`} value={depositEdit.values[key] || ""} placeholder={DAILY_DEPOSIT_PROMPTS[key]} onChange={(event) => setDepositEdit((current) => ({ ...current, values: { ...current.values, [key]: event.target.value }, error: "" }))} /></label>)}{depositEdit.error && <div className="jv2-eerr" role="alert">{depositEdit.error}</div>}<div className="jv2-deposit-actions"><button type="button" onClick={saveDailyDepositEdit} disabled={depositSaving}>{depositSaving ? "Speichere …" : "Speichern"}</button><button type="button" className="ghost" onClick={() => setDepositEdit(null)} disabled={depositSaving}>Abbrechen</button></div></div>
@@ -629,16 +636,21 @@ export default function JournalV2View({ date, onDateChange, user, mode = "tag", 
 
         {smart && analysis && previewGeneration === account.current.generation && (
           <div className="jv2-smart" aria-label="Vorschau der Analyse">
-            <h4>Vorschau · vor dem Speichern korrigieren</h4>
+            <h4>{claritySwitch ? "Strike From Clarity" : "Vorschau · vor dem Speichern korrigieren"}</h4>
             <p className="jv2-sline"><b>Original · {analysisDate || date}</b>{analysis.original_text}</p>
             {retryLocked && <p className="jv2-smart-disclosure">Die Übernahme wurde bereits begonnen. Ändere Tracker-Einträge direkt im jeweiligen Tracker; offene Kalenderangaben kannst du hier ergänzen.</p>}
+            {claritySwitch && analysis.clarity && <ClarityReflection value={analysis.clarity} readOnly={retryLocked}
+              onChange={(field, value) => editAnalysis({ clarity: { ...analysis.clarity, [field]: value } })}
+              onExplore={() => { changeDraft(`${analysis.original_text}\n\nClarity-Frage: ${analysis.clarity.question}\nMeine Antwort: `); setAnalysis(null); setAnalysisDate(null); inputRef.current?.focus(); }} />}
+            {claritySwitch && <label className="jv2-clarity-trackers"><input type="checkbox" checked={retryLocked || includeTrackers} disabled={retryLocked} onChange={event => setIncludeTrackers(event.target.checked)} /> Tracker-Einträge zusätzlich übernehmen</label>}
+            <details open={!claritySwitch} className="jv2-tracker-review"><summary>Erkannte Tracker-Einträge prüfen</summary>
             <fieldset className="jv2-smart-locked-group" disabled={retryLocked}>
             <legend className="jv2-visually-hidden">Tracker-Vorschläge</legend>
-            {analysis.journal_entry && <label className="jv2-smart-field"><b>Journal-Zusammenfassung</b><textarea rows={2} value={analysis.journal_entry} onChange={(event) => editAnalysis({ journal_entry: event.target.value })} /></label>}
-            <div className="jv2-deposit-editor" role="group" aria-label="Tages-Deposits prüfen und ergänzen">
+            {!claritySwitch && analysis.journal_entry && <label className="jv2-smart-field"><b>Journal-Zusammenfassung</b><textarea rows={2} value={analysis.journal_entry} onChange={(event) => editAnalysis({ journal_entry: event.target.value })} /></label>}
+            {!claritySwitch && <div className="jv2-deposit-editor" role="group" aria-label="Tages-Deposits prüfen und ergänzen">
               <div className="jv2-deposit-heading"><b>Deine Tages-Deposits</b><small>Aus deinem Freitext erkannt. Leere Felder kannst du ergänzen; nichts wird dazugedichtet.</small></div>
               {DAILY_DEPOSITS.map(([key, label]) => <label className="jv2-deposit-input" key={`${analysis.request_id}-${key}`}><b>{label}</b><textarea rows={2} maxLength={500} aria-label={`${label}-Deposit`} value={analysis.daily_deposits?.[key] || ""} placeholder={DAILY_DEPOSIT_PROMPTS[key]} onChange={(event) => editDailyDeposit(key, event.target.value)} /></label>)}
-            </div>
+            </div>}
             {analysis.meals.map((m, i) => <fieldset className="jv2-smart-meal" key={`${analysis.request_id}-meal-${i}`}>
               <legend>Mahlzeit {i + 1}</legend>
               <label>Art<select value={m.type} onChange={(event) => editMeal(i, { type: event.target.value })}>{[["breakfast", "Frühstück"], ["lunch", "Mittagessen"], ["dinner", "Abendessen"], ["snack", "Snack"]].map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
@@ -659,8 +671,9 @@ export default function JournalV2View({ date, onDateChange, user, mode = "tag", 
               return <div className="jv2-smart-habit" key={`${analysis.request_id}-habit-${i}`}><label><b>Habit</b><input value={h.name} onChange={(event) => editAnalysisHabit(i, { name: event.target.value })} />{matches !== 1 && <small>{matches ? "Mehrere Habits heißen so — bitte eindeutig benennen oder manuell erfassen." : "Unbekannt — wird nur bei eindeutigem vorhandenem Habit übernommen."}</small>}</label><label><b>Beleg</b><input value={h.evidence} onChange={(event) => editAnalysisHabit(i, { evidence: event.target.value })} /></label><button type="button" className="jv2-smart-remove" onClick={() => editAnalysis({ habits_done: analysis.habits_done.filter((_, index) => index !== i) })}>Entfernen</button></div>;
             })}
             </fieldset>
+            </details>
             <div className="jv2-sact">
-              <button type="button" onClick={applyAnalysis} disabled={busy}>Übernehmen</button>
+              <button type="button" onClick={applyAnalysis} disabled={busy}>{claritySwitch && !includeTrackers && !retryLocked ? "Im Journal festhalten" : "Übernehmen"}</button>
               <button type="button" className="ghost" onClick={() => { setAnalysis(null); setAnalysisDate(null); setPlannerPending([]); setRetryLocked(false); setEditablePlannerIndexes([]); setResumeDate(null); }}>Schließen</button>
             </div>
           </div>
@@ -676,15 +689,16 @@ export default function JournalV2View({ date, onDateChange, user, mode = "tag", 
             <button key={tag} type="button" aria-pressed={skillTagActive(tag)} className={skillTagActive(tag) ? "on" : ""} onClick={() => toggleSkillTag(tag)} disabled={!uid || busy} title={`Eintrag dem ${label}-Skill-Journal zuordnen (+${tag})`}>+{label}</button>
           ))}
         </div>
+        {claritySwitch && smart && <p className="jv2-clarity-intro">Strike From Clarity · Truth → Light → The Way</p>}
         <form className={`jv2-compose${smart ? " smart" : ""}`} onSubmit={submit}>
-          {allowSmartLogging && <button type="button" className={`jv2-smarttoggle${smart ? " on" : ""}`} aria-pressed={smart} onClick={toggleSmart} title="Smart Logger: Freitext in Tages-Deposits und Tracker-Einträge überführen">✦</button>}
+          {allowSmartLogging && <button type="button" className={`jv2-smarttoggle${smart ? " on" : ""}`} aria-pressed={smart} onClick={toggleSmart} title={claritySwitch ? "Clarity Switch: Truth → Light → The Way" : "Smart Logger: Freitext in Tages-Deposits und Tracker-Einträge überführen"}>✦</button>}
           {smart ? (
             <textarea
               id="jv2-input"
               ref={inputRef}
               aria-label="Freitext für Smart Logger"
               rows={3}
-              placeholder="Dein Tag in eigenen Worten: 2 Eier und Kaffee, 2 l Wasser, 30 Min Lesen …"
+              placeholder={claritySwitch ? "Was beschäftigt dich gerade? Schreib frei – auch wenn es noch ungeordnet ist." : "Dein Tag in eigenen Worten: 2 Eier und Kaffee, 2 l Wasser, 30 Min Lesen …"}
               value={draft}
               onChange={(e) => { changeDraft(e.target.value); setAnalysis(null); setAnalysisDate(null); setPlannerPending([]); setRetryLocked(false); setEditablePlannerIndexes([]); setResumeDate(null); }}
               disabled={!uid || busy}

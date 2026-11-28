@@ -30,7 +30,7 @@ export function rangeFor(mode, day) {
   return [startOfISOWeek(startOfMonth(day)), endOfISOWeek(endOfMonth(day))];
 }
 
-export function WeekView({ day, entries, habits, events = new Map(), onPick }) {
+export function WeekView({ day, entries, habits, showDeposits = !IS_STORE_BUILD, events = new Map(), onPick }) {
   const [from, to] = rangeFor("woche", day);
   const days = eachDayOfInterval({ start: from, end: to });
   const byDate = groupByDate(entries);
@@ -62,7 +62,7 @@ export function WeekView({ day, entries, habits, events = new Map(), onPick }) {
     };
   });
   // Store-Build: keine 4B-Bereichsspur (Body/Business/Balance/Being) und kein Smart-Log-Hinweis.
-  const hasAnyDeposits = !IS_STORE_BUILD && depositRows.some((row) => row.current.size || row.previous.size);
+  const hasAnyDeposits = showDeposits && depositRows.some((row) => row.current.size || row.previous.size);
   return (
     <div className="jv2-week">
       <div className="jv2-wsum" role="status">
@@ -82,7 +82,7 @@ export function WeekView({ day, entries, habits, events = new Map(), onPick }) {
           <small>Vorwoche {row.previous.size}/7</small>
         </div>)}
         <p>Zeigt, was in deinen Einträgen vorkommt. Keine Bewertung und keine Einträge werden ergänzt.</p>
-      </section> : !IS_STORE_BUILD && loggedDays > 0 && <p className="jv2-wdeposits-hint">Die Bereichsspur füllt sich, sobald du Smart-Log-Einträge mit Tages-Deposits übernimmst.</p>}
+      </section> : showDeposits && loggedDays > 0 && <p className="jv2-wdeposits-hint">Die Bereichsspur füllt sich, sobald du Smart-Log-Einträge mit Tages-Deposits übernimmst.</p>}
       {weekKeys.map((key, i) => {
         const d = days[i];
         const list = byDate.get(key) || [];

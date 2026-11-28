@@ -564,3 +564,10 @@
 .jv2.jv2-store, .jv2.jv2-store * { text-transform: none; font-stretch: 100%; }
 .jv2.jv2-store .jv2-dayno { font-weight: 800; letter-spacing: 0; }
 .jv2.jv2-store .jv2-body h3 { font-weight: 700; line-height: 1.15; }
+
+.jv2-clarity { display:grid; gap:1rem; margin:1rem 0; }
+.jv2-clarity-step label { display:grid; gap:.35rem; }
+.jv2-clarity-step small,.jv2-clarity>small { color:var(--muted); }
+.jv2-clarity-step textarea { width:100%; min-width:0; box-sizing:border-box; font:inherit; color:inherit; background:var(--bg2); border:1px solid var(--line); border-radius:.75rem; padding:.75rem; }
+.jv2-clarity-step p,.jv2-clarity-question p { margin:.2rem 0; white-space:pre-wrap; }
+.jv2-tracker-review>summary { cursor:pointer; margin:.75rem 0; }
