@@ -37,3 +37,5 @@ dist-habits/
 
 # Local git worktrees (never commit as gitlinks / fake submodules).
 .worktrees/
+
+/RESULTS.md
