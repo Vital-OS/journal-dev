@@ -1,5 +1,5 @@
 # Standalone-Prod Journal: Push auf master deployt live (nur CI).
-# Hosting: v2 = vos-journal (+ /mini/* Solo-Icons); journal/door/voice/game/tent/habits = 301.
+# Hosting: v2 = vos-journal (+ /mini/* Solo-Icons); alias = journal-vos; door/voice/game/tent/habits = 301.
 #
 # Auslöser: push auf master und workflow_dispatch (automerge.yml) -> baut und deployt live (nur master).
 # Push auf `ci-test/**` -> reiner Build-Test, KEIN Deploy.
@@ -65,5 +65,5 @@ jobs:
         run: |
           printf '%s' "$FIREBASE_SA" > "$RUNNER_TEMP/sa.json"
           GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json" \
-            npx firebase-tools@latest deploy --only hosting:journal,hosting:v2,hosting:door,hosting:voice,hosting:game,hosting:tent,hosting:habits \
+            npx firebase-tools@latest deploy --only hosting:alias,hosting:v2,hosting:door,hosting:voice,hosting:game,hosting:tent,hosting:habits \
             --project fitness-aos --non-interactive

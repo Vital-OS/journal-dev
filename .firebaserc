@@ -5,7 +5,7 @@
   "targets": {
     "fitness-aos": {
       "hosting": {
-        "journal": [
+        "alias": [
           "journal-vos"
         ],
         "v2": [

@@ -3,15 +3,15 @@
   "apps": [
     {
       "id": "journal",
-      "target": "journal",
+      "target": "alias",
       "site": "journal-vos",
       "redirectTo": "https://vos-journal.web.app",
       "defaultTab": "journal",
       "name": "Journal (Legacy-Alias)",
       "short": "journal-vos",
-      "description": "Legacy-Site journal-vos → 301 auf vos-journal.web.app",
+      "description": "Legacy-Site journal-vos → Alias auf vos-journal.web.app",
       "accent": "#a78bfa",
-      "paths": ["hosting/journal-vos-redirect/"]
+      "paths": ["hosting/journal-vos-alias/"]
     },
     {
       "id": "v2",

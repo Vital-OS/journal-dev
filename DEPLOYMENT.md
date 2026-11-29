@@ -29,7 +29,7 @@ Kanon (Owner 2026-11-11): **`vos-journal.web.app`**. Solo-Icons unter `/mini/<id
 | Target | Site | Build-Ordner | Befehl |
 |---|---|---|---|
 | `v2` | **vos-journal.web.app** (+ `/mini/door|voice|game|tent|habits`) | `dist-v2` (+ minis) | `pnpm run deploy:v2` |
-| `journal` | journal-vos → 301 vos-journal | redirect | `deploy:journal-vos-redirect` |
+| `alias` | journal-vos → Alias vos-journal | `hosting/journal-vos-alias` | `deploy:alias` |
 | `door` | vos-door → 301 `/mini/door/` | redirect | `deploy:door` (nur Redirect-Site) |
 | `voice` | vos-voice → 301 `/mini/voice/` | redirect | `deploy:voice` |
 | `game` | vos-game → 301 `/mini/game/` | redirect | `deploy:game` |

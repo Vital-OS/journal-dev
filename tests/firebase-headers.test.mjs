@@ -8,9 +8,18 @@ import { readFileSync } from "node:fs";
 
 const cfg = JSON.parse(readFileSync(new URL("../firebase.json", import.meta.url), "utf8"));
 const WILDCARD = "**/*.@(js|css|woff2)";
-const REDIRECT_TARGETS = new Set(["journal", "door", "voice", "game", "tent", "habits"]);
+const REDIRECT_TARGETS = new Set(["door", "voice", "game", "tent", "habits"]);
 
 for (const h of cfg.hosting) {
+  if (h.target === "alias") {
+    test("alias: liefert mit no-cache aus", () => {
+      assert.ok(Array.isArray(h.headers), "headers fehlen");
+      const cc = h.headers.find((x) => x.source === "**")?.headers?.find((x) => x.key === "Cache-Control");
+      assert.equal(cc?.value, "no-cache");
+    });
+    continue;
+  }
+
   if (REDIRECT_TARGETS.has(h.target)) {
     test(`${h.target}: Legacy-Redirect ohne Asset-Headers`, () => {
       assert.ok(Array.isArray(h.redirects) && h.redirects.length > 0, "Redirect fehlt");

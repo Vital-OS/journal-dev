@@ -102,7 +102,7 @@ fitness-dev-Variante mit anderer `saveJournal`-Signatur (Tags als Array) durchsc
 |---|---|
 | `pnpm run deploy:cloud` / `deploy` / `firebase` | = `deploy:v2` → kanonisch **vos-journal.web.app** (+ `/mini/*`) |
 | `pnpm run deploy:v2` | Root + Solo-Minis (`build-journal-minis.mjs`) → Target `v2` |
-| `pnpm run deploy:journal-vos-redirect` | 301-Hülle **journal-vos** → vos-journal |
+| `pnpm run deploy:alias` | Alias-Hülle **journal-vos** → vos-journal (mit SW-Killswitch) |
 | `pnpm run deploy:door` / `voice` / `game` / `tent` / `habits` | nur noch Redirect-Sites → `/mini/<id>/` |
 | `pnpm run deploy:all` | baut vos-journal+minis und deployt inkl. aller 301-Targets |
 

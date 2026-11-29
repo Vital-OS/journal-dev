@@ -1,14 +1,24 @@
 {
   "hosting": [
     {
-      "target": "journal",
-      "public": "hosting/journal-vos-redirect",
+      "target": "alias",
+      "public": "hosting/journal-vos-alias",
       "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
-      "redirects": [
+      "rewrites": [
         {
           "source": "**",
-          "destination": "https://vos-journal.web.app",
-          "type": 301
+          "destination": "/index.html"
+        }
+      ],
+      "headers": [
+        {
+          "source": "**",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache"
+            }
+          ]
         }
       ]
     },
