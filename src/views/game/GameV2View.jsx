@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import GameMapPanel, { MAPS } from "./GameMapPanel.jsx";
 import SyncBadge from "../../components/SyncBadge.jsx";
 import AuthDemoHelper from "../../components/AuthDemoHelper.jsx";
+import PlanningGooglePanel from "./PlanningGooglePanel.jsx";
 import "../door/v2/door-v2.css";
 import "./game-v2.css";
 
@@ -51,6 +52,7 @@ export default function GameV2View({ user, mode = "fire", onModeChange = () => {
         </div>
         <p className="gv2-epi">Frame: ehrlicher Standort → Freedom: 10-Jahres-IPW und Jahresziel → Focus: nächste Mission → Fire: konkrete Wochenaktionen. Im General’s Tent Ergebnisse, Lektionen, Kurskorrektur und neue Ziele prüfen.</p>
         <SyncBadge />
+        <PlanningGooglePanel uid={user?.uid ?? null} />
         {!user && <AuthDemoHelper>Lokale Taskwarrior-Daten bleiben nutzbar. Für deine Cloud-Maps und geräteübergreifende Speicherung kannst du dich anmelden.</AuthDemoHelper>}
         <GameMapPanel key={current} map={current} uid={user?.uid ?? null} />
         {!embedded && !solo && (

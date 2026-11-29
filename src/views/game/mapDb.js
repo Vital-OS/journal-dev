@@ -35,7 +35,7 @@ export const MAP_KINDS = {
         ],
       },
       quarterly: {
-        label: "Quarterly", period: "quarter",
+        label: "Quarterly Focus", period: "quarter",
         fields: [
           F("quarter_game", "Quarterly Game · Ergebnis", "Welchen bedeutsamen Durchbruch wähle ich bis zum Ende dieses Quartals?"),
           F("quarter_evidence", "Quarterly Game · Belege", "Welche sichtbaren Tatsachen zeigen, dass ich dieses Ergebnis erreicht habe?"),
@@ -47,7 +47,7 @@ export const MAP_KINDS = {
     label: "Focus",
     views: {
       month: {
-        label: "Monthly", period: "month",
+        label: "Monthly Missions", period: "month",
         fields: [
           F("mission", "Focus", "Welches konkrete Ergebnis macht diesen Monat erfolgreich?"),
           F("outcomes", "Ergebnisse", "Ein messbares Monatsergebnis je Zeile."),
@@ -107,5 +107,6 @@ export function watchMapDocs(uid, kind, view, period, onNext, onError) {
 
 /** Schreibt lokal und gleicht im Hintergrund ab → Promise<boolean>. */
 export function saveMapAnswer(uid, kind, view, period, domain, key, value) {
-  return track(setDoc(ref(uid, kind, view, period, domain), { kind, view, period, domain, answers: { [key]: value }, updated: serverTimestamp() }, { merge: true }));
+  const answers = { [key]: value, ...(key === "first_action" ? { first_action_done: false } : {}) };
+  return track(setDoc(ref(uid, kind, view, period, domain), { kind, view, period, domain, answers, updated: serverTimestamp() }, { merge: true }));
 }

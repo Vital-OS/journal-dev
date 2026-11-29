@@ -7,11 +7,12 @@ import { getFunctions, httpsCallable } from "firebase/functions";
 import { app, auth } from "../firebase.js";
 import { createGoogleTokens, KEY } from "./tokens.js";
 
-/** Beide Scopes in einer Einwilligung: Kalender (lesen) und Google Tasks. */
+/** Gemeinsame Verbindung; drive.file erlaubt nur von der App erstellte/geöffnete Dateien. */
 export const GOOGLE_SCOPES = [
   "https://www.googleapis.com/auth/calendar.readonly",
   "https://www.googleapis.com/auth/calendar.events.owned",
   "https://www.googleapis.com/auth/tasks",
+  "https://www.googleapis.com/auth/drive.file",
 ];
 const REGION = "europe-west1";
 const GIS_SRC = "https://accounts.google.com/gsi/client";

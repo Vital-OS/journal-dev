@@ -44,6 +44,9 @@ export default function MapDocsPanel({ kind, uid }) {
                   storageKey={`${uid}:map:${kind}:${viewKey}:${period}:${d}:${f.key}`} onSave={(v) => save(d, f.key, v)} />
               </label>
             ))}
+            {kind === "focus" && viewKey === "month" && ans.first_action?.trim() && (
+              <label className="gv2-step"><span><input type="checkbox" checked={!!ans.first_action_done} onChange={e => save(d, "first_action_done", e.target.checked)} /> Erster Schritt erledigt</span></label>
+            )}
           </details>
         );
       })}
