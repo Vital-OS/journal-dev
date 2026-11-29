@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-11-29T16:14:06+00:00",
+  "generated_at": "2026-11-29T16:18:13+00:00",
   "repo": "nimmsel23/journal-dev",
   "meta": {
    "name": "journal-dev",
    "description": "VOS Journal PWA",
    "html_url": "https://github.com/nimmsel23/journal-dev",
-   "pushed_at": "2026-11-29T16:13:45Z",
+   "pushed_at": "2026-11-29T16:17:52Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://nimmsel23.github.io/journal-dev/"
@@ -21,14 +21,20 @@
    "dev_behind": 0,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
-   "dev_head": "f03b56e 2026-11-29T17:13:28+01:00",
-   "master_head": "f03b56e 2026-11-29T17:13:28+01:00"
+   "dev_head": "97215a3 2026-11-29T17:17:47+01:00",
+   "master_head": "97215a3 2026-11-29T17:17:47+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "f03b56e2e85029a45a20a3349798faa67705b03f"
+   "sha": "97215a382bc529136231d9889b5ed5d451f8fa27"
   },
   "commits": [
+   {
+    "sha": "97215a3",
+    "date": "2026-11-29T17:17:47+01:00",
+    "author": "Alpha",
+    "subject": "chore(deploy): npm run firebase deploys all hosting targets"
+   },
    {
     "sha": "f03b56e",
     "date": "2026-11-29T17:13:28+01:00",
@@ -142,12 +148,6 @@
     "date": "2026-11-24T10:38:31+01:00",
     "author": "nimmsel23",
     "subject": "ci: keine Zweitfreigabe mehr, Merge sobald Checks grün (Owner Daniel 24.11.2026 10:33)"
-   },
-   {
-    "sha": "379e058",
-    "date": "2026-11-24T10:26:15+01:00",
-    "author": "nimmsel23",
-    "subject": "fix(ci): Approval zählt nicht bei offenem Security-Befund HIGH/CRITICAL"
    }
   ],
   "activity": [
@@ -233,7 +233,7 @@
    },
    {
     "day": "2026-11-29",
-    "n": 8
+    "n": 9
    }
   ],
   "workflows": [
@@ -243,9 +243,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-11-29T16:13:46Z",
-    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46282810981",
-    "sha": "f03b56e"
+    "created_at": "2026-11-29T16:17:53Z",
+    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46283208358",
+    "sha": "97215a3"
    },
    {
     "name": "Auto-Promote dev -> master (Check (Journal))",
@@ -253,19 +253,9 @@
     "event": "push",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-11-29T16:13:46Z",
-    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46282810980",
-    "sha": "f03b56e"
-   },
-   {
-    "name": "Check (Journal)",
-    "branch": "dev",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-11-29T16:13:33Z",
-    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46282789599",
-    "sha": "f03b56e"
+    "created_at": "2026-11-29T16:17:53Z",
+    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46283208285",
+    "sha": "97215a3"
    },
    {
     "name": "Preview (Journal dev)",
@@ -273,8 +263,28 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-11-29T16:13:33Z",
-    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46282789512",
+    "created_at": "2026-11-29T16:17:51Z",
+    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46283205347",
+    "sha": "97215a3"
+   },
+   {
+    "name": "Check (Journal)",
+    "branch": "dev",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-11-29T16:17:51Z",
+    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46283205345",
+    "sha": "97215a3"
+   },
+   {
+    "name": "Gemini CI Agent",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T16:14:57Z",
+    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46282920622",
     "sha": "f03b56e"
    },
    {
@@ -283,19 +293,9 @@
     "event": "workflow_run",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-11-29T14:10:13Z",
-    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46271331165",
-    "sha": "0cbd539"
-   },
-   {
-    "name": "Gemini CI Agent",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-29T14:10:13Z",
-    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46271331135",
-    "sha": "0cbd539"
+    "created_at": "2026-11-29T16:14:13Z",
+    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46282854533",
+    "sha": "f03b56e"
    },
    {
     "name": "Merge-Agent",
