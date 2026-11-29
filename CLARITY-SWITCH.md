@@ -35,6 +35,23 @@ Ein Modellvorschlag allein ist keine bestätigte Absicht und kein erledigter
 Tracker-Eintrag. Eine Folgeanalyse zählt gegen das vorhandene serverseitige
 Tageskontingent; dies ist noch kein unbegrenzter Chat.
 
+## Tägliche Leitfragen (2026-11-29)
+
+Observe bietet über dem Composer täglich Leitfragen aus dem Buch an
+(src/lib/clarityQuestions.js, Test tests/clarity-questions.test.mjs). Sie
+funktionieren offline und ohne KI, „Ohne KI im Journal speichern“ reicht:
+
+- morgens (4–11 Uhr) Contemplation: „Die Wahrheit für mich heute ist …“;
+- tagsüber der Switch: je Säule eine von vier Buchfragen (Kap. 5), täglich
+  rotierend, sodass nach vier Tagen alle zwölf erschienen sind;
+- abends (ab 18 Uhr) Daily Examen (Kap. 7): Dank, Licht/Schatten der
+  Schlüsselmomente, wiederkehrendes Gefühl, ein Vorsatz für morgen.
+
+Ein Tipp hängt `Leitfrage: <Frage>` an den Entwurf; die Antwort steht darunter.
+Der Backend-Prompt (~/dev/backend) spiegelt die Antwort, nicht die Leitfrage,
+und wählt seine eine Vertiefungsfrage entlang der zwölf Switch-Fragen. Die
+Spiegelung zeigt dieselben Leitfragen wie der Katalog.
+
 ## Datenweg
 
 smartJournalLogger.js sendet nur bei aktiviertem Feature:

@@ -1,5 +1,6 @@
 import { clarityJournalOnly } from "../../lib/smartJournalApplyCore.js";
 import ClarityReflection from "./ClarityReflection.jsx";
+import { appendLeitfrage, dailyClarityPrompts } from "../../lib/clarityQuestions.js";
 // JournalV2View — Journal v2 im Design "Raster" (Schweizer Logbuch).
 // Erreichbar über den Hash #v2 bzw. #v2/<yyyy-mm-dd|today> (siehe main.jsx).
 // Nutzt dieselben Datenquellen wie die v1-Timeline (@journal-db), schreibt
@@ -689,7 +690,13 @@ export default function JournalV2View({ date, onDateChange, user, mode = "tag", 
             <button key={tag} type="button" aria-pressed={skillTagActive(tag)} className={skillTagActive(tag) ? "on" : ""} onClick={() => toggleSkillTag(tag)} disabled={!uid || busy} title={`Eintrag dem ${label}-Skill-Journal zuordnen (+${tag})`}>+{label}</button>
           ))}
         </div>
-        {claritySwitch && smart && <p className="jv2-clarity-intro">Strike From Clarity · Truth → Light → The Way</p>}
+        {claritySwitch && smart && (() => {
+          const daily = dailyClarityPrompts(date, new Date().getHours());
+          return <div className="jv2-clarity-daily" role="group" aria-label={`Leitfragen: ${daily.title}`}>
+            <p className="jv2-clarity-intro">{daily.title}</p>
+            {daily.questions.map((q) => <button key={q.key} type="button" disabled={!uid || busy} onClick={() => { changeDraft(appendLeitfrage(draft, q.text)); setAnalysis(null); setAnalysisDate(null); inputRef.current?.focus(); }}><b>{q.label}</b>{q.text}</button>)}
+          </div>;
+        })()}
         <form className={`jv2-compose${smart ? " smart" : ""}`} onSubmit={submit}>
           {allowSmartLogging && <button type="button" className={`jv2-smarttoggle${smart ? " on" : ""}`} aria-pressed={smart} onClick={toggleSmart} title={claritySwitch ? "Clarity Switch: Truth → Light → The Way" : "Smart Logger: Freitext in Tages-Deposits und Tracker-Einträge überführen"}>✦</button>}
           {smart ? (

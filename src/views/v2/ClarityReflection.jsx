@@ -1,5 +1,6 @@
 import { useState } from "react";
-const STEPS = [["truth", "Truth", "Welche Geschichte zeigt sich?"], ["light", "Light", "Was ist gerade in dir los?"], ["way", "The Way", "Was ist dein nächster stimmiger Schritt?"]];
+import { CLARITY_SWITCH } from "../../lib/clarityQuestions.js";
+const STEPS = CLARITY_SWITCH.map(({ key, label, prompt }) => [key, label, prompt]);
 
 export default function ClarityReflection({ value, readOnly = false, onChange, onExplore }) {
   const [editing, setEditing] = useState(false);

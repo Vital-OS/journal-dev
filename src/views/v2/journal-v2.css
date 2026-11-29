@@ -570,4 +570,10 @@
 .jv2-clarity-step small,.jv2-clarity>small { color:var(--muted); }
 .jv2-clarity-step textarea { width:100%; min-width:0; box-sizing:border-box; font:inherit; color:inherit; background:var(--bg2); border:1px solid var(--line); border-radius:.75rem; padding:.75rem; }
 .jv2-clarity-step p,.jv2-clarity-question p { margin:.2rem 0; white-space:pre-wrap; }
+.jv2-clarity-daily { display:grid; gap:.4rem; margin:.5rem 0; }
+.jv2-clarity-daily .jv2-clarity-intro { margin:0; }
+.jv2-clarity-daily button { display:grid; gap:.15rem; text-align:left; font:inherit; color:inherit; background:var(--bg2); border:1px solid var(--line); border-radius:.75rem; padding:.55rem .75rem; cursor:pointer; }
+.jv2-clarity-daily button b { font-size:.75rem; color:var(--muted); }
+.jv2-clarity-daily button:disabled { opacity:.5; cursor:default; }
+.jv2-clarity-daily button:focus-visible { outline:3px solid var(--sig); outline-offset:-3px; }
 .jv2-tracker-review>summary { cursor:pointer; margin:.75rem 0; }
