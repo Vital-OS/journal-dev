@@ -48,10 +48,10 @@ funktionieren offline und ohne KI, „Ohne KI im Journal speichern“ reicht:
   Dank, Licht/Schatten, ein Vorsatz für morgen. Mustersuche und tiefere
   Rückschau gehören nach Operate (AlphaOS).
 
-Die Gottes-Sprache des Buchs wird schlicht übertragen: „God's will“ = innere
-Führung (Owner 2026-11-29), nicht „Ausrichtung“ (klingt nach momentanem Ego)
-und keine wörtliche König-Sprache in der App. Observe bleibt im
-Clarity-Rahmen; Operate nimmt AlphaOS auf.
+Die Fragen sind wörtlich aus dem Buch übertragen (Owner 2026-11-29: vom
+Clarity Switch ausgehen, keine eigene Sprache). Clarity-Begriffe bleiben im
+Original: Truth, Light, The Way und „Alignment“ in der Way-Frage. Observe
+bleibt im Clarity-Rahmen; Operate nimmt AlphaOS auf.
 
 Ein Tipp hängt `Leitfrage: <Frage>` an den Entwurf; die Antwort steht darunter.
 Der Backend-Prompt (~/dev/backend) spiegelt die Antwort, nicht die Leitfrage,
