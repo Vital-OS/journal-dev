@@ -38,7 +38,7 @@
     "deploy:all": "pnpm run deploy:all:build && firebase deploy --only hosting:alias,hosting:v2,hosting:door,hosting:voice,hosting:game,hosting:tent,hosting:habits --project fitness-aos",
     "deploy:preview": "pnpm run deploy:v2:build && node scripts/deploy-preview.mjs",
     "release": "vos-release-pr journal",
-    "firebase": "pnpm run deploy:v2",
+    "firebase": "pnpm run deploy:all",
     "deploy:prev": "pnpm run deploy:preview",
     "build:preview": "pnpm run deploy:preview",
     "build:prev": "pnpm run deploy:preview",
