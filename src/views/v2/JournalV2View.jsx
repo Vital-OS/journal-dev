@@ -691,7 +691,7 @@ export default function JournalV2View({ date, onDateChange, user, mode = "tag", 
           ))}
         </div>
         {claritySwitch && smart && (() => {
-          const daily = dailyClarityPrompts(date, new Date().getHours());
+          const daily = dailyClarityPrompts(new Date().getHours());
           return <div className="jv2-clarity-daily" role="group" aria-label={`Leitfragen: ${daily.title}`}>
             <p className="jv2-clarity-intro">{daily.title}</p>
             {daily.questions.map((q) => <button key={q.key} type="button" disabled={!uid || busy} onClick={() => { changeDraft(appendLeitfrage(draft, q.text)); setAnalysis(null); setAnalysisDate(null); inputRef.current?.focus(); }}><b>{q.label}</b>{q.text}</button>)}

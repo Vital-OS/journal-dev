@@ -21,7 +21,7 @@ export const CLARITY_SWITCH = Object.freeze([
   ]) }),
   Object.freeze({ key: "way", label: "The Way", prompt: "Was ist der nächste richtige Schritt?", questions: Object.freeze([
     "Mit der Wahrheit, die ich sehe, und dem Licht, das ich spüre: Was ist der nächste richtige Schritt?",
-    "Bringt mich dieser Schritt näher an die Führung meines inneren Königs – zu meiner Krönung – oder weiter weg?",
+    "Folgt dieser Schritt der Führung meines inneren Königs – oder entfernt er mich davon?",
     "Wie sähe es aus, diesen Schritt mit Mut und Ruhe zu gehen?",
     "Wenn ich auf diesem Weg bleibe – wohin führt er mich in einem Jahr?",
   ]) }),
@@ -35,18 +35,9 @@ const CONTEMPLATION = Object.freeze([
 const EXAMEN = Object.freeze([
   ["Light", "Wie sieht mein innerer König diesen Tag?"],
   ["Light", "Drei Momente von heute, für die ich dankbar bin:"],
-  ["Light", "Drei, vier Schlüsselmomente: Was geschah, was fühlte ich – Licht oder Schatten?"],
-  ["Light", "Welches Gefühl oder welcher Auslöser hat sich wiederholt – worauf zeigt es?"],
-  ["Truth", "Ehrlich vor meinem König: Wo bin ich heute von seiner Führung abgewichen – und wo war ich gekrönt?"],
+  ["Light", "Ehrlich vor meinem König: Welcher Moment war Licht, welcher Schatten – und was habe ich gefühlt?"],
   ["The Way", "Ein kleiner, konkreter Vorsatz für morgen:"],
 ]);
-
-// Tagesnummer aus "YYYY-MM-DD" (UTC-unabhängig, nur Kalendertag) für die Rotation.
-function dayNumber(dateIso) {
-  const [y, m, d] = String(dateIso || "").split("-").map(Number);
-  if (!y || !m || !d) return 0;
-  return Math.floor(Date.UTC(y, m - 1, d) / 86400000);
-}
 
 // Tagesphase nach Clarity Compass: morgens Contemplation (Truth), abends Examen (Light),
 // dazwischen der Switch selbst. Stunde = lokale Uhrzeit 0–23.
@@ -56,15 +47,12 @@ export function clarityPhase(hour) {
   return "tag";
 }
 
-// Je Säule eine Frage des Tages; rotiert täglich durch die vier Fragen, damit sich
-// nach und nach alle zwölf Switch-Fragen zeigen, ohne dass alles auf einmal kommt.
-export function switchQuestionsFor(dateIso) {
-  const n = dayNumber(dateIso);
-  return CLARITY_SWITCH.map((pillar) => ({ key: pillar.key, label: pillar.label, text: pillar.questions[((n % 4) + 4) % 4] }));
-}
+// Tagsüber die drei Einstiegsfragen des Switch. Die Vertiefung (Fragen 2–4 je Säule)
+// stellt die KI-Rückfrage entlang des Katalogs — Observe bleibt einfach.
+export const SWITCH_ENTRY = Object.freeze(CLARITY_SWITCH.map(({ key, label, questions }) => Object.freeze({ key, label, text: questions[0] })));
 
 // Tägliche Leitfragen für den Composer: { phase, title, questions: [{ key, label, text }] }.
-export function dailyClarityPrompts(dateIso, hour) {
+export function dailyClarityPrompts(hour) {
   const phase = clarityPhase(hour);
   if (phase === "morgen") {
     return { phase, title: "Morgen · Contemplation", questions: CONTEMPLATION.map((text, i) => ({ key: `morgen-${i}`, label: "Truth", text })) };
@@ -72,7 +60,7 @@ export function dailyClarityPrompts(dateIso, hour) {
   if (phase === "abend") {
     return { phase, title: "Abend · Examen", questions: EXAMEN.map(([label, text], i) => ({ key: `abend-${i}`, label, text })) };
   }
-  return { phase, title: "Clarity Switch · Truth → Light → The Way", questions: switchQuestionsFor(dateIso) };
+  return { phase, title: "Clarity Switch · Truth → Light → The Way", questions: SWITCH_ENTRY };
 }
 
 // Fügt eine Leitfrage als markierte Zeile an den Entwurf an (Antwort folgt darunter).
