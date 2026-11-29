@@ -35,6 +35,12 @@ export default function JournalSettings({ onClose, settings, onChange, showInteg
             label="Ausdauer farbig"
             desc="Cardio-Einträge in sportartspezifischer Farbe"
           />
+          <Toggle
+            active={!!settings.promptsGerman}
+            onClick={() => onChange('promptsGerman', !settings.promptsGerman)}
+            label="Prompts auf Deutsch"
+            desc="Clarity-Switch-Fragen übersetzt statt im englischen Original"
+          />
         </div>
 
         {pushSettings && (

@@ -145,6 +145,7 @@ export default function JournalTimeline({ onOpenSession, onNavigateShell, user: 
   }
   const [journalSettings, setJournalSettings] = useState(() => ({
     colorActivities: localStorage.getItem('journal_colorActivities') === 'true',
+    promptsGerman: localStorage.getItem('journal_promptsGerman') === 'true',
     telegramEnabled: false,
     telegramChatId: '',
   }));
@@ -166,6 +167,7 @@ export default function JournalTimeline({ onOpenSession, onNavigateShell, user: 
   function handleSettingChange(key, value) {
     setJournalSettings(prev => ({ ...prev, [key]: value }));
     if (key === 'colorActivities') localStorage.setItem('journal_colorActivities', value);
+    if (key === 'promptsGerman') { localStorage.setItem('journal_promptsGerman', value); return; }
     db.saveSettings?.({ [key === 'colorActivities' ? 'journal_colorActivities' : key]: value })?.catch?.(() => {});
   }
 
@@ -573,7 +575,7 @@ export default function JournalTimeline({ onOpenSession, onNavigateShell, user: 
           saving={saving}
           editingEntry={editingEntry}
           onCancelEdit={() => { setEditingEntry(null); setText(""); setDate(localToday()); setStartDate(""); setEndDate(""); }}
-          prompt={getDailyPrompt(date)}
+          prompt={getDailyPrompt(date, journalSettings.promptsGerman ? "de" : "en")}
           mediaEnabled={mediaEnabled}
           onRemoveAttachment={handleRemoveAttachment}
           startDate={startDate}

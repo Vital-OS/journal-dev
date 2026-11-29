@@ -3,6 +3,7 @@
 // (Verzeichnis-Symlink views/Journal), fuel-dev (@journal) und dem
 // journal-Standalone-Build gebündelt — nicht jeder Kontext definiert
 // dieselben Aliases.
+import { DAILY_PROMPTS, promptForDate } from "./dailyPrompts.js";
 
 export const EFFORT_LABELS = ['', '', 'Sehr leicht', 'Leicht', 'Moderat', 'Etwas schwer', 'Schwer', 'Sehr schwer', 'Extrem', 'Maximal', 'All-Out'];
 
@@ -108,50 +109,10 @@ export function sessionInfo(session) {
 }
 
 // Tages-Prompts für den Composer (DayOne-Muster: eine Einladung statt
-// leerem Textfeld). Deterministisch pro Datum, damit der Prompt über den
-// Tag stabil bleibt.
-//
-// Standard-Prompts (Journal-Fallback). Repos können eigene DAILY_PROMPTS
-// definieren und exportieren (z.B. fuel-dev mit Nutrition-Fokus, relax-dev
-// mit Wellness-Fokus). Journal importiert dynamisch, fallback auf diese Liste.
-export const DAILY_PROMPTS = [
-  "Was beschäftigt dich heute?",
-  "Wofür bist du heute dankbar?",
-  "Welcher Moment bleibt von heute?",
-  "Was hat dich heute weitergebracht?",
-  "Was hast du heute über dich gelernt?",
-  "Worauf bist du gerade stolz?",
-  "Was kostet dich gerade Energie?",
-  "Was gibt dir gerade Kraft?",
-  "Was würdest du deinem zukünftigen Ich mitgeben?",
-  "Was war heute anders als geplant?",
-  "Wem bist du heute begegnet — und wie war das?",
-  "Was willst du morgen anders machen?",
-  "Was hat dich heute zum Lachen gebracht?",
-  "Welche Entscheidung steht gerade an?",
-];
+// leerem Textfeld), deterministisch pro Datum. Inhalt: Clarity-Switch-Fragen
+// (dailyPrompts.js). Repos können eigene Prompts über window.__journalPrompts setzen.
+export { DAILY_PROMPTS };
 
-// Dynamischer Import von Kontext-spezifischen Prompts
-// (z.B. @fuel/prompts, @relax/prompts). Fallback auf DAILY_PROMPTS.
-let contextPrompts = null;
-async function loadContextPrompts() {
-  if (contextPrompts) return contextPrompts;
-  try {
-    // Versuche, Prompts vom importierenden Repo zu laden (z.B. fuel-dev, relax-dev)
-    // über @prompts-Alias oder implizit via globalScope
-    if (window.__journalPrompts) {
-      contextPrompts = window.__journalPrompts;
-      return contextPrompts;
-    }
-  } catch (e) {
-    // Kein Problem — Fallback auf Standard-Prompts
-  }
-  return DAILY_PROMPTS;
-}
-
-export function getDailyPrompt(dateStr = localToday()) {
-  const [y, m, d] = dateStr.split("-").map(Number);
-  const dayOfYear = Math.floor((Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 1)) / 86400000);
-  const prompts = window.__journalPrompts || DAILY_PROMPTS;
-  return prompts[dayOfYear % prompts.length];
+export function getDailyPrompt(dateStr = localToday(), lang = "en") {
+  return promptForDate(dateStr, lang, window.__journalPrompts || DAILY_PROMPTS);
 }
