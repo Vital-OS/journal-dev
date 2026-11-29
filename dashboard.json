@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-11-28T13:32:27+00:00",
+  "generated_at": "2026-11-29T13:44:33+00:00",
   "repo": "nimmsel23/journal-dev",
   "meta": {
    "name": "journal-dev",
    "description": "VOS Journal PWA",
    "html_url": "https://github.com/nimmsel23/journal-dev",
-   "pushed_at": "2026-11-28T10:48:33Z",
+   "pushed_at": "2026-11-29T12:40:06Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://nimmsel23.github.io/journal-dev/"
@@ -21,14 +21,74 @@
    "dev_behind": 0,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
-   "dev_head": "1c5d693 2026-11-28T11:47:27+01:00",
-   "master_head": "1c5d693 2026-11-28T11:47:27+01:00"
+   "dev_head": "0cbd539 2026-11-29T12:39:59Z",
+   "master_head": "0cbd539 2026-11-29T12:39:59Z"
   },
   "work": {
    "branch": "master",
-   "sha": "1c5d6937457c4dbcf11e3890c5572542127cb673"
+   "sha": "0cbd539ff7c0aa52223fd06c8db94b2538451f65"
   },
   "commits": [
+   {
+    "sha": "0cbd539",
+    "date": "2026-11-29T12:39:59Z",
+    "author": "Daniel Nims",
+    "subject": "feat(game): sync planning docs, sheets and mission tasks [skip ci]"
+   },
+   {
+    "sha": "617367e",
+    "date": "2026-11-29T12:08:47+01:00",
+    "author": "Alpha",
+    "subject": "feat(journal): v1 daily prompts from The Clarity Switch"
+   },
+   {
+    "sha": "01729fd",
+    "date": "2026-11-29T12:00:00+01:00",
+    "author": "Alpha",
+    "subject": "fix(journal): Clarity questions as literal translation of the book"
+   },
+   {
+    "sha": "9128728",
+    "date": "2026-11-29T11:58:53+01:00",
+    "author": "Alpha",
+    "subject": "fix(journal): plain Clarity wording without literal King language"
+   },
+   {
+    "sha": "4f02f71",
+    "date": "2026-11-29T11:35:43+01:00",
+    "author": "Alpha",
+    "subject": "refactor(journal): keep Observe Clarity prompts simple"
+   },
+   {
+    "sha": "762c63b",
+    "date": "2026-11-29T10:58:05+01:00",
+    "author": "Alpha",
+    "subject": "feat(journal): translate Clarity God-language as inner King guidance"
+   },
+   {
+    "sha": "0a730cc",
+    "date": "2026-11-29T10:50:43+01:00",
+    "author": "Alpha",
+    "subject": "feat(journal): daily Clarity Switch questions for Observe"
+   },
+   {
+    "sha": "c92252e",
+    "date": "2026-11-28T18:51:07+01:00",
+    "author": "Alpha",
+    "subject": "docs: expand Clarity UI data flow and acceptance handoff"
+   },
+   {
+    "sha": "d57016c",
+    "date": "2026-11-28T18:29:22+01:00",
+    "author": "Alpha",
+    "subject": "feat(journal): add Clarity reflection with explicit tracker opt-in"
+   },
+   {
+    "sha": "73a458c",
+    "date": "2026-11-28T16:17:45+01:00",
+    "author": "Alpha",
+    "subject": "chore: keep journal session results local"
+   },
    {
     "sha": "1c5d693",
     "date": "2026-11-28T11:47:27+01:00",
@@ -88,76 +148,12 @@
     "date": "2026-11-24T10:19:03+01:00",
     "author": "nimmsel23",
     "subject": "fix(ci): Org-Bot fail-closed, Merge-Logik ist Klasse B (Security Review vos#125)"
-   },
-   {
-    "sha": "5ac4544",
-    "date": "2026-11-24T10:11:32+01:00",
-    "author": "nimmsel23",
-    "subject": "ci: Approval-Agent-Freigabe zählt als peer-ok (Daniel 24.11.2026 10:08)"
-   },
-   {
-    "sha": "fc26d7d",
-    "date": "2026-11-24T08:46:32+01:00",
-    "author": "nimmsel23",
-    "subject": "ci: Org-Bot/ci-heal mit zwei Zeitplan-Slots abseits der vollen Stunde + repository_dispatch"
-   },
-   {
-    "sha": "f9227b0",
-    "date": "2026-11-24T08:41:09+01:00",
-    "author": "nimmsel23",
-    "subject": "ci(org-bot): v2 wartet auf PR-Events auf angemeldete Checks"
-   },
-   {
-    "sha": "e383682",
-    "date": "2026-11-24T08:39:48+01:00",
-    "author": "nimmsel23",
-    "subject": "ci: Org-Bot v2 und CI-Heilung aus Vorlage (vos cto/tools)"
-   },
-   {
-    "sha": "6ae8a94",
-    "date": "2026-11-23T19:44:00+01:00",
-    "author": "nimmsel23",
-    "subject": "docs(grok): Journal-dev Bestandsaufnahme als Canvas-Kopie nach docs/grok/"
-   },
-   {
-    "sha": "7e89ca2",
-    "date": "2026-11-23T19:11:36+01:00",
-    "author": "nimmsel23",
-    "subject": "ci(dashboard): Board baut master, Push-Trigger master (Daniel 23.11.)"
-   },
-   {
-    "sha": "c3f9aa8",
-    "date": "2026-11-23T11:51:07+01:00",
-    "author": "nimmsel23",
-    "subject": "promote: dev nach master (#61)"
-   },
-   {
-    "sha": "7013d1c",
-    "date": "2026-11-23T06:50:05Z",
-    "author": "dependabot[bot]",
-    "subject": "deps: bump the minor-and-patch group across 1 directory with 6 updates (#60)"
-   },
-   {
-    "sha": "012d50f",
-    "date": "2026-11-23T06:46:15Z",
-    "author": "dependabot[bot]",
-    "subject": "ci: bump actions/create-github-app-token (#59)"
-   },
-   {
-    "sha": "2ebab28",
-    "date": "2026-11-21T19:31:17+01:00",
-    "author": "Alpha",
-    "subject": "portal: App-Links neu erzeugt (vos-portal)"
    }
   ],
   "activity": [
    {
-    "day": "2026-11-08",
-    "n": 0
-   },
-   {
     "day": "2026-11-09",
-    "n": 42
+    "n": 24
    },
    {
     "day": "2026-11-10",
@@ -233,59 +229,23 @@
    },
    {
     "day": "2026-11-28",
-    "n": 1
+    "n": 4
+   },
+   {
+    "day": "2026-11-29",
+    "n": 7
    }
   ],
   "workflows": [
    {
-    "name": "PR-AutoMerge (Dependabot -> dev)",
+    "name": "CI-Heilung (rote Läufe wiederholen)",
     "branch": "master",
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-11-28T11:57:01Z",
-    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46142259086",
-    "sha": "1c5d693"
-   },
-   {
-    "name": "Live Deploy (Journal master)",
-    "branch": "master",
-    "event": "workflow_dispatch",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-28T10:48:35Z",
-    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46136907924",
-    "sha": "1c5d693"
-   },
-   {
-    "name": "Auto-Promote dev -> master (Check (Journal))",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-28T10:48:26Z",
-    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46136897251",
-    "sha": "e742021"
-   },
-   {
-    "name": "Gemini CI Agent",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-28T10:48:26Z",
-    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46136897117",
-    "sha": "e742021"
-   },
-   {
-    "name": "Check (Journal)",
-    "branch": "dev",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-28T10:47:57Z",
-    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46136860083",
-    "sha": "1c5d693"
+    "created_at": "2026-11-29T13:11:53Z",
+    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46266176113",
+    "sha": "0cbd539"
    },
    {
     "name": "Merge-Agent",
@@ -293,29 +253,59 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-11-28T09:23:19Z",
-    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46130236561",
-    "sha": "e742021"
+    "created_at": "2026-11-29T12:39:16Z",
+    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46263401392",
+    "sha": "617367e"
    },
    {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "name": "Auto-Promote dev -> master (Check (Journal))",
     "branch": "master",
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-11-28T09:22:34Z",
-    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46130176109",
-    "sha": "e742021"
+    "created_at": "2026-11-29T11:59:48Z",
+    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46259948998",
+    "sha": "617367e"
    },
    {
-    "name": "Org-Bot (PR anlegen & mergen)",
+    "name": "Gemini CI Agent",
     "branch": "master",
-    "event": "schedule",
+    "event": "workflow_run",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-11-28T04:59:10Z",
-    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46110003298",
-    "sha": "e742021"
+    "created_at": "2026-11-29T11:10:01Z",
+    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46255875415",
+    "sha": "617367e"
+   },
+   {
+    "name": "Live Deploy (Journal master)",
+    "branch": "master",
+    "event": "workflow_dispatch",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T11:09:43Z",
+    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46255851278",
+    "sha": "617367e"
+   },
+   {
+    "name": "PR-AutoMerge (Dependabot -> dev)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-11-29T11:09:31Z",
+    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46255835019",
+    "sha": "01729fd"
+   },
+   {
+    "name": "Check (Journal)",
+    "branch": "dev",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T11:08:51Z",
+    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46255779375",
+    "sha": "617367e"
    },
    {
     "name": "Preview (Journal dev)",
@@ -323,12 +313,77 @@
     "event": "push",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-11-26T12:40:22Z",
-    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/45821835404",
-    "sha": "e742021"
+    "created_at": "2026-11-29T11:08:51Z",
+    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46255779357",
+    "sha": "617367e"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T10:59:38Z",
+    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46254990848",
+    "sha": "4f02f71"
    }
   ],
-  "issues": [],
+  "issues": [
+   {
+    "number": 68,
+    "title": "Spätere Entscheidung: GitHub behalten oder VitalOS nach GitLab migrieren",
+    "created_at": "2026-11-29T12:42:30Z",
+    "updated_at": "2026-11-29T12:42:30Z",
+    "labels": [],
+    "url": "https://github.com/nimmsel23/journal-dev/issues/68",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 67,
+    "title": "Nach Transfers: Submodule, Workflows und Deployments auf neue Repo-URLs umstellen",
+    "created_at": "2026-11-29T12:42:29Z",
+    "updated_at": "2026-11-29T12:42:29Z",
+    "labels": [],
+    "url": "https://github.com/nimmsel23/journal-dev/issues/67",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 66,
+    "title": "Weitere VitalOS Apps, Backend, Meta-Repo und observe-operate übertragen",
+    "created_at": "2026-11-29T12:42:28Z",
+    "updated_at": "2026-11-29T12:42:28Z",
+    "labels": [],
+    "url": "https://github.com/nimmsel23/journal-dev/issues/66",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 65,
+    "title": "journal-dev als erstes Repo nach vitalos-org übertragen",
+    "created_at": "2026-11-29T12:42:27Z",
+    "updated_at": "2026-11-29T12:42:27Z",
+    "labels": [],
+    "url": "https://github.com/nimmsel23/journal-dev/issues/65",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 64,
+    "title": "vitalos-org für Repository-Transfers vorbereiten",
+    "created_at": "2026-11-29T12:42:25Z",
+    "updated_at": "2026-11-29T12:42:25Z",
+    "labels": [],
+    "url": "https://github.com/nimmsel23/journal-dev/issues/64",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 63,
+    "title": "VitalOS-Transfer: Repos und technische Verknüpfungen erfassen",
+    "created_at": "2026-11-29T12:42:23Z",
+    "updated_at": "2026-11-29T12:42:23Z",
+    "labels": [],
+    "url": "https://github.com/nimmsel23/journal-dev/issues/63",
+    "author": "nimmsel23"
+   }
+  ],
   "pulls": [],
   "live_sites": [
    "https://habit-vos.web.app",
