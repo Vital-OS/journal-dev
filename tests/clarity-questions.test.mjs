@@ -28,7 +28,7 @@ test("Tagesphase: Morgen-Contemplation, Tag-Switch, Abend-Examen", () => {
   assert.equal(clarityPhase(21), "abend");
   assert.equal(clarityPhase(2), "abend");
   assert.equal(dailyClarityPrompts("2026-11-29", 7).title, "Morgen · Contemplation");
-  assert.equal(dailyClarityPrompts("2026-11-29", 20).questions.length, 4);
+  assert.equal(dailyClarityPrompts("2026-11-29", 20).questions.length, 6);
   assert.equal(dailyClarityPrompts("2026-11-29", 14).questions.length, 3);
 });
 

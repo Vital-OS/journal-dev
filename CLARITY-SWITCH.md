@@ -47,6 +47,11 @@ funktionieren offline und ohne KI, „Ohne KI im Journal speichern“ reicht:
 - abends (ab 18 Uhr) Daily Examen (Kap. 7): Dank, Licht/Schatten der
   Schlüsselmomente, wiederkehrendes Gefühl, ein Vorsatz für morgen.
 
+„God / God's will“ aus dem Buch wird als innerer König bzw. dessen Führung
+(Krönung) übersetzt, wie in AlphaOS (Owner 2026-11-29): Clarity Switch ist die
+vereinfachte Stufe von AlphaOS, Observe führt nach Operate. „Ausrichtung“ wird
+bewusst nicht verwendet (klingt nach momentanem Ego).
+
 Ein Tipp hängt `Leitfrage: <Frage>` an den Entwurf; die Antwort steht darunter.
 Der Backend-Prompt (~/dev/backend) spiegelt die Antwort, nicht die Leitfrage,
 und wählt seine eine Vertiefungsfrage entlang der zwölf Switch-Fragen. Die
