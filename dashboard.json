@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-11-29T13:44:33+00:00",
+  "generated_at": "2026-11-29T16:14:06+00:00",
   "repo": "nimmsel23/journal-dev",
   "meta": {
    "name": "journal-dev",
    "description": "VOS Journal PWA",
    "html_url": "https://github.com/nimmsel23/journal-dev",
-   "pushed_at": "2026-11-29T12:40:06Z",
+   "pushed_at": "2026-11-29T16:13:45Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://nimmsel23.github.io/journal-dev/"
@@ -21,14 +21,20 @@
    "dev_behind": 0,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
-   "dev_head": "0cbd539 2026-11-29T12:39:59Z",
-   "master_head": "0cbd539 2026-11-29T12:39:59Z"
+   "dev_head": "f03b56e 2026-11-29T17:13:28+01:00",
+   "master_head": "f03b56e 2026-11-29T17:13:28+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "0cbd539ff7c0aa52223fd06c8db94b2538451f65"
+   "sha": "f03b56e2e85029a45a20a3349798faa67705b03f"
   },
   "commits": [
+   {
+    "sha": "f03b56e",
+    "date": "2026-11-29T17:13:28+01:00",
+    "author": "Alpha",
+    "subject": "feat(hosting): journal-vos as path-preserving alias with SW kill-switch"
+   },
    {
     "sha": "0cbd539",
     "date": "2026-11-29T12:39:59Z",
@@ -142,18 +148,12 @@
     "date": "2026-11-24T10:26:15+01:00",
     "author": "nimmsel23",
     "subject": "fix(ci): Approval zählt nicht bei offenem Security-Befund HIGH/CRITICAL"
-   },
-   {
-    "sha": "e2e25eb",
-    "date": "2026-11-24T10:19:03+01:00",
-    "author": "nimmsel23",
-    "subject": "fix(ci): Org-Bot fail-closed, Merge-Logik ist Klasse B (Security Review vos#125)"
    }
   ],
   "activity": [
    {
     "day": "2026-11-09",
-    "n": 24
+    "n": 23
    },
    {
     "day": "2026-11-10",
@@ -233,10 +233,110 @@
    },
    {
     "day": "2026-11-29",
-    "n": 7
+    "n": 8
    }
   ],
   "workflows": [
+   {
+    "name": "Live Deploy (Journal master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-11-29T16:13:46Z",
+    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46282810981",
+    "sha": "f03b56e"
+   },
+   {
+    "name": "Auto-Promote dev -> master (Check (Journal))",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T16:13:46Z",
+    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46282810980",
+    "sha": "f03b56e"
+   },
+   {
+    "name": "Check (Journal)",
+    "branch": "dev",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-11-29T16:13:33Z",
+    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46282789599",
+    "sha": "f03b56e"
+   },
+   {
+    "name": "Preview (Journal dev)",
+    "branch": "dev",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-11-29T16:13:33Z",
+    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46282789512",
+    "sha": "f03b56e"
+   },
+   {
+    "name": "PR-AutoMerge (Dependabot -> dev)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-11-29T14:10:13Z",
+    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46271331165",
+    "sha": "0cbd539"
+   },
+   {
+    "name": "Gemini CI Agent",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T14:10:13Z",
+    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46271331135",
+    "sha": "0cbd539"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "migration/vitalos-org-engine-cutover",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T14:09:32Z",
+    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46271268272",
+    "sha": "9bd25c1"
+   },
+   {
+    "name": "Check (Journal)",
+    "branch": "migration/vitalos-org-engine-cutover",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T14:09:32Z",
+    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46271268253",
+    "sha": "9bd25c1"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "migration/vitalos-org-engine-cutover",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-11-29T14:09:32Z",
+    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46271268167",
+    "sha": "9bd25c1"
+   },
+   {
+    "name": "Gemini CI Agent",
+    "branch": "migration/vitalos-org-engine-cutover",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T14:09:32Z",
+    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46271268162",
+    "sha": "9bd25c1"
+   },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
     "branch": "master",
@@ -255,66 +355,6 @@
     "conclusion": "success",
     "created_at": "2026-11-29T12:39:16Z",
     "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46263401392",
-    "sha": "617367e"
-   },
-   {
-    "name": "Auto-Promote dev -> master (Check (Journal))",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-29T11:59:48Z",
-    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46259948998",
-    "sha": "617367e"
-   },
-   {
-    "name": "Gemini CI Agent",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-29T11:10:01Z",
-    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46255875415",
-    "sha": "617367e"
-   },
-   {
-    "name": "Live Deploy (Journal master)",
-    "branch": "master",
-    "event": "workflow_dispatch",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-29T11:09:43Z",
-    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46255851278",
-    "sha": "617367e"
-   },
-   {
-    "name": "PR-AutoMerge (Dependabot -> dev)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-11-29T11:09:31Z",
-    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46255835019",
-    "sha": "01729fd"
-   },
-   {
-    "name": "Check (Journal)",
-    "branch": "dev",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-29T11:08:51Z",
-    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46255779375",
-    "sha": "617367e"
-   },
-   {
-    "name": "Preview (Journal dev)",
-    "branch": "dev",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-29T11:08:51Z",
-    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46255779357",
     "sha": "617367e"
    },
    {
@@ -384,7 +424,20 @@
     "author": "nimmsel23"
    }
   ],
-  "pulls": [],
+  "pulls": [
+   {
+    "number": 69,
+    "title": "Cutover: dashboard engine in vitalos-org",
+    "created_at": "2026-11-29T14:09:29Z",
+    "updated_at": "2026-11-29T14:09:29Z",
+    "labels": [],
+    "url": "https://github.com/nimmsel23/journal-dev/pull/69",
+    "author": "nimmsel23",
+    "head": "migration/vitalos-org-engine-cutover",
+    "base": "master",
+    "draft": true
+   }
+  ],
   "live_sites": [
    "https://habit-vos.web.app",
    "https://journal-vos.web.app",
