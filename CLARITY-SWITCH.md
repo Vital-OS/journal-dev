@@ -44,14 +44,14 @@ funktionieren offline und ohne KI, „Ohne KI im Journal speichern“ reicht:
 - morgens (4–11 Uhr) Contemplation: „Die Wahrheit für mich heute ist …“;
 - tagsüber der Switch: die drei Einstiegsfragen (Kap. 5); die Vertiefung
   (Fragen 2–4 je Säule) stellt die KI-Rückfrage entlang des Katalogs;
-- abends (ab 18 Uhr) Daily Examen (Kap. 7), auf vier Fragen verdichtet:
-  Blick des inneren Königs auf den Tag, Dank, Licht/Schatten, ein Vorsatz für
-  morgen. Mustersuche und tiefere Rückschau gehören nach Operate (AlphaOS).
+- abends (ab 18 Uhr) Daily Examen (Kap. 7), auf drei Fragen verdichtet:
+  Dank, Licht/Schatten, ein Vorsatz für morgen. Mustersuche und tiefere
+  Rückschau gehören nach Operate (AlphaOS).
 
-„God / God's will“ aus dem Buch wird als innerer König bzw. dessen Führung
-(Krönung) übersetzt, wie in AlphaOS (Owner 2026-11-29): Clarity Switch ist die
-vereinfachte Stufe von AlphaOS, Observe führt nach Operate. „Ausrichtung“ wird
-bewusst nicht verwendet (klingt nach momentanem Ego).
+Die Gottes-Sprache des Buchs wird schlicht übertragen: „God's will“ = innere
+Führung (Owner 2026-11-29), nicht „Ausrichtung“ (klingt nach momentanem Ego)
+und keine wörtliche König-Sprache in der App. Observe bleibt im
+Clarity-Rahmen; Operate nimmt AlphaOS auf.
 
 Ein Tipp hängt `Leitfrage: <Frage>` an den Entwurf; die Antwort steht darunter.
 Der Backend-Prompt (~/dev/backend) spiegelt die Antwort, nicht die Leitfrage,
