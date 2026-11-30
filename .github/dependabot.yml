@@ -11,7 +11,6 @@ updates:
   commit-message:
     prefix: ci
   directory: /
-  target-branch: dev
   groups:
     actions:
       patterns:
@@ -27,7 +26,6 @@ updates:
     prefix: deps
   directories:
   - /
-  target-branch: dev
   cooldown:
     default-days: 7
   groups:

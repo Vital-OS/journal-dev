@@ -1,7 +1,7 @@
 # Standalone-Prod Journal: Push auf master deployt live (nur CI).
 # Hosting: v2 = vos-journal (+ /mini/* Solo-Icons); alias = journal-vos; door/voice/game/tent/habits = 301.
 #
-# Auslöser: push auf master und workflow_dispatch (automerge.yml) -> baut und deployt live (nur master).
+# Auslöser: push auf master und workflow_dispatch -> baut und deployt live (nur master).
 # Push auf `ci-test/**` -> reiner Build-Test, KEIN Deploy.
 
 name: Live Deploy (Journal master)

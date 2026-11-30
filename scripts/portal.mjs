@@ -34,7 +34,12 @@ const readJson = (p) => { try { return JSON.parse(fs.readFileSync(p, "utf8")); }
 const readText = (p) => { try { return fs.readFileSync(p, "utf8"); } catch { return ""; } };
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const url = (site) => `https://${site}.web.app`;
-const repoPages = (repo) => `https://nimmsel23.github.io/${repo}/`;
+const MOVED_REPOS = new Set([
+  "vitalos", "fitness-dev", "fuel-dev", "journal-dev", "habits-dev",
+  "learn-dev", "relax-dev", "6pack-dev", "plan-dev", "skills-dev",
+]);
+const repoPages = (repo) =>
+  `https://${MOVED_REPOS.has(repo) ? "vital-os" : "nimmsel23"}.github.io/${repo}/`;
 let stale = 0;
 
 function write(file, content) {
@@ -166,8 +171,8 @@ const REDIRECT = `<!doctype html><meta charset="utf-8"><title>VitalOS App-Links<
 function navLinks(extra = []) {
   const links = [
     ["Org (nimmsel23/vos)", "https://github.com/nimmsel23/vos"],
-    ["Entwicklungsdashboard", "https://nimmsel23.github.io/vitalos/"],
-    ["App-Links & APKs", "https://nimmsel23.github.io/vitalos/apps.html"],
+    ["Entwicklungsdashboard", "https://vital-os.github.io/vitalos/"],
+    ["App-Links & APKs", "https://vital-os.github.io/vitalos/apps.html"],
     ["Org-Dashboards", "https://vos-dev-dashboards.web.app"],
     ...extra,
   ];
@@ -247,8 +252,8 @@ if (flag("--all")) {
   write(path.join(metaRoot, "portal/index.html"), dash);
   // GitHub Pages publiziert nur /docs — stabiler Spiegel + Raw-Links aufs Overlay.
   const pagesDash = dash
-    .replaceAll('href="./registry.json"', 'href="https://github.com/nimmsel23/vitalos/blob/master/portal/registry.json"')
-    .replaceAll('href="./dev-status.json"', 'href="https://github.com/nimmsel23/vitalos/blob/master/portal/dev-status.json"');
+    .replaceAll('href="./registry.json"', 'href="https://github.com/Vital-OS/vitalos/blob/master/portal/registry.json"')
+    .replaceAll('href="./dev-status.json"', 'href="https://github.com/Vital-OS/vitalos/blob/master/portal/dev-status.json"');
   write(path.join(metaRoot, "docs/apps.html"), pagesDash);
   // Alter Pfad bleibt als Weiterleitung, damit bestehende Links nicht brechen.
   write(path.join(metaRoot, "docs/dev-dashboard.html"), REDIRECT);

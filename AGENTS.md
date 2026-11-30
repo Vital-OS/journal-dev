@@ -1,6 +1,6 @@
 ## Zusammenführung seit 2026-11-06
 
-**Simplicity (Owner 2026-11-11):** So simpel wie möglich. Ausnahme nur `vitalos/prod`. CI-Spine: Check → automerge-pr → automerge → Deploy (CI.md §1).
+**Simplicity (Owner 2026-11-11):** So simpel wie möglich. Ausnahme nur `vitalos/prod`. CI-Spine seit 2026-11-30: Check auf PR und auf `master` → Org-Bot mergt grün → Deploy. Promote `dev → master` und Dependabot-AutoMerge nach `dev` sind stillgelegt.
 
 Habits-Hosting (`habit-vos`) ist ein Journal-Flavor-Build (`deploy:habits`, Default `#v2/habits`).
 `apps/habits` ist Legacy-Shell (nicht mehr Live-Deploy-Quelle). Node-Backend gehört
@@ -11,17 +11,18 @@ ausschließlich nach `~/dev/backend/`. Siehe `docs/CONSOLIDATION.md`.
 <!-- release-weg:start -->
 ## Release-Weg und Branches (Journal)
 
-Stand 2026-11-09. Ausführlich: `~/vitalos/docs/DEPLOYMENT.md`.
+Stand 2026-11-30. Entscheid: `nimmsel23/vos` `org/DECISIONS/2026-11-30-trunk-based-dev-repos.md` (vos#187).
 
-**dev → master** (+ Shell-Pin auf `origin/master`)
+**PRs direkt gegen `master`** (+ Shell-Pin auf `origin/master`)
 
-| Branch | Rolle | Lokal |
-|---|---|---|
-| `dev` | Edits und Previews (Preview-Channel `dev`, PR-Channel je PR) | ja — dieser Klon steht fest auf `dev` |
-| `master` | **Standalone-Prod** — Kanon **`vos-journal`** (+ `/mini/{door,voice,game,tent,habits}`); Legacy-Sites nur 301. Deploy nur per CI | nein, lokal nicht nötig |
-| `vitalos` | **Legacy** (darf remote noch existieren) — kein Pin-Ziel mehr | nicht für Shell nutzen |
+| Branch | Rolle |
+|---|---|
+| `master` | Einziger Hauptbranch. **Standalone-Prod** — Kanon **`vos-journal`** (+ `/mini/{door,voice,game,tent,habits}`); Legacy-Sites nur 301. Check und Live-Deploy laufen auf Push. |
+| `codex/` `vibe/` `claude/` `research/` `orch/` | Arbeitsbranches. PR gegen `master`, Org-Bot mergt bei grünen Checks. |
+| `vitalos` | **Legacy** (darf remote noch existieren) — kein Pin-Ziel mehr. |
 
-- Release (automatisch): `dev` committen und pushen. Nach grünem Check promotet `automerge.yml` nach `master` und startet den Live-Deploy. Direkte Pushes auf `master` vermeiden; Hotfixes über `dev`.
+- Release: Arbeitsbranch pushen, PR gegen `master` (kein Draft). Nach grünem Check mergt der Org-Bot. Push auf `master` startet den Live-Deploy. Kein Promote `dev → master`.
+- `dev` weder neu anlegen noch löschen. In diesem Repo fehlt der Branch.
 - Shell: `vos-release` / `vos-ship` pinnt `origin/master` (detached im `*-app`) und bumpt den Meta-Pointer → `deploy-shell.yml`. Vorher `vos-overview`.
 - `.gitmodules` im Meta-Repo: `branch = master`. Kein Auto-Vorspulen eines App-Branches `vitalos` mehr.
 - Parallel-Branches/Worktrees nur mit Owner-Ausnahme.
