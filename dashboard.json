@@ -1,15 +1,15 @@
 {
  "evidence": {
-  "generated_at": "2026-11-29T16:18:13+00:00",
-  "repo": "nimmsel23/journal-dev",
+  "generated_at": "2026-11-30T02:15:38+00:00",
+  "repo": "Vital-OS/journal-dev",
   "meta": {
    "name": "journal-dev",
    "description": "VOS Journal PWA",
-   "html_url": "https://github.com/nimmsel23/journal-dev",
-   "pushed_at": "2026-11-29T16:17:52Z",
+   "html_url": "https://github.com/Vital-OS/journal-dev",
+   "pushed_at": "2026-11-30T02:15:17Z",
    "default_branch": "master",
    "visibility": "public",
-   "pages_url": "https://nimmsel23.github.io/journal-dev/"
+   "pages_url": "https://vital-os.github.io/journal-dev/"
   },
   "package": {
    "name": "@vos/journal",
@@ -17,18 +17,32 @@
   },
   "branches": {
    "main": "master",
-   "has_dev": true,
-   "dev_behind": 0,
-   "dev_ahead": 0,
-   "oldest_unpromoted": null,
-   "dev_head": "97215a3 2026-11-29T17:17:47+01:00",
-   "master_head": "97215a3 2026-11-29T17:17:47+01:00"
+   "has_dev": false,
+   "master_head": "0f13495 2026-11-30T03:15:14+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "97215a382bc529136231d9889b5ed5d451f8fa27"
+   "sha": "0f13495d8052883a353ea6a87057d00bc44ed966"
   },
   "commits": [
+   {
+    "sha": "0f13495",
+    "date": "2026-11-30T03:15:14+01:00",
+    "author": "nimmsel23",
+    "subject": "promote: dev nach master (#72)"
+   },
+   {
+    "sha": "0396902",
+    "date": "2026-11-29T22:20:12Z",
+    "author": "dependabot[bot]",
+    "subject": "deps: bump the minor-and-patch group across 1 directory with 5 updates (#71)"
+   },
+   {
+    "sha": "1318e68",
+    "date": "2026-11-29T22:18:12Z",
+    "author": "dependabot[bot]",
+    "subject": "ci: bump the actions group with 2 updates (#70)"
+   },
    {
     "sha": "97215a3",
     "date": "2026-11-29T17:17:47+01:00",
@@ -130,34 +144,12 @@
     "date": "2026-11-26T12:36:30+01:00",
     "author": "Alpha",
     "subject": "fix(voice): VOICE-GPT-Daten unter journal/{uid} statt fitness/{uid}"
-   },
-   {
-    "sha": "9e00b17",
-    "date": "2026-11-26T12:21:28+01:00",
-    "author": "Alpha",
-    "subject": "feat(voice): VOICE-GPT hinter dem Voice-Modul"
-   },
-   {
-    "sha": "f17fbdf",
-    "date": "2026-11-24T10:39:39+01:00",
-    "author": "nimmsel23",
-    "subject": "ci: Merge nur mit --match-head-commit des geprüften Heads"
-   },
-   {
-    "sha": "0c87eb0",
-    "date": "2026-11-24T10:38:31+01:00",
-    "author": "nimmsel23",
-    "subject": "ci: keine Zweitfreigabe mehr, Merge sobald Checks grün (Owner Daniel 24.11.2026 10:33)"
    }
   ],
   "activity": [
    {
-    "day": "2026-11-09",
-    "n": 23
-   },
-   {
     "day": "2026-11-10",
-    "n": 22
+    "n": 17
    },
    {
     "day": "2026-11-11",
@@ -233,49 +225,43 @@
    },
    {
     "day": "2026-11-29",
-    "n": 9
+    "n": 11
+   },
+   {
+    "day": "2026-11-30",
+    "n": 1
    }
   ],
   "workflows": [
+   {
+    "name": "Auto-Promote dev -> master (Check (Journal))",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-11-30T02:15:17Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46339722848",
+    "sha": "0f13495"
+   },
    {
     "name": "Live Deploy (Journal master)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-11-29T16:17:53Z",
-    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46283208358",
-    "sha": "97215a3"
+    "created_at": "2026-11-30T02:15:17Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46339722764",
+    "sha": "0f13495"
    },
    {
-    "name": "Auto-Promote dev -> master (Check (Journal))",
-    "branch": "master",
-    "event": "push",
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dev",
+    "event": "pull_request_target",
     "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-29T16:17:53Z",
-    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46283208285",
-    "sha": "97215a3"
-   },
-   {
-    "name": "Preview (Journal dev)",
-    "branch": "dev",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-11-29T16:17:51Z",
-    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46283205347",
-    "sha": "97215a3"
-   },
-   {
-    "name": "Check (Journal)",
-    "branch": "dev",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-11-29T16:17:51Z",
-    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46283205345",
-    "sha": "97215a3"
+    "conclusion": "failure",
+    "created_at": "2026-11-30T02:15:14Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46339716757",
+    "sha": "0396902"
    },
    {
     "name": "Gemini CI Agent",
@@ -283,9 +269,9 @@
     "event": "workflow_run",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-11-29T16:14:57Z",
-    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46282920622",
-    "sha": "f03b56e"
+    "created_at": "2026-11-30T02:15:13Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46339715790",
+    "sha": "97215a3"
    },
    {
     "name": "PR-AutoMerge (Dependabot -> dev)",
@@ -293,9 +279,169 @@
     "event": "workflow_run",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-11-29T16:14:13Z",
-    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46282854533",
-    "sha": "f03b56e"
+    "created_at": "2026-11-30T02:14:41Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46339659238",
+    "sha": "97215a3"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "dev",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T02:14:06Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46339599497",
+    "sha": "0396902"
+   },
+   {
+    "name": "Preview (Journal dev)",
+    "branch": "dev",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T02:14:06Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46339599231",
+    "sha": "0396902"
+   },
+   {
+    "name": "Check (Journal)",
+    "branch": "dev",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T02:14:06Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46339599180",
+    "sha": "0396902"
+   },
+   {
+    "name": "Gemini CI Agent",
+    "branch": "dev",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T02:14:06Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46339599167",
+    "sha": "0396902"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-11-30T01:23:14Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46334572471",
+    "sha": "97215a3"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/npm_and_yarn/dev/minor-and-patch-b8ffd87d6a",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-11-29T22:17:18Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46316940202",
+    "sha": "537ed98"
+   },
+   {
+    "name": "Check (Journal)",
+    "branch": "dependabot/npm_and_yarn/dev/minor-and-patch-b8ffd87d6a",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T22:17:17Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46316938398",
+    "sha": "537ed98"
+   },
+   {
+    "name": "Preview (Journal dev)",
+    "branch": "dependabot/npm_and_yarn/dev/minor-and-patch-b8ffd87d6a",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-11-29T22:17:17Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46316938307",
+    "sha": "537ed98"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "dependabot/npm_and_yarn/dev/minor-and-patch-b8ffd87d6a",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T22:17:17Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46316938265",
+    "sha": "537ed98"
+   },
+   {
+    "name": "Gemini CI Agent",
+    "branch": "dependabot/npm_and_yarn/dev/minor-and-patch-b8ffd87d6a",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T22:17:15Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46316936393",
+    "sha": "537ed98"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/github_actions/dev/actions-87f636adcc",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-11-29T22:12:08Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46316440679",
+    "sha": "eb3ea67"
+   },
+   {
+    "name": "Check (Journal)",
+    "branch": "dependabot/github_actions/dev/actions-87f636adcc",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T22:12:08Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46316440314",
+    "sha": "eb3ea67"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "dependabot/github_actions/dev/actions-87f636adcc",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T22:12:08Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46316440282",
+    "sha": "eb3ea67"
+   },
+   {
+    "name": "Gemini CI Agent",
+    "branch": "dependabot/github_actions/dev/actions-87f636adcc",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T22:12:06Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46316438116",
+    "sha": "eb3ea67"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T21:26:39Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46312175610",
+    "sha": "97215a3"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T20:57:09Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46309369788",
+    "sha": "97215a3"
    },
    {
     "name": "Merge-Agent",
@@ -304,7 +450,7 @@
     "status": "completed",
     "conclusion": "success",
     "created_at": "2026-11-29T14:09:32Z",
-    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46271268272",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46271268272",
     "sha": "9bd25c1"
    },
    {
@@ -314,7 +460,7 @@
     "status": "completed",
     "conclusion": "success",
     "created_at": "2026-11-29T14:09:32Z",
-    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46271268253",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46271268253",
     "sha": "9bd25c1"
    },
    {
@@ -324,7 +470,7 @@
     "status": "completed",
     "conclusion": "skipped",
     "created_at": "2026-11-29T14:09:32Z",
-    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46271268167",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46271268167",
     "sha": "9bd25c1"
    },
    {
@@ -334,38 +480,8 @@
     "status": "completed",
     "conclusion": "success",
     "created_at": "2026-11-29T14:09:32Z",
-    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46271268162",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46271268162",
     "sha": "9bd25c1"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-29T13:11:53Z",
-    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46266176113",
-    "sha": "0cbd539"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-29T12:39:16Z",
-    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46263401392",
-    "sha": "617367e"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-29T10:59:38Z",
-    "url": "https://github.com/nimmsel23/journal-dev/actions/runs/46254990848",
-    "sha": "4f02f71"
    }
   ],
   "issues": [
@@ -375,7 +491,7 @@
     "created_at": "2026-11-29T12:42:30Z",
     "updated_at": "2026-11-29T12:42:30Z",
     "labels": [],
-    "url": "https://github.com/nimmsel23/journal-dev/issues/68",
+    "url": "https://github.com/Vital-OS/journal-dev/issues/68",
     "author": "nimmsel23"
    },
    {
@@ -384,7 +500,7 @@
     "created_at": "2026-11-29T12:42:29Z",
     "updated_at": "2026-11-29T12:42:29Z",
     "labels": [],
-    "url": "https://github.com/nimmsel23/journal-dev/issues/67",
+    "url": "https://github.com/Vital-OS/journal-dev/issues/67",
     "author": "nimmsel23"
    },
    {
@@ -393,7 +509,7 @@
     "created_at": "2026-11-29T12:42:28Z",
     "updated_at": "2026-11-29T12:42:28Z",
     "labels": [],
-    "url": "https://github.com/nimmsel23/journal-dev/issues/66",
+    "url": "https://github.com/Vital-OS/journal-dev/issues/66",
     "author": "nimmsel23"
    },
    {
@@ -402,7 +518,7 @@
     "created_at": "2026-11-29T12:42:27Z",
     "updated_at": "2026-11-29T12:42:27Z",
     "labels": [],
-    "url": "https://github.com/nimmsel23/journal-dev/issues/65",
+    "url": "https://github.com/Vital-OS/journal-dev/issues/65",
     "author": "nimmsel23"
    },
    {
@@ -411,7 +527,7 @@
     "created_at": "2026-11-29T12:42:25Z",
     "updated_at": "2026-11-29T12:42:25Z",
     "labels": [],
-    "url": "https://github.com/nimmsel23/journal-dev/issues/64",
+    "url": "https://github.com/Vital-OS/journal-dev/issues/64",
     "author": "nimmsel23"
    },
    {
@@ -420,7 +536,7 @@
     "created_at": "2026-11-29T12:42:23Z",
     "updated_at": "2026-11-29T12:42:23Z",
     "labels": [],
-    "url": "https://github.com/nimmsel23/journal-dev/issues/63",
+    "url": "https://github.com/Vital-OS/journal-dev/issues/63",
     "author": "nimmsel23"
    }
   ],
@@ -431,7 +547,7 @@
     "created_at": "2026-11-29T14:09:29Z",
     "updated_at": "2026-11-29T14:09:29Z",
     "labels": [],
-    "url": "https://github.com/nimmsel23/journal-dev/pull/69",
+    "url": "https://github.com/Vital-OS/journal-dev/pull/69",
     "author": "nimmsel23",
     "head": "migration/vitalos-org-engine-cutover",
     "base": "master",
@@ -449,8 +565,27 @@
   ]
  },
  "assessment": {
-  "status": "green",
-  "signals": [],
+  "status": "red",
+  "signals": [
+   {
+    "level": "red",
+    "key": "ci:Auto-Promote dev -> master (Check (Journal)):master",
+    "text": "„Auto-Promote dev -> master (Check (Journal))“ auf master ist rot (failure, 0f13495)",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46339722848"
+   },
+   {
+    "level": "red",
+    "key": "ci:Org-Bot (PR anlegen & mergen):dev",
+    "text": "„Org-Bot (PR anlegen & mergen)“ auf dev ist rot (failure, 0396902)",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46339716757"
+   },
+   {
+    "level": "red",
+    "key": "ci:Org-Bot (PR anlegen & mergen):master",
+    "text": "„Org-Bot (PR anlegen & mergen)“ auf master ist rot (failure, 97215a3)",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46334572471"
+   }
+  ],
   "ai": null,
   "ai_at": null
  }
