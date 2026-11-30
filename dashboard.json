@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-11-30T02:15:38+00:00",
+  "generated_at": "2026-11-30T16:06:09+00:00",
   "repo": "Vital-OS/journal-dev",
   "meta": {
    "name": "journal-dev",
    "description": "VOS Journal PWA",
    "html_url": "https://github.com/Vital-OS/journal-dev",
-   "pushed_at": "2026-11-30T02:15:17Z",
+   "pushed_at": "2026-11-30T02:15:45Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/journal-dev/"
@@ -149,7 +149,7 @@
   "activity": [
    {
     "day": "2026-11-10",
-    "n": 17
+    "n": 0
    },
    {
     "day": "2026-11-11",
@@ -234,21 +234,71 @@
   ],
   "workflows": [
    {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T13:21:42Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46427610885",
+    "sha": "0f13495"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T12:22:59Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46418090939",
+    "sha": "0f13495"
+   },
+   {
     "name": "Auto-Promote dev -> master (Check (Journal))",
     "branch": "master",
-    "event": "push",
+    "event": "schedule",
     "status": "completed",
     "conclusion": "failure",
-    "created_at": "2026-11-30T02:15:17Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46339722848",
+    "created_at": "2026-11-30T11:46:33Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46412391216",
+    "sha": "0f13495"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T10:37:40Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46401780874",
+    "sha": "0f13495"
+   },
+   {
+    "name": "PR-AutoMerge (Dependabot -> dev)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T09:56:54Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46395329661",
+    "sha": "0f13495"
+   },
+   {
+    "name": "Gemini CI Agent",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T02:16:45Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46339878042",
     "sha": "0f13495"
    },
    {
     "name": "Live Deploy (Journal master)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-11-30T02:15:17Z",
     "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46339722764",
     "sha": "0f13495"
@@ -262,26 +312,6 @@
     "created_at": "2026-11-30T02:15:14Z",
     "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46339716757",
     "sha": "0396902"
-   },
-   {
-    "name": "Gemini CI Agent",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-30T02:15:13Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46339715790",
-    "sha": "97215a3"
-   },
-   {
-    "name": "PR-AutoMerge (Dependabot -> dev)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-11-30T02:14:41Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46339659238",
-    "sha": "97215a3"
    },
    {
     "name": "Merge-Agent",
@@ -322,16 +352,6 @@
     "created_at": "2026-11-30T02:14:06Z",
     "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46339599167",
     "sha": "0396902"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-11-30T01:23:14Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46334572471",
-    "sha": "97215a3"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -424,26 +444,6 @@
     "sha": "eb3ea67"
    },
    {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-29T21:26:39Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46312175610",
-    "sha": "97215a3"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-29T20:57:09Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46309369788",
-    "sha": "97215a3"
-   },
-   {
     "name": "Merge-Agent",
     "branch": "migration/vitalos-org-engine-cutover",
     "event": "pull_request",
@@ -485,6 +485,17 @@
    }
   ],
   "issues": [
+   {
+    "number": 73,
+    "title": "Dashboard-Lage: rot",
+    "created_at": "2026-11-30T02:15:44Z",
+    "updated_at": "2026-11-30T02:15:44Z",
+    "labels": [
+     "dashboard"
+    ],
+    "url": "https://github.com/Vital-OS/journal-dev/issues/73",
+    "author": "github-actions[bot]"
+   },
    {
     "number": 68,
     "title": "Spätere Entscheidung: GitHub behalten oder VitalOS nach GitLab migrieren",
@@ -571,19 +582,13 @@
     "level": "red",
     "key": "ci:Auto-Promote dev -> master (Check (Journal)):master",
     "text": "„Auto-Promote dev -> master (Check (Journal))“ auf master ist rot (failure, 0f13495)",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46339722848"
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46412391216"
    },
    {
     "level": "red",
     "key": "ci:Org-Bot (PR anlegen & mergen):dev",
     "text": "„Org-Bot (PR anlegen & mergen)“ auf dev ist rot (failure, 0396902)",
     "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46339716757"
-   },
-   {
-    "level": "red",
-    "key": "ci:Org-Bot (PR anlegen & mergen):master",
-    "text": "„Org-Bot (PR anlegen & mergen)“ auf master ist rot (failure, 97215a3)",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46334572471"
    }
   ],
   "ai": null,
