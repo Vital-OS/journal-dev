@@ -52,20 +52,20 @@
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
     "@noble/ciphers": "^2.4.0",
-    "@tanstack/react-query": "^5.107.1",
+    "@tanstack/react-query": "^5.108.3",
     "date-fns": "^4.4.0",
     "fflate": "^0.8.3",
-    "firebase": "^13.3.0",
+    "firebase": "^13.4.0",
     "framer-motion": "14.14.0",
-    "lucide-react": "^1.73.0",
+    "lucide-react": "^1.77.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "tailwind-merge": "^3.7.0"
+    "tailwind-merge": "^3.7.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
     "@vitejs/plugin-react": "6.3.0",
-    "autoprefixer": "^10.6.2",
+    "autoprefixer": "^10.7.0",
     "postcss": "^8.5.33",
     "tailwindcss": "^4.3.5",
     "vite": "8.3.8",
