@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-11-30T21:43:20+00:00",
+  "generated_at": "2026-11-30T23:43:00+00:00",
   "repo": "Vital-OS/journal-dev",
   "meta": {
    "name": "journal-dev",
    "description": "VOS Journal PWA",
    "html_url": "https://github.com/Vital-OS/journal-dev",
-   "pushed_at": "2026-11-30T21:42:57Z",
+   "pushed_at": "2026-11-30T23:42:40Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/journal-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "23b9f76 2026-11-30T21:42:53Z"
+   "master_head": "4d7ba49 2026-11-30T23:42:37Z"
   },
   "work": {
    "branch": "master",
-   "sha": "23b9f7672cfb28e25143701a1cebb77d73074380"
+   "sha": "4d7ba49e97d6f26ce6262b627ec313e9f32b4119"
   },
   "commits": [
+   {
+    "sha": "4d7ba49",
+    "date": "2026-11-30T23:42:37Z",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "ci: Dependabot-Läufe nicht an Pins und dem Functions-Pfad scheitern lassen (#77)"
+   },
    {
     "sha": "23b9f76",
     "date": "2026-11-30T21:42:53Z",
@@ -138,12 +144,6 @@
     "date": "2026-11-26T13:13:27+01:00",
     "author": "Alpha",
     "subject": "fix: let product shell enable server-backed smart logging"
-   },
-   {
-    "sha": "683c971",
-    "date": "2026-11-26T12:54:20+01:00",
-    "author": "Alpha",
-    "subject": "feat(voice): versteckter Tab #voice/settings für eigenen Gemini-Key (BYOK)"
    }
   ],
   "activity": [
@@ -229,19 +229,89 @@
    },
    {
     "day": "2026-11-30",
-    "n": 2
+    "n": 3
    }
   ],
   "workflows": [
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "check_suite",
+    "event": "check_run",
     "status": "completed",
     "conclusion": "skipped",
-    "created_at": "2026-11-30T21:43:03Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46519643813",
-    "sha": "23b9f76"
+    "created_at": "2026-11-30T23:42:46Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46539024205",
+    "sha": "4d7ba49"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/ci-fix-journal-dev-dependabot",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T23:42:45Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46539020744",
+    "sha": "3d6b52a"
+   },
+   {
+    "name": "Check (Journal)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-11-30T23:42:41Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46539011644",
+    "sha": "4d7ba49"
+   },
+   {
+    "name": "Live Deploy (Journal master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-11-30T23:42:41Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46539011636",
+    "sha": "4d7ba49"
+   },
+   {
+    "name": "Check (Journal)",
+    "branch": "codex/ci-fix-journal-dev-dependabot",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T21:56:26Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46521933731",
+    "sha": "3d6b52a"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/npm_and_yarn/minor-and-patch-b263e4e023",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T21:46:02Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46520160410",
+    "sha": "1f54cdf"
+   },
+   {
+    "name": "Check (Journal)",
+    "branch": "dependabot/npm_and_yarn/minor-and-patch-b263e4e023",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T21:46:01Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46520158377",
+    "sha": "1f54cdf"
+   },
+   {
+    "name": "Preview (Journal dev)",
+    "branch": "dependabot/npm_and_yarn/minor-and-patch-b263e4e023",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-11-30T21:46:01Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46520158300",
+    "sha": "1f54cdf"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -252,26 +322,6 @@
     "created_at": "2026-11-30T21:43:02Z",
     "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46519638968",
     "sha": "9dcc1e5"
-   },
-   {
-    "name": "Check (Journal)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-11-30T21:42:58Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46519626915",
-    "sha": "23b9f76"
-   },
-   {
-    "name": "Live Deploy (Journal master)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-11-30T21:42:58Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46519626906",
-    "sha": "23b9f76"
    },
    {
     "name": "Gemini CI Agent",
@@ -499,7 +549,7 @@
     "number": 73,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-11-30T02:15:44Z",
-    "updated_at": "2026-11-30T16:06:17Z",
+    "updated_at": "2026-11-30T21:43:26Z",
     "labels": [
      "dashboard"
     ],
@@ -562,6 +612,21 @@
    }
   ],
   "pulls": [
+   {
+    "number": 76,
+    "title": "deps: bump the minor-and-patch group across 1 directory with 2 updates",
+    "created_at": "2026-11-30T21:45:54Z",
+    "updated_at": "2026-11-30T23:42:44Z",
+    "labels": [
+     "dependencies",
+     "javascript"
+    ],
+    "url": "https://github.com/Vital-OS/journal-dev/pull/76",
+    "author": "dependabot[bot]",
+    "head": "dependabot/npm_and_yarn/minor-and-patch-b263e4e023",
+    "base": "master",
+    "draft": false
+   },
    {
     "number": 69,
     "title": "Cutover: dashboard engine in vitalos-org",
