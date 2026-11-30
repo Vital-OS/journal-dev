@@ -1,3 +1,0 @@
-allowBuilds:
-  protobufjs: true
-  '@firebase/util': true
