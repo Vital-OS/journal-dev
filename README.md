@@ -32,7 +32,7 @@ pnpm test
 pnpm run build:cloud
 ```
 
-Entwickelt wird auf `dev`. Ein Push auf `dev` baut in der CI einen 24-h-Preview-Channel, ein Push auf `master`
+Gearbeitet wird per PR gegen `master`. Die CI baut je PR einen 24-h-Preview-Kanal, ein Push auf `master`
 deployt kanonisch **`vos-journal.web.app`** (`journal-vos` nur Redirect). Befehle und Targets:
 [`DEPLOYMENT.md`](DEPLOYMENT.md).
 

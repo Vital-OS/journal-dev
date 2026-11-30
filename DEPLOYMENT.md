@@ -1,17 +1,16 @@
 # Journal — Deployment
 
-Entwicklung auf `dev`, Live auf `master`. Gebaut und deployt wird standalone (kein VitalOS-Checkout nötig, siehe
+`master` ist der einzige Hauptbranch (Entscheid 2026-11-30, vos#187). Gebaut und deployt wird standalone (kein VitalOS-Checkout nötig, siehe
 [`STANDALONE.md`](STANDALONE.md)); Hosting liegt im Firebase-Projekt `fitness-aos`.
 
 ## Ablauf
 
-1. **Entwickeln auf `dev`** (`pnpm run dev`, `pnpm test`, `pnpm run build:cloud`). Nach jeder fertigen Änderung committen.
-2. **Push auf `dev`** startet die Preview-CI: Test → `build:firebase` → Preview-Channel `dev`, 24 h gültig, Link per
-   Telegram. Gleiches gilt für Pull Requests gegen `dev`/`master` (eigener Channel pro PR).
+1. **Entwickeln** (`pnpm run dev`, `pnpm test`, `pnpm run build:cloud`) auf einem Arbeitsbranch (`codex/`, `vibe/`, `claude/`, `research/`, `orch/`).
+2. **PR gegen `master`** startet Check und Preview-CI: Test → Build → eigener Preview-Kanal je PR, 24 h gültig. Es gibt keinen festen Kanal `dev` und keine Telegram-Nachricht.
 3. **Prüfen** auf Handy/iPad mit dem Preview-Link.
-4. **Merge nach `master`** und Push startet die Live-CI: Test → Flavor-Builds → Deploy;
+4. **Merge nach `master`** (Org-Bot bei grünen Checks) startet die Live-CI: Flavor-Builds → Deploy;
    **kanonisch `vos-journal.web.app`** (Target `v2`). `journal-vos.web.app` ist nur noch
-   301-Redirect auf `vos-journal`. Danach Telegram-Nachricht.
+   301-Redirect auf `vos-journal`.
 5. **Nach vitalos übernehmen** (siehe unten).
 
 Beide Workflows (`.github/workflows/preview-dev.yml`, `deploy-master.yml`) laufen nur bei Änderungen an `src/`,
@@ -43,12 +42,11 @@ Solo-Icons: Manifest unter `https://vos-journal.web.app/mini/<id>/` (gleiche Ori
 - `pnpm run release` = `vos-release-pr journal` (Alt-Gen-PR-Weg), **kein** Versionsbump.
 - **Semver (CEO C-012, Option B):** Anzeige = `package.json` `version` + Build-SHA
   (`vite` → `__APP_VERSION__`). Baseline `0.2.0` (`1.0.0` erst beim Play-Store-Produktionsrelease;
-  die Zwischenstände `1.0.0`/`1.0.1` sind abgelöst). Version **nur auf `dev`**
+  die Zwischenstände `1.0.0`/`1.0.1` sind abgelöst). Version im PR gegen `master`
   bewusst mitbumpen (PATCH = Fix/CI/Docs, MINOR = sichtbares Feature, MAJOR = Breaking
-  Client-Daten/Routing). Auto-Promote trägt die Zahl nach `master` — kein Autobump.
-  Dabei setzt `automerge.yml` den annotated Tag `journal-v<version>` auf den Promote-Commit;
-  existiert der Tag, bleibt er liegen.
-- Lokale Vorschau über einen 24-h-Channel `preview` (Link per Telegram, Zugangsdaten aus `~/.env/fitness.env`):
+  Client-Daten/Routing). Kein Autobump. Der annotated Tag `journal-v<version>` hing am
+  stillgelegten Auto-Promote (`automerge.yml`); existiert ein Tag, bleibt er liegen.
+- Lokale Vorschau über einen 24-h-Channel `preview` (Zugangsdaten aus `~/.env/fitness.env`):
   `pnpm run deploy:preview` (`scripts/deploy-preview.mjs`).
 - CI (`deploy-master.yml`) deployt Redirect + `v2` + Flavors. Lokal `deploy`/`deploy:cloud` = nur kanonisches `v2`.
 - Firebase veröffentlicht ausschließlich aus dem jeweiligen Build-Ordner. Ein `firebase deploy` kann im Aufräumschritt
@@ -57,8 +55,8 @@ Solo-Icons: Manifest unter `https://vos-journal.web.app/mini/<id>/` (gleiche Ori
 ## Lokale Hooks
 
 `.githooks/post-commit` löst bei einem Commit **auf `master`** (mit Änderungen unter `src/`, `public/`, `index.html`,
-`vite.config*`, `package.json`, `firebase.json`) `npm run deploy` aus. Auf `dev` passiert nichts. Commits auf `master`
-also nur bewusst und nur mit OK.
+`vite.config*`, `package.json`, `firebase.json`) `npm run deploy` aus. Commits auf `master`
+also nur bewusst und nur mit OK. Der normale Weg ist der PR.
 
 ## Desktop-Prod
 
@@ -68,9 +66,9 @@ Zeit vor dem Standalone-Build; ob diese Logik noch gebraucht wird, ist ungeprüf
 
 ## VitalOS-Release
 
-Nach dem Committen: `pnpm run deploy:vos` (oder `journal-release` aus `~/vitalos/bin`). Der Befehl nutzt
-`vos-release journal --yes`: `dev` pushen, in `vitalos/journal-app` nach `vitalos` mergen, den Branch pushen und den
-Journal-Gitlink in VitalOS committen und pushen. Der Parent-Push stößt das CI-Deployment an.
+Nach dem Merge auf `master`: `pnpm run deploy:vos` (oder `journal-release` aus `~/vitalos/bin`). Der Befehl nutzt
+`vos-release journal --yes` und pinnt `origin/master` in `vitalos/journal-app`. Der Parent-Push stößt das CI-Deployment an.
+Ein eigener Push auf einen `dev`-Branch ist kein Schritt dieses Repos mehr.
 
 Der VitalOS-Checkout mit `bin/vos-release` muss neben `journal-dev` liegen oder über `PATH` erreichbar sein. Der Helper
 prüft Branches und Arbeitsverzeichnisse und fragt nicht erneut nach Bestätigung. `pnpm run deploy:vos -- --dry-run` zeigt
