@@ -11,7 +11,6 @@ updates:
   commit-message:
     prefix: ci
   directory: /
-  target-branch: dev
   groups:
     actions:
       patterns:
@@ -27,7 +26,26 @@ updates:
     prefix: deps
   directories:
   - /
-  target-branch: dev
+  # functions/ hat kein package.json (Lockfiles verwaist, Quellen im Backend).
+  # Verzeichnis aus den Updates nehmen, ohne eigenen Eintrag und ohne ignore.
+  # Die Lockfiles bleiben. Pins stehen in pnpm-workspace.yaml.
+  exclude-paths:
+  - "functions"
+  - "functions/**"
+  # Exakte Versionen stehen in pnpm-workspace.yaml unter overrides
+  # (vite 8.3.6, @vitejs/plugin-react 6.2.1, framer-motion/motion-dom 14.10.1,
+  # motion-utils 14.7.0, rolldown 1.2.16, rollup 4.68.0, @firebase/util 1.12.1).
+  # pnpm lässt Dependabot diese Pakete nicht anheben (PnpmNoChangeError);
+  # die Pins werden nur dort gepflegt. Der Bereichs-Override @grpc/grpc-js bleibt offen.
+  ignore:
+  - dependency-name: vite
+  - dependency-name: "@vitejs/plugin-react"
+  - dependency-name: framer-motion
+  - dependency-name: motion-dom
+  - dependency-name: motion-utils
+  - dependency-name: rolldown
+  - dependency-name: rollup
+  - dependency-name: "@firebase/util"
   cooldown:
     default-days: 7
   groups:

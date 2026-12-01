@@ -1,4 +1,6 @@
-# Check für Journal: Test + Build auf jedem PR/dev-Push, ohne Deploy und ohne Firebase-Secrets.
+# Check für Journal: Test + Build auf jedem PR gegen master und auf jedem Push
+# auf master, ohne Deploy und ohne Firebase-Secrets. Der grüne master-Lauf ist
+# die Voraussetzung für auto-shell-pins in Vital-OS/vitalos.
 #
 # Gleicher Aufbau wie preview-dev.yml (Journal baut standalone, kein vitalos-Checkout),
 # aber ohne Pfadfilter und ohne Preview (Muster aus fitness-dev/check.yml).
@@ -8,9 +10,9 @@ name: Check (Journal)
 on:
   workflow_dispatch:
   push:
-    branches: [dev]
+    branches: [master]
   pull_request:
-    branches: [master, dev]
+    branches: [master]
 
 concurrency:
   group: check-${{ github.ref }}

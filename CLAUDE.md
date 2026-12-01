@@ -88,16 +88,16 @@ Details zu v2, Door, Game, Tent und Taskwarrior-Sync: [`JOURNAL-V2.md`](JOURNAL-
 
 ## CI und Deploy
 
-- **Preview-CI** (`preview-dev.yml`): Push auf `dev` oder PR → `pnpm install --frozen-lockfile`, `pnpm test`,
-  `build:firebase`, Preview-Channel (24 h) mit Link per Telegram.
-- **Live-CI** (`deploy-master.yml`): Push auf `master` → Test, Flavor-Builds, Deploy; kanonisch **`vos-journal.web.app`** (Target `v2`). `journal-vos` nur noch 301 → vos-journal.
+- **Check** (`check.yml`): jeder PR gegen `master` und jeder Push auf `master` → `pnpm install --frozen-lockfile`, `pnpm test`, Build. Kein Deploy.
+- **Preview-CI** (`preview-dev.yml`): PR gegen `master` → Test, Build, Preview-Kanal je PR (24 h). Kein fester Kanal `dev`, kein Telegram.
+- **Live-CI** (`deploy-master.yml`): Push auf `master` → Flavor-Builds, Deploy; kanonisch **`vos-journal.web.app`** (Target `v2`). `journal-vos` nur noch 301 → vos-journal.
 - **Lokaler Hook** `.githooks/post-commit`: ein Commit **auf `master`** mit Änderungen unter `src/`, `public/`,
-  `index.html`, `vite.config*`, `package.json` oder `firebase.json` löst `npm run deploy` aus. Auf `dev` passiert nichts.
+  `index.html`, `vite.config*`, `package.json` oder `firebase.json` löst `npm run deploy` aus.
 - Sechs Hosting-Targets (`journal`, `v2`, `door`, `voice`, `game`, `tent`); Befehle in [`DEPLOYMENT.md`](DEPLOYMENT.md).
-- **Nach vitalos:** `journal-release` bzw. `pnpm run deploy:vos` (`vos-release journal`).
+- **Nach vitalos:** `journal-release` bzw. `pnpm run deploy:vos` (`vos-release journal`). Die Shell pinnt `origin/master`.
 
-**Regeln**: Kein `firebase deploy`, kein `deploy:*`, kein Prod-Restart und kein Commit auf `master` ohne ausdrückliches
-OK. Entwickelt wird auf `dev`; nach jeder fertigen Änderung committen. Tests (`pnpm test`) und ein Build müssen vorher
+**Regeln**: Kein `firebase deploy`, kein `deploy:*`, kein Prod-Restart und kein direkter Push auf `master` ohne ausdrückliches
+OK. Gearbeitet wird auf `codex/` `vibe/` `claude/` `research/` `orch/` mit PR gegen `master`. `dev` nicht anlegen und nicht löschen. Tests (`pnpm test`) und ein Build müssen vorher
 grün sein.
 
 ## Google Tasks / Calendar
