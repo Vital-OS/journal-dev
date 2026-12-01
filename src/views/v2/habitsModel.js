@@ -1,3 +1,4 @@
+import { ACTIVITY_SOURCES } from '../../lib/habitEvidence.js';
 import { addDays, format, parseISO } from 'date-fns';
 
 export const CATEGORIES = ['body', 'being', 'balance', 'business'];
@@ -16,7 +17,8 @@ export function habitFields(draft) {
   if (weekdays.some((d) => !Number.isInteger(d) || d < 0 || d > 6)) throw new Error('Ungültige Wochentage.');
   const timesPerPeriod = Number(frequency.timesPerPeriod ?? 1);
   if (!Number.isInteger(timesPerPeriod) || timesPerPeriod < 1 || timesPerPeriod > 31) throw new Error('Monatsziel muss zwischen 1 und 31 liegen.');
-  return { name, category, frequency: { type: frequency.type, weekdays, timesPerPeriod } };
+  if (draft.activitySource != null && !Object.hasOwn(ACTIVITY_SOURCES, draft.activitySource)) throw new Error('Unbekannte Aktivitätsquelle.');
+  return { name, category, ...(draft.activitySource ? { activitySource: draft.activitySource } : {}), frequency: { type: frequency.type, weekdays, timesPerPeriod } };
 }
 
 // Eigene Habits des Nutzers. Versteckte System-Habits (hidden / systemTracker:

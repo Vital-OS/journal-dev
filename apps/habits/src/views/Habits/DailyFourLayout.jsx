@@ -220,7 +220,7 @@ export default function DailyFourLayout({
                     type="button"
                     aria-pressed={item.completed}
                     aria-label={`${label}: ${item.completed ? "Ausführung zurücknehmen" : "Als ausgeführt markieren"}`}
-                    disabled={saving || (futureDay && !item.completed)}
+                    disabled={saving || item.derived || (futureDay && !item.completed)} title={item.derived ? "Aus geloggten Aktivitäten" : undefined}
                     onClick={() => onToggleCompletion(key, !item.completed)}
                     className={`mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${item.completed ? "border-emerald-300 bg-emerald-300 text-slate-950" : "border-white/20 text-slate-500 hover:border-orange-300 hover:text-orange-200"}`}
                   >
@@ -235,8 +235,8 @@ export default function DailyFourLayout({
                       </summary>
                       <div className="mt-3 flex flex-wrap gap-2">
                         {skill && <button type="button" onClick={() => onOpenSkill?.(skill, { date, dimension: key, habitId: item.habitId, habitName: item.habitName })} className="inline-flex items-center gap-1 rounded-lg border border-white/10 px-3 py-2 text-slate-200 hover:border-orange-300">{skillLabel} öffnen <ArrowUpRight size={14} /></button>}
-                        {item.skillLinks?.includes("fitness") && <button type="button" disabled={saving || futureDay || fitnessSessionsLoading} onClick={() => toggleFitnessChooser(key)} className="rounded-lg border border-white/10 px-3 py-2 text-slate-200 hover:border-orange-300">{fitnessChooserFor === key ? "Auswahl schließen" : "Erfasste Trainingseinheit verknüpfen"}</button>}
-                        {["fuel", "relax"].filter((linkedSkill) => item.skillLinks?.includes(linkedSkill)).map((linkedSkill) => {
+                        {!item.derived && item.skillLinks?.includes("fitness") && <button type="button" disabled={saving || futureDay || fitnessSessionsLoading} onClick={() => toggleFitnessChooser(key)} className="rounded-lg border border-white/10 px-3 py-2 text-slate-200 hover:border-orange-300">{fitnessChooserFor === key ? "Auswahl schließen" : "Erfasste Trainingseinheit verknüpfen"}</button>}
+                        {["fuel", "relax"].filter((linkedSkill) => !item.derived && item.skillLinks?.includes(linkedSkill)).map((linkedSkill) => {
                           const chooserKey = `${key}:${linkedSkill}`;
                           const canonicalSkill = linkedSkill === "fuel" ? "nutrition" : linkedSkill;
                           const linkedLabel = linkedSkill === "fuel" ? "Ernährung" : "Relax";

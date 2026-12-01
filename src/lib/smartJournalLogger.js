@@ -1,3 +1,4 @@
+import { habitActivitySource } from './habitEvidence.js';
 import { getFunctions, httpsCallable } from "firebase/functions";
 import { app, auth } from "./firebase.js";
 import { validateSmartAnalysis } from "./smartJournalApplyCore.js";
@@ -18,6 +19,6 @@ export async function analyzeSmartJournal({ text, date, habits = [], tags = [], 
   if (!expectedUid || auth?.currentUser?.uid !== expectedUid) throw new Error("smart_account_changed");
   const request_id = requestId || newSmartRequestId();
   const call = httpsCallable(getFunctions(app, "europe-west1"), "analyzeSmartLog");
-  const { data } = await call({ ...(framework ? { framework } : {}), request_id, text: String(text), date, habits: habits.map(({ name }) => ({ name })), tags, expected_uid: expectedUid });
+  const { data } = await call({ ...(framework ? { framework } : {}), request_id, text: String(text), date, habits: habits.filter((habit) => habitActivitySource(habit) === "manual").map(({ name }) => ({ name })), tags, expected_uid: expectedUid });
   return validateSmartAnalysis(data);
 }

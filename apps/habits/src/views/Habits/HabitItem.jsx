@@ -1,3 +1,4 @@
+import { ACTIVITY_SOURCES, habitActivitySource } from '../../../../../src/lib/habitEvidence.js';
 import { Edit, Check, Trash2, Sparkles, GripVertical } from "lucide-react";
 import { ICON_OPTIONS, ICON_COMPONENTS_MAP, CATEGORY_OPTIONS, CATEGORY_LABEL_MAP, formatFrequency } from "./utils";
 import { IS_STORE_BUILD } from "./storeEdition.js";
@@ -22,7 +23,8 @@ export default function HabitItem({
   onDelete,
   onUpdateName,
   onFinishEditing,
-  selectedDate
+  selectedDate,
+  onChangeSource
 }) {
   const isCoachHabit = h.source === 'coach';
   const canEdit = isLocalMode() || !isCoachHabit;
@@ -100,6 +102,11 @@ export default function HabitItem({
                       </button>
                   ))}
               </div>}
+              <label>Erledigung aus
+                <select value={habitActivitySource(h)} onClick={(e) => e.stopPropagation()} onChange={(e) => onChangeSource(h.uuid, e.target.value)}>
+                  {Object.entries(ACTIVITY_SOURCES).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+                </select>
+              </label>
               <FrequencyPicker frequency={editingFrequency} onChange={setEditingFrequency} compact />
             </div>
           ) : (
@@ -138,7 +145,7 @@ export default function HabitItem({
             <Edit size={16} />
           </button>
         )}
-        <button onClick={(e) => { e.stopPropagation(); onToggleCheck(h); }}
+        <button disabled={habitActivitySource(h) !== "manual"} title={habitActivitySource(h) !== "manual" ? "Aus geloggten Aktivitäten" : "Manuell tracken"} onClick={(e) => { e.stopPropagation(); onToggleCheck(h); }}
           className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center transition-all ${h.isDoneForSelectedDate ? 'bg-green text-black' : 'bg-slate-900 border border-white/10 text-slate-400 hover:border-orange-400 hover:text-orange-400'}`}>
           <Check size={20} className={h.isDoneForSelectedDate ? 'stroke-[3]' : ''} />
         </button>

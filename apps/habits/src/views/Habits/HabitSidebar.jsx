@@ -1,3 +1,4 @@
+import { habitActivitySource } from '../../../../../src/lib/habitEvidence.js';
 import { X, Calendar, Check, Save, History, Brain, PenLine } from "lucide-react";
 import { useSwipeToDismiss } from "@fitness/hooks/useSwipeToDismiss.js";
 import { ICON_COMPONENTS_MAP, getRollingDays } from "./utils";
@@ -71,7 +72,7 @@ export default function HabitSidebar({
             <h4 className="text-sm font-black text-slate-100">Status & Notizen</h4>
           </div>
           <button
-            onClick={() => onToggleSidebarDone(selectedHabitId, selectedSidebarDate)}
+            disabled={habitActivitySource(selectedHabit) !== "manual"} title="Aus geloggten Aktivitäten" onClick={() => onToggleSidebarDone(selectedHabitId, selectedSidebarDate)}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${isDoneOnSidebarDate ? 'bg-green text-black shadow-lg shadow-green/20' : 'bg-slate-900 border border-white/10 text-slate-400'}`}
           >
             <Check size={14} className={isDoneOnSidebarDate ? 'stroke-[3]' : ''} />

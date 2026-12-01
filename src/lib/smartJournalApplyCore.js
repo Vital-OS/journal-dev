@@ -1,3 +1,4 @@
+import { habitActivitySource } from './habitEvidence.js';
 const ROOT_FIELDS = new Set(["clarity", "daily_deposits", "journal_entry", "water_ml", "meals", "habits_done", "fitness_sessions", "relax_sessions", "planner_tasks", "request_id", "original_text", "source_tags"]);
 const DAILY_DEPOSIT_FIELDS = Object.freeze(["body", "business", "balance", "being"]);
 const MEAL_FIELDS = new Set(["description", "type", "notes", "time", "kcal", "protein", "carbs", "fat", "estimated_fields"]);
@@ -318,7 +319,7 @@ export function createSmartJournalApplier({ saveJournal, updateJournal, claimJou
           result.unmatched.push(hit.name);
           continue;
         }
-        if (doneIds.has(match.uuid)) continue;
+        if (habitActivitySource(match) !== 'manual' || doneIds.has(match.uuid)) continue;
         doneIds.add(match.uuid);
         const habitResult = await guarded(recordHabit, match.uuid, date, { requestId: data.request_id, sourceJournalId: journalId });
         if (habitResult?.status === "user_changed") result.habits_skipped.push(match.uuid);

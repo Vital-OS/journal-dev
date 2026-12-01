@@ -85,7 +85,7 @@ test('apply keeps the original text and uses the same source id when retried', a
     recordHabit: async (id, date) => habitWrites.add(`${id}_${date}`),
     now: () => '2026-11-03T10:00:00.000Z',
   });
-  const args = { date: '2026-11-03', analysis: analysis(), habits: [{ uuid: 'habit-1', name: 'Meditieren' }] };
+  const args = { date: '2026-11-03', analysis: analysis(), habits: [{ uuid: 'habit-1', name: 'Meditieren', activitySource: 'manual' }] };
   const first = await apply(args);
   const retry = await apply(args);
   assert.equal(saved[0][1], args.analysis.original_text);
@@ -215,7 +215,7 @@ test('habit write failure leaves a Smart Log partial and never reports applied',
     applyNutrition: async () => ({ meals: 0, water_ml: 0 }),
     recordHabit: async () => { throw new Error('permission-denied'); },
   });
-  await assert.rejects(() => apply({ date: '2026-11-03', analysis: analysis(), habits: [{ uuid: 'h1', name: 'Meditieren' }] }), /permission-denied/);
+  await assert.rejects(() => apply({ date: '2026-11-03', analysis: analysis(), habits: [{ uuid: 'h1', name: 'Meditieren', activitySource: 'manual' }] }), /permission-denied/);
   assert.equal(updates.at(-1)[2].smartLog.status, 'partial');
 });
 
@@ -225,7 +225,7 @@ test('smart replay reports a manually changed habit without marking it done agai
     applyNutrition: async () => ({ meals: 0, water_ml: 0 }),
     recordHabit: async () => ({ status: 'user_changed' }),
   });
-  const result = await apply({ date: '2026-11-03', analysis: analysis(), habits: [{ uuid: 'h1', name: 'Meditieren' }] });
+  const result = await apply({ date: '2026-11-03', analysis: analysis(), habits: [{ uuid: 'h1', name: 'Meditieren', activitySource: 'manual' }] });
   assert.deepEqual(result.habits, []);
   assert.deepEqual(result.habits_skipped, ['h1']);
 });
@@ -250,7 +250,7 @@ test('stops subsequent tracker writes when the account changes during nutrition'
   const originalError = console.error;
   console.error = () => {};
   try {
-    await assert.rejects(apply({ date: '2026-11-03', analysis: analysis(), habits: [{ uuid: 'habit-1', name: 'Meditieren' }] }), /smart_account_changed/);
+    await assert.rejects(apply({ date: '2026-11-03', analysis: analysis(), habits: [{ uuid: 'habit-1', name: 'Meditieren', activitySource: 'manual' }] }), /smart_account_changed/);
   } finally { console.error = originalError; }
   assert.deepEqual(calls, ['nutrition']);
 });
@@ -296,7 +296,7 @@ test('rejects nonexistent local tracker times before any write', async () => {
 test('future journal dates cannot mark habits done or start partial writes', async () => {
   let writes = 0;
   const apply = createSmartJournalApplier({ today: () => '2026-11-04', saveJournal: async () => { writes++; }, recordHabit: async () => { writes++; } });
-  await assert.rejects(apply({ date: '2026-11-05', analysis: analysis({ meals: [], water_ml: 0 }), habits: [{ uuid: 'a', name: 'Meditieren' }] }), /smart_future_habit_not_allowed/);
+  await assert.rejects(apply({ date: '2026-11-05', analysis: analysis({ meals: [], water_ml: 0 }), habits: [{ uuid: 'a', name: 'Meditieren', activitySource: 'manual' }] }), /smart_future_habit_not_allowed/);
   assert.equal(writes, 0);
 });
 

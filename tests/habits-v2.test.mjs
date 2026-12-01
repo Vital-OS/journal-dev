@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
+import { projectHabitEvidence } from '../src/lib/habitEvidence.js';
 import { habitFields, dueOnDate, habitStats, isUserHabit } from '../src/views/v2/habitsModel.js';
 
 const habit = (done, extra = {}) => ({ records: done.map((date) => ({ date, completion: 'DONE' })), hasRecord: (date) => done.includes(date), ...extra });
@@ -36,6 +37,7 @@ const dbSource = readFileSync(new URL('../src/views/v2/habitsDb.js', import.meta
 function fakeDb() {
   const writes = [], reads = [];
   const fake = {
+    readHabitEvidence: async (_db, _uid, habits, range) => projectHabitEvidence(habits, {}, range), localToday: () => '2026-12-01',
     db: {}, getUid: () => 'isolated-test-user', habitFields, isUserHabit,
     serverTimestamp: () => 'timestamp',
     doc: (_, ...path) => path.join('/'), collection: (_, ...path) => path.join('/'),
