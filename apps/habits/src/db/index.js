@@ -267,6 +267,7 @@ export async function linkDailyFitnessSession(date, dimensionKey, recordId) {
   const sessionRef = doc(db, "fitness", uid, "sessions", recordId);
   const loaded = await getDailyExecution(date);
   if (!loaded.configured) throw new Error("daily_execution_not_configured");
+  if (loaded.dimensions?.[dimensionKey]?.derived) throw new Error("habit_activity_source_required");
 
   return runTransaction(db, async (transaction) => {
     const [daySnap, sessionSnap] = await Promise.all([transaction.get(dayRef), transaction.get(sessionRef)]);
@@ -330,6 +331,7 @@ export async function linkDailySkillRecord(date, dimensionKey, skill, recordId) 
   const sourceRef = doc(db, config.collection, uid, skill === "nutrition" ? "logs" : "sessions", recordId);
   const loaded = await getDailyExecution(date);
   if (!loaded.configured) throw new Error("daily_execution_not_configured");
+  if (loaded.dimensions?.[dimensionKey]?.derived) throw new Error("habit_activity_source_required");
 
   return runTransaction(db, async (transaction) => {
     const [daySnap, sourceSnap] = await Promise.all([transaction.get(dayRef), transaction.get(sourceRef)]);
@@ -407,8 +409,8 @@ export async function setDailyExecutionCompleted(date, dimensionKey, completed) 
   const uid = getUid();
   const loaded = await getDailyExecution(date);
   if (!loaded.configured) throw new Error("daily_execution_not_configured");
-  const dayRef = dailySnapshotRef(uid, date);
   if (loaded.dimensions?.[dimensionKey]?.derived) throw new Error("habit_activity_source_required");
+  const dayRef = dailySnapshotRef(uid, date);
 
   return runTransaction(db, async (transaction) => {
     const daySnap = await transaction.get(dayRef);

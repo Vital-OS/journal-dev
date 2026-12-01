@@ -4,7 +4,7 @@ import { Star, CalendarDays, Activity, PenLine, LayoutGrid, Smartphone, Bell, Gr
 import {
   getHabits, setHabitCompletionFromHabits, addHabit, deleteHabit,
   ensureStarterHabits, setHabitActivitySource,
-  updateHabit, getHabitRecordsForDate, getHabitJournal, saveHabitJournal, getHabitJournalHistory,
+  updateHabit, getHabitJournal, saveHabitJournal, getHabitJournalHistory,
   saveHabitOrder, getDailyExecution, getDailyExecutionConfig, saveDailyExecutionAssignments,
   getDailyFitnessSessionOptions, linkDailyFitnessSession, getDailyNutritionLogOptions,
   getDailyRelaxSessionOptions, linkDailySkillRecord, setDailyExecutionCompleted,

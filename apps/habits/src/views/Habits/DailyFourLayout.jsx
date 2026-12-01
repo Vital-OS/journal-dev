@@ -235,8 +235,8 @@ export default function DailyFourLayout({
                       </summary>
                       <div className="mt-3 flex flex-wrap gap-2">
                         {skill && <button type="button" onClick={() => onOpenSkill?.(skill, { date, dimension: key, habitId: item.habitId, habitName: item.habitName })} className="inline-flex items-center gap-1 rounded-lg border border-white/10 px-3 py-2 text-slate-200 hover:border-orange-300">{skillLabel} öffnen <ArrowUpRight size={14} /></button>}
-                        {item.skillLinks?.includes("fitness") && <button type="button" disabled={saving || futureDay || fitnessSessionsLoading} onClick={() => toggleFitnessChooser(key)} className="rounded-lg border border-white/10 px-3 py-2 text-slate-200 hover:border-orange-300">{fitnessChooserFor === key ? "Auswahl schließen" : "Erfasste Trainingseinheit verknüpfen"}</button>}
-                        {["fuel", "relax"].filter((linkedSkill) => item.skillLinks?.includes(linkedSkill)).map((linkedSkill) => {
+                        {!item.derived && item.skillLinks?.includes("fitness") && <button type="button" disabled={saving || futureDay || fitnessSessionsLoading} onClick={() => toggleFitnessChooser(key)} className="rounded-lg border border-white/10 px-3 py-2 text-slate-200 hover:border-orange-300">{fitnessChooserFor === key ? "Auswahl schließen" : "Erfasste Trainingseinheit verknüpfen"}</button>}
+                        {["fuel", "relax"].filter((linkedSkill) => !item.derived && item.skillLinks?.includes(linkedSkill)).map((linkedSkill) => {
                           const chooserKey = `${key}:${linkedSkill}`;
                           const canonicalSkill = linkedSkill === "fuel" ? "nutrition" : linkedSkill;
                           const linkedLabel = linkedSkill === "fuel" ? "Ernährung" : "Relax";
