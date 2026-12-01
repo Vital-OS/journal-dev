@@ -1,3 +1,6 @@
+import { habitActivitySource } from '../../lib/habitEvidence.js';
+import { watchHabitActivity } from '../../lib/habitEvidenceFirestore.js';
+import { db as evidenceDb } from '../../lib/firebase.js';
 import { clarityJournalOnly } from "../../lib/smartJournalApplyCore.js";
 import ClarityReflection from "./ClarityReflection.jsx";
 import { appendLeitfrage, dailyClarityPrompts } from "../../lib/clarityQuestions.js";
@@ -177,6 +180,10 @@ export default function JournalV2View({ date, onDateChange, user, mode = "tag", 
   const habitFrom = iso(addDays(day, -119));
   const [, habitRangeEnd] = rangeFor(mode === "monat" ? "monat" : "woche", day);
   const habitTo = iso(habitRangeEnd);
+  useEffect(() => {
+    if (!uid) return;
+    return watchHabitActivity(evidenceDb, uid, () => qc.invalidateQueries({ queryKey: ['jv2-habits', uid] }), console.error, { from: habitFrom, to: habitTo });
+  }, [uid, qc, habitFrom, habitTo]);
   const habitKey = ["jv2-habits", uid, habitFrom, habitTo];
   const habitLock = useRef(false);
   const habitMutation = useMutation({
@@ -260,7 +267,7 @@ export default function JournalV2View({ date, onDateChange, user, mode = "tag", 
   evList.forEach((ev) => eventsByDate.set(ev.date, [...(eventsByDate.get(ev.date) || []), ev]));
 
   const toggleHabit = (habit, recordDate = date) => {
-    if (recordDate > db.localToday() || habit.deleted) return Promise.resolve(false);
+    if (habitActivitySource(habit) !== 'manual' || recordDate > db.localToday() || habit.deleted) return Promise.resolve(false);
     const completed = !habit.hasRecord(recordDate);
     return habitAction(() => onSetHabitCompletion
       ? onSetHabitCompletion(habit.uuid, recordDate, completed)
@@ -551,7 +558,7 @@ export default function JournalV2View({ date, onDateChange, user, mode = "tag", 
             {habitList.map((h) => {
               const done = h.hasRecord(date);
               return (
-                <button key={h.uuid} type="button" className={done ? "done" : ""} aria-pressed={done} disabled={habitPending || date > db.localToday()} onClick={() => toggleHabit(h)}>
+                <button key={h.uuid} type="button" className={done ? "done" : ""} aria-pressed={done} disabled={habitPending || date > db.localToday() || habitActivitySource(h) !== 'manual'} onClick={() => toggleHabit(h)}>
                   <i>{done ? "✓" : ""}</i>
                   <span>{h.name}</span>
                 </button>

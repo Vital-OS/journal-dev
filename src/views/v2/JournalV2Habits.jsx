@@ -1,3 +1,4 @@
+import { ACTIVITY_SOURCES, habitActivitySource } from '../../lib/habitEvidence.js';
 import { useId, useState } from 'react';
 import { CATEGORIES, DEFAULT_FREQUENCY, WEEKDAYS, dueOnDate, habitStats } from './habitsModel.js';
 import { IS_STORE_BUILD } from '../../lib/storeEdition.js';
@@ -5,14 +6,15 @@ import { IS_STORE_BUILD } from '../../lib/storeEdition.js';
 function HabitEditor({ habit, onSave, onCancel, pending }) {
   const id = useId();
   const [name, setName] = useState(habit?.name || '');
+  const [activitySource, setActivitySource] = useState(habit ? habitActivitySource(habit) : 'manual');
   const [category, setCategory] = useState(habit?.category || '');
   const [frequency, setFrequency] = useState(habit?.frequency || DEFAULT_FREQUENCY);
   const submit = async (event) => {
     event.preventDefault();
     if (!name.trim() || pending) return;
-    if (await onSave({ name, category, frequency })) {
+    if (await onSave({ name, category, frequency, activitySource })) {
       if (onCancel) onCancel();
-      else { setName(''); setCategory(''); setFrequency(DEFAULT_FREQUENCY); }
+      else { setName(''); setActivitySource('manual'); setCategory(''); setFrequency(DEFAULT_FREQUENCY); }
     }
   };
   return (
@@ -27,6 +29,8 @@ function HabitEditor({ habit, onSave, onCancel, pending }) {
             {CATEGORIES.map((c) => <option key={c} value={c}>{c[0].toUpperCase() + c.slice(1)}</option>)}
           </select>
         </>}
+        <label htmlFor={`${id}-source`}>Erledigung aus</label>
+        <select id={`${id}-source`} value={activitySource} onChange={(e) => setActivitySource(e.target.value)}>{Object.entries(ACTIVITY_SOURCES).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select>
         <label htmlFor={`${id}-frequency`}>Frequenz</label>
         <select id={`${id}-frequency`} value={frequency.type} onChange={(e) => setFrequency({ ...frequency, type: e.target.value })}>
           <option value="daily">Täglich</option><option value="weekly">Wochentage</option><option value="monthly">Monatsziel</option>
@@ -67,9 +71,9 @@ export default function HabitsView({ date, today, habits, onToggle, onAdd, onUpd
         return (
           <div key={h.uuid}>
             <div className={`jv2-hrow${done ? ' done' : ''}`}>
-              <button type="button" className="jv2-htoggle" disabled={pending || h.deleted || date > today} aria-pressed={done} aria-label={`${h.name} für ${date} ${done ? 'zurücknehmen' : 'erledigen'}`} onClick={() => onToggle(h, date)}><i>{done ? '✓' : ''}</i></button>
+              <button type="button" className="jv2-htoggle" disabled={pending || h.deleted || date > today || habitActivitySource(h) !== 'manual'} aria-pressed={done} aria-label={`${h.name} für ${date} ${done ? 'zurücknehmen' : 'erledigen'}`} onClick={() => onToggle(h, date)}><i>{done ? '✓' : ''}</i></button>
               <div className="jv2-hmain">
-                <h3>{h.name}</h3>
+                <h3>{h.name}</h3>{habitActivitySource(h) !== 'manual' && <small>Aus geloggten Aktivitäten · {ACTIVITY_SOURCES[habitActivitySource(h)]}</small>}
                 <div className="jv2-hstats">
                   {!IS_STORE_BUILD && h.category && <span>{h.category}</span>}
                   {stats.monthly ? <span>Monatsziel {stats.monthHits}/{stats.target}</span> : <><span>Serie {stats.streak}</span><span>{stats.rate} % · {stats.hits}/{stats.total} geplant</span></>}

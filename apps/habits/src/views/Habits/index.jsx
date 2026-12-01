@@ -1,13 +1,14 @@
+import { habitActivitySource } from '../../../../../src/lib/habitEvidence.js';
 import { useState, useEffect, useMemo, useRef } from "react";
 import { Star, CalendarDays, Activity, PenLine, LayoutGrid, Smartphone, Bell, Grid2X2 } from "lucide-react";
 import {
   getHabits, setHabitCompletionFromHabits, addHabit, deleteHabit,
-  ensureStarterHabits,
+  ensureStarterHabits, setHabitActivitySource,
   updateHabit, getHabitRecordsForDate, getHabitJournal, saveHabitJournal, getHabitJournalHistory,
   saveHabitOrder, getDailyExecution, getDailyExecutionConfig, saveDailyExecutionAssignments,
   getDailyFitnessSessionOptions, linkDailyFitnessSession, getDailyNutritionLogOptions,
   getDailyRelaxSessionOptions, linkDailySkillRecord, setDailyExecutionCompleted,
-  syncTrackerHabits,
+  watchHabitSources,
 } from "@habits-db";
 import { localToday } from "@utils";
 import { ICON_COMPONENTS_MAP, DEFAULT_FREQUENCY } from "./utils";
@@ -42,6 +43,7 @@ export default function Habits({ user = null, selectedDate: controlledDate = nul
   const [habits, setHabits] = useState([]);
   const [loading, setLoading] = useState(true);
   const [newHabit, setNewHabit] = useState("");
+  const [newActivitySource, setNewActivitySource] = useState("");
   const [selectedIcon, setSelectedIcon] = useState('Activity');
   const [selectedCategory, setSelectedCategory] = useState('body');
   const [selectedFrequency, setSelectedFrequency] = useState(DEFAULT_FREQUENCY);
@@ -61,7 +63,7 @@ export default function Habits({ user = null, selectedDate: controlledDate = nul
   const [journalModalOpen, setJournalModalOpen] = useState(false);
   const [memoirWrittenIds, setMemoirWrittenIds] = useState(new Set());
   const [layoutMode, setLayoutMode] = useState(() => {
-    const saved = localStorage.getItem("habits-layout-mode") || "daily-four";
+    const saved = localStorage.getItem("habits-layout-mode") || "v1";
     // Store-Build kennt die Core4-Ansicht (Body/Being/Balance/Business) nicht.
     return IS_STORE_BUILD && saved === "core4" ? "daily-four" : saved;
   });
@@ -128,20 +130,17 @@ export default function Habits({ user = null, selectedDate: controlledDate = nul
     try {
       let allHabits = await getHabits();
       if (await ensureStarterHabits(allHabits)) allHabits = await getHabits();
-      const completedHabitIdsForSelectedDate = await getHabitRecordsForDate(selectedDate);
+
       if (selectedDateRef.current !== selectedDate) return;
 
       const habitsWithStatus = allHabits
         .filter(h => !h.deleted && !h.hidden)
         .map(h => ({
           ...h,
-          isDoneForSelectedDate: completedHabitIdsForSelectedDate.includes(h.uuid)
+          isDoneForSelectedDate: h.hasRecord(selectedDate)
         }));
       setHabits(habitsWithStatus);
-
-      // Ur-Modell: Tracker-Aktivität unter der Haube als System-Habit-Vollzüge
-      // spiegeln (nur additiv, Fire-and-forget — kein Blockieren der Ansicht).
-      syncTrackerHabits().catch(() => {});
+      if (layoutMode === "daily-four") setDailyExecution(await getDailyExecution(selectedDate));
 
       const doneHabits = habitsWithStatus.filter(h => h.isDoneForSelectedDate);
       const journalChecks = await Promise.all(
@@ -153,7 +152,13 @@ export default function Habits({ user = null, selectedDate: controlledDate = nul
     }
   }
 
-  useEffect(() => { load(); }, [selectedDate]);
+  useEffect(() => {
+    let live = true;
+    const refresh = () => { if (live) load().catch(() => setHabitSaveError('Aktivitäten konnten nicht geladen werden.')); };
+    refresh();
+    const stop = watchHabitSources(refresh, () => { if (live) setHabitSaveError('Aktivitäten konnten nicht geladen werden.'); });
+    return () => { live = false; stop(); };
+  }, [selectedDate]);
 
   useEffect(() => {
     if (layoutMode !== "daily-four") return undefined;
@@ -211,6 +216,7 @@ export default function Habits({ user = null, selectedDate: controlledDate = nul
   }
 
   async function updateManualHabit(habitId, date, completed) {
+    if (habitActivitySource(habits.find((h) => h.uuid === habitId)) !== 'manual') return;
     setHabitSaveError("");
     try {
       const execution = await setHabitCompletionFromHabits(habitId, date, completed);
@@ -344,7 +350,7 @@ export default function Habits({ user = null, selectedDate: controlledDate = nul
     if (!newHabit.trim()) return;
     setSaving(true);
     try {
-      await addHabit(newHabit.trim(), selectedIcon, IS_STORE_BUILD ? null : selectedCategory, selectedFrequency);
+      await addHabit(newHabit.trim(), selectedIcon, IS_STORE_BUILD ? null : selectedCategory, selectedFrequency, newActivitySource || null);
       setNewHabit("");
       setSelectedIcon('Activity');
       setSelectedFrequency(DEFAULT_FREQUENCY);
@@ -677,6 +683,7 @@ export default function Habits({ user = null, selectedDate: controlledDate = nul
                     setEditingIcon={setEditingIcon}
                     editingCategory={editingCategory}
                     setEditingCategory={setEditingCategory}
+                    onChangeSource={async (uuid, source) => { await setHabitActivitySource(uuid, source); await load(); }}
                     editingFrequency={editingFrequency}
                     setEditingFrequency={setEditingFrequency}
                     setEditingHabitId={setEditingHabitId}
@@ -714,7 +721,7 @@ export default function Habits({ user = null, selectedDate: controlledDate = nul
             </div>
           ) : (
             <>
-              <HabitForm
+              <HabitForm activitySource={newActivitySource} onActivitySourceChange={setNewActivitySource}
                 newHabit={newHabit}
                 setNewHabit={setNewHabit}
                 selectedIcon={selectedIcon}

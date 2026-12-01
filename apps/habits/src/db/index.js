@@ -1,3 +1,5 @@
+import { readHabitEvidence, watchHabitActivity } from '../../../../src/lib/habitEvidenceFirestore.js';
+import { ACTIVITY_SOURCES, habitActivitySource } from '../../../../src/lib/habitEvidence.js';
 /**
  * habits-dev Standalone-@db — Doppelwrapper über den modularen
  * Firestore-Layer von fitness-dev (gleiches Muster wie vitalos
@@ -46,14 +48,6 @@ import {
   dailyRelaxSessionOption,
   hasDailySkillRecordData,
 } from "../views/Habits/dailySkillRecordModel.js";
-import {
-  TRACKER_HABITS,
-  TRACKER_KEYS,
-  TRACKER_FREQUENCY,
-  isTrackerActive,
-  trackerDatesToWrite,
-} from "../views/Habits/trackerHabitModel.js";
-
 const PUSH_DEFAULTS = {
   enabled: false,
   tokens: [],
@@ -91,15 +85,16 @@ export async function savePushSettings(settings) {
 // currentUid-Variable. Deshalb hier ein lokaler Wrapper auf derselben
 // Firestore/Auth-Linie wie der Rest von habits-dev.
 export async function getHabits(days = 28) {
-  const snap = await getDocs(collection(db, "fitness", getUid(), "habits"));
+  const uid = getUid();
+  const snap = await getDocs(collection(db, "fitness", uid, "habits"));
   const habits = snap.docs.map((entry) => ({ uuid: entry.id, ...entry.data() }));
 
   const today = new Date();
-  const startDate = new Date();
+  const startDate = new Date(`${todayISO()}T12:00:00`);
   startDate.setDate(today.getDate() - (days - 1));
 
   const recordsQuery = query(
-    collection(db, "fitness", getUid(), "habitRecords"),
+    collection(db, "fitness", uid, "habitRecords"),
     where("date", ">=", startDate.toISOString().slice(0, 10)),
     where("date", "<=", todayISO()),
     orderBy("date", "desc"),
@@ -107,7 +102,7 @@ export async function getHabits(days = 28) {
   const recordsSnap = await getDocs(recordsQuery);
   const allRecords = recordsSnap.docs.map((entry) => entry.data());
 
-  return habits
+  const result = habits
     .map((habit) => {
       const records = allRecords.filter((record) => record.habitId === habit.uuid);
       return {
@@ -117,6 +112,7 @@ export async function getHabits(days = 28) {
       };
     })
     .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+  return readHabitEvidence(db, uid, result, { from: startDate.toISOString().slice(0, 10), to: todayISO(), today: todayISO() }, getDocs);
 }
 
 export async function updateHabit(uuid, newName, newIcon, newCategory = null, newFrequency = null) {
@@ -129,12 +125,14 @@ export async function updateHabit(uuid, newName, newIcon, newCategory = null, ne
   }, { merge: true });
 }
 
-export async function addHabit(name, icon = "Activity", category = null, frequency = null) {
+export async function addHabit(name, icon = "Activity", category = null, frequency = null, activitySource = null) {
+  if (activitySource && !Object.hasOwn(ACTIVITY_SOURCES, activitySource)) throw new Error("habit_activity_source_invalid");
   return addDoc(collection(db, "fitness", getUid(), "habits"), {
     name,
     icon,
     category,
     frequency,
+    ...(activitySource ? { activitySource } : {}),
     created_at: serverTimestamp(),
   });
 }
@@ -160,14 +158,13 @@ export async function deleteHabit(uuid) {
   }, { merge: true });
 }
 
+export async function setHabitActivitySource(uuid, activitySource) {
+  if (!Object.hasOwn(ACTIVITY_SOURCES, activitySource)) throw new Error('habit_activity_source_invalid');
+  await setDoc(habitRef(getUid(), uuid), { activitySource }, { merge: true });
+}
 export async function getHabitRecordsForDate(date = todayISO()) {
-  const recordsQuery = query(
-    collection(db, "fitness", getUid(), "habitRecords"),
-    where("date", "==", date),
-    where("completion", "==", "DONE"),
-  );
-  const snap = await getDocs(recordsQuery);
-  return snap.docs.map((entry) => entry.data().habitId);
+  const days = Math.max(28, Math.ceil((new Date(`${todayISO()}T12:00:00`) - new Date(`${date}T12:00:00`)) / 86400000) + 1);
+  return (await getHabits(days)).filter((h) => !h.deleted && h.hasRecord(date)).map((h) => h.uuid);
 }
 
 const dailyConfigRef = (uid) => doc(db, "fitness", uid, "settings", "dailyExecution");
@@ -197,6 +194,20 @@ export async function getDailyExecutionConfig() {
 }
 
 export async function getDailyExecution(date = todayISO()) {
+  const snapshot = await readDailyExecution(date);
+  if (!snapshot.configured) return snapshot;
+  const days = Math.max(28, Math.ceil((new Date(`${todayISO()}T12:00:00`) - new Date(`${date}T12:00:00`)) / 86400000) + 1);
+  const habits = await getHabits(days);
+  const dimensions = Object.fromEntries(Object.entries(snapshot.dimensions).map(([key, item]) => {
+    const habit = habits.find((h) => h.uuid === item?.habitId);
+    if (!habit || habitActivitySource(habit) === 'manual') return [key, item];
+    const record = habit.records.find((r) => r.date === date);
+    return [key, { ...item, derived: true, completed: !habit.deleted && Boolean(record), linkedRecords: record?.evidence || [] }];
+  }));
+  const projected = { ...snapshot, dimensions };
+  return { ...projected, score: dailyExecutionScore(projected) };
+}
+async function readDailyExecution(date = todayISO()) {
   const uid = getUid();
   const dayRef = dailySnapshotRef(uid, date);
   const configRef = dailyConfigRef(uid);
@@ -397,6 +408,7 @@ export async function setDailyExecutionCompleted(date, dimensionKey, completed) 
   const loaded = await getDailyExecution(date);
   if (!loaded.configured) throw new Error("daily_execution_not_configured");
   const dayRef = dailySnapshotRef(uid, date);
+  if (loaded.dimensions?.[dimensionKey]?.derived) throw new Error("habit_activity_source_required");
 
   return runTransaction(db, async (transaction) => {
     const daySnap = await transaction.get(dayRef);
@@ -430,7 +442,12 @@ export async function recordHabit(uuid, date = todayISO()) {
   return { ok: true };
 }
 
+export function watchHabitSources(onChange, onError) {
+  return watchHabitActivity(db, getUid(), onChange, onError);
+}
 export async function setHabitCompletionFromHabits(uuid, date, completed) {
+  const habit = await getDoc(habitRef(getUid(), uuid));
+  if (habit.exists() && habitActivitySource(habit.data()) !== 'manual') throw new Error('habit_activity_source_required');
   if (completed && date > todayISO()) throw new Error("daily_future_completion_not_allowed");
   const uid = getUid();
   return applyManualHabitTransaction({ db, dayRef: dailySnapshotRef(uid, date), recordRef: habitRecordRef(uid, uuid, date),
@@ -455,113 +472,6 @@ export async function saveHabitOrder(orderedUuids) {
     batch.set(ref, { order: idx }, { merge: true });
   });
   await batch.commit();
-}
-
-// ── Tracker-Habits (Ur-Modell: alles ist ein umfunktioniertes Journal) ────────
-// Unter der Haube bekommt jeder Tracker der Daily Four — Fitness (Sessions),
-// Fuel (Mahlzeiten/Ernährung), Relax (Meditation) — ein verstecktes System-Habit
-// (hidden:true, systemTracker:<key>). Tages-Aktivität wird als DONE-Record in
-// habitRecords gespiegelt — nur additiv, mit systemTracker-Provenance; nichts
-// wird je zurückgenommen. Memoirs (Journal/Habits) sind ohnehin direkt im
-// Bestand. Damit gilt die Daily Four einheitlich im Habits-Modell und im
-// Mindest-Log (src/lib/focus/). Konzept: docs/FOKUS-DAILY-FOUR-TRACKER-HABITS.md
-
-function isoFromToday(offsetDays) {
-  const value = new Date();
-  value.setDate(value.getDate() + offsetDays);
-  return `${value.getFullYear()}-${String(value.getMonth() + 1).padStart(2, "0")}-${String(value.getDate()).padStart(2, "0")}`;
-}
-
-/** Legt die versteckten System-Habits je Tracker an (idempotent); liefert key → uuid. */
-export async function ensureTrackerHabits() {
-  const uid = getUid();
-  const snap = await getDocs(collection(db, "fitness", uid, "habits"));
-  const byTracker = {};
-  for (const entry of snap.docs) {
-    const key = entry.data()?.systemTracker;
-    if (TRACKER_KEYS.includes(key) && !entry.data()?.deleted && !byTracker[key]) byTracker[key] = entry.id;
-  }
-  for (const tracker of TRACKER_HABITS) {
-    if (byTracker[tracker.key]) continue;
-    const ref = await addDoc(collection(db, "fitness", uid, "habits"), {
-      name: tracker.name,
-      icon: tracker.icon,
-      category: null,
-      frequency: TRACKER_FREQUENCY,
-      hidden: true,
-      systemTracker: tracker.key,
-      created_at: serverTimestamp(),
-    });
-    byTracker[tracker.key] = ref.id;
-  }
-  return byTracker;
-}
-
-/**
- * Spiegelt Tracker-Aktivität der letzten `days` Tage als DONE-Records der
- * System-Habits (Backfill inklusive). Nur additiv: bestehende Records bleiben
- * unberührt, Tage ohne Aktivität werden nicht vermerkt. Für Fire-and-forget
- * beim App-Start gedacht — Netzfehler pro Tag werden ignoriert (Safe-Default).
- */
-export async function syncTrackerHabits(days = 28) {
-  const uid = getUid();
-  const today = todayISO();
-  const count = Math.max(1, Math.min(Number(days) || 28, 90));
-  const byTracker = await ensureTrackerHabits();
-  const uuidToTracker = new Map(Object.entries(byTracker).map(([key, uuid]) => [uuid, key]));
-  const since = isoFromToday(-(count - 1));
-
-  // Bestehende DONE-Tage je System-Habit im Fenster (ein Read).
-  const doneByTracker = {};
-  const recordsSnap = await getDocs(query(
-    collection(db, "fitness", uid, "habitRecords"),
-    where("date", ">=", since), where("date", "<=", today), orderBy("date", "desc")));
-  for (const entry of recordsSnap.docs) {
-    const data = entry.data() || {};
-    const key = uuidToTracker.get(data.habitId);
-    if (key && data.completion === "DONE") (doneByTracker[key] ||= new Set()).add(data.date);
-  }
-
-  // Tages-Datenstände der letzten `days` Tage: Sessions (Array), Ernährungs- und
-  // Relax-Tagesdoc — dieselben Formen wie Daily-Four-Options/Mindest-Log.
-  const range = Array.from({ length: count }, (_, i) => isoFromToday(-(count - 1 - i)));
-  const dayData = await Promise.all(range.map(async (date) => {
-    const [sessions, fuelSnap, relaxSnap] = await Promise.all([
-      listFitnessSessionsForDate(date).catch(() => []),
-      getDoc(doc(db, "nutrition", uid, "logs", date)).catch(() => null),
-      getDoc(doc(db, "relax", uid, "sessions", date)).catch(() => null),
-    ]);
-    return {
-      date,
-      fitness: Array.isArray(sessions) ? sessions : [],
-      fuel: fuelSnap?.exists?.() ? (fuelSnap.data() || {}) : null,
-      relax: relaxSnap?.exists?.() ? (relaxSnap.data() || {}) : null,
-    };
-  }));
-
-  // Diff je Tracker (pure Logik in trackerHabitModel) und additive Writes.
-  let written = 0;
-  for (const tracker of TRACKER_HABITS) {
-    const days = Object.fromEntries(dayData.map(({ date, [tracker.key]: log }) => [date, log]));
-    const dates = trackerDatesToWrite({
-      trackerKey: tracker.key,
-      days,
-      doneDays: doneByTracker[tracker.key],
-      today,
-    });
-    for (const date of dates) {
-      const uuid = byTracker[tracker.key];
-      await setDoc(habitRecordRef(uid, uuid, date), {
-        habitId: uuid,
-        date,
-        completion: "DONE",
-        systemTracker: tracker.key,
-        recorded_at: serverTimestamp(),
-      }, { merge: true });
-      written++;
-    }
-  }
-  return { ok: true, written, days: range.length };
 }
 
 // index.firestore.js hat bewusst keinen Fuel-Proxy mehr (learn-dev braucht

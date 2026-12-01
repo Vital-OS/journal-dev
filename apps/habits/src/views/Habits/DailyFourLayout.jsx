@@ -220,7 +220,7 @@ export default function DailyFourLayout({
                     type="button"
                     aria-pressed={item.completed}
                     aria-label={`${label}: ${item.completed ? "Ausführung zurücknehmen" : "Als ausgeführt markieren"}`}
-                    disabled={saving || (futureDay && !item.completed)}
+                    disabled={saving || item.derived || (futureDay && !item.completed)} title={item.derived ? "Aus geloggten Aktivitäten" : undefined}
                     onClick={() => onToggleCompletion(key, !item.completed)}
                     className={`mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${item.completed ? "border-emerald-300 bg-emerald-300 text-slate-950" : "border-white/20 text-slate-500 hover:border-orange-300 hover:text-orange-200"}`}
                   >

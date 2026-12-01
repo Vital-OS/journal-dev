@@ -1,3 +1,4 @@
+import { readHabitEvidence, watchHabitActivity } from '../lib/habitEvidenceFirestore.js';
 // Journal-owned database facade. No sibling repositories are required.
 import { collection, doc, getDocs, onSnapshot, orderBy, query, runTransaction, serverTimestamp, setDoc, where } from "firebase/firestore";
 
@@ -17,7 +18,8 @@ export { getSettings, saveSettings } from "../lib/db/firestore/settings.js";
 // VitalOS-Shell-Firebase-Layer in den Standalone-Build und brach den
 // deploy-hook. Journal braucht hier nur getHabits fuer die Timeline.
 export async function getHabits(days = 28) {
-  const habitsSnap = await getDocs(collection(db, "fitness", getUid(), "habits"));
+  const uid = getUid();
+  const habitsSnap = await getDocs(collection(db, "fitness", uid, "habits"));
   const habits = habitsSnap.docs.map((docSnap) => ({ uuid: docSnap.id, ...docSnap.data() }));
 
   const today = localToday();
@@ -26,7 +28,7 @@ export async function getHabits(days = 28) {
   const start = startDate.toISOString().slice(0, 10);
 
   const recordsQuery = query(
-    collection(db, "fitness", getUid(), "habitRecords"),
+    collection(db, "fitness", uid, "habitRecords"),
     where("date", ">=", start),
     where("date", "<=", today),
     orderBy("date", "desc"),
@@ -34,7 +36,7 @@ export async function getHabits(days = 28) {
   const recordsSnap = await getDocs(recordsQuery);
   const allRecords = recordsSnap.docs.map((docSnap) => docSnap.data());
 
-  return habits.map((habit) => {
+  const result = habits.map((habit) => {
     const habitRecords = allRecords.filter((record) => record.habitId === habit.uuid);
     return {
       ...habit,
@@ -42,6 +44,7 @@ export async function getHabits(days = 28) {
       hasRecord: (date) => habitRecords.some((record) => record.date === date && record.completion === "DONE"),
     };
   });
+  return readHabitEvidence(db, uid, result, { from: start, to: today, today }, getDocs);
 }
 
 const withRecords = (habitDocs, recordDocs) => {
@@ -61,11 +64,20 @@ export function watchHabits(days, onNext, onError) {
   const start = startDate.toISOString().slice(0, 10);
   const uid = getUid();
   let h; let r;
-  const emit = () => { if (h && r) onNext(withRecords(h, r)); };
+  let live = true; let revision = 0;
+  const emit = async () => {
+    if (!h || !r) return;
+    const request = ++revision;
+    try {
+      const result = await readHabitEvidence(db, uid, withRecords(h, r), { from: start, to: today, today }, getDocs);
+      if (live && request === revision) onNext(result);
+    } catch (error) { if (live) onError?.(error); }
+  };
+  const offActivity = watchHabitActivity(db, uid, emit, onError, { from: start, to: today });
   const offH = onSnapshot(collection(db, "fitness", uid, "habits"), (s) => { h = s.docs; emit(); }, onError);
   const offR = onSnapshot(query(collection(db, "fitness", uid, "habitRecords"), where("date", ">=", start), where("date", "<=", today), orderBy("date", "desc")),
     (s) => { r = s.docs; emit(); }, onError);
-  return () => { offH(); offR(); };
+  return () => { live = false; offH(); offR(); offActivity(); };
 }
 
 export async function getSessionHistory(days = 28) {

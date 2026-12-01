@@ -1,3 +1,4 @@
+import { habitActivitySource } from '../../../../../src/lib/habitEvidence.js';
 import { useState, useMemo } from 'react';
 import {
   Activity, Smile, Users, Briefcase, Layers,
@@ -111,7 +112,7 @@ function SortableHabitRow({ h, onToggleCheck, onOpenJournal, onEditHabit }) {
         <GripVertical size={14} />
       </div>
       <button
-        onClick={() => onToggleCheck(h)}
+        disabled={habitActivitySource(h) !== "manual"} title={habitActivitySource(h) !== "manual" ? "Aus geloggten Aktivitäten" : undefined} onClick={() => onToggleCheck(h)}
         aria-pressed={!!h.isDoneForSelectedDate}
         className={`core4-theme-task-chip ${h.isDoneForSelectedDate ? 'done' : ''}`}
       >

@@ -1,3 +1,5 @@
+import { readHabitEvidence } from '../../lib/habitEvidenceFirestore.js';
+import { localToday } from '../../lib/db/core.js';
 // Journal-owned access to the shared Habits schema. Never replace unrelated
 // icon/order/metadata when editing or archiving a habit.
 import { collection, doc, query, serverTimestamp, setDoc, where } from 'firebase/firestore';
@@ -21,11 +23,12 @@ export async function getHabitsRange(from, to, onLate) {
     const record = snap.data();
     byHabit.set(record.habitId, [...(byHabit.get(record.habitId) || []), record]);
   }
-  return habitSnap.docs.map((snap) => {
+  const result = habitSnap.docs.map((snap) => {
     const habit = { ...snap.data(), uuid: snap.id };
     const records = byHabit.get(habit.uuid) || [];
     return { ...habit, records, hasRecord: (date) => records.some((r) => r.date === date && r.completion === 'DONE') };
   }).filter(isUserHabit).sort((a, b) => (a.order ?? 0) - (b.order ?? 0) || String(a.name).localeCompare(String(b.name)));
+  return readHabitEvidence(db, uid, result, { from, to, today: localToday() }, (q) => getDocsFast(q, again));
 }
 
 export async function addHabit(draft) {
