@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-03T22:19:40+00:00",
+  "generated_at": "2026-12-03T22:20:45+00:00",
   "repo": "Vital-OS/journal-dev",
   "meta": {
    "name": "journal-dev",
    "description": "VOS Journal PWA",
    "html_url": "https://github.com/Vital-OS/journal-dev",
-   "pushed_at": "2026-12-03T22:19:19Z",
+   "pushed_at": "2026-12-03T22:19:48Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/journal-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "59660c4 2026-12-03T23:19:16+01:00"
+   "master_head": "bdbb127 2026-12-03T22:19:42Z"
   },
   "work": {
    "branch": "master",
-   "sha": "59660c433120dc08725b5ccb89f753e19b2cf48d"
+   "sha": "bdbb127a61164dde0f78edc72fa8e194f7e1b1a6"
   },
   "commits": [
+   {
+    "sha": "bdbb127",
+    "date": "2026-12-03T22:19:42Z",
+    "author": "dependabot[bot]",
+    "subject": "deps: bump the minor-and-patch group across 1 directory with 2 updates (#76)"
+   },
    {
     "sha": "59660c4",
     "date": "2026-12-03T23:19:16+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-11-29T10:58:05+01:00",
     "author": "Alpha",
     "subject": "feat(journal): translate Clarity God-language as inner King guidance"
-   },
-   {
-    "sha": "0a730cc",
-    "date": "2026-11-29T10:50:43+01:00",
-    "author": "Alpha",
-    "subject": "feat(journal): daily Clarity Switch questions for Observe"
    }
   ],
   "activity": [
@@ -229,19 +229,29 @@
    },
    {
     "day": "2026-12-03",
-    "n": 1
+    "n": 2
    }
   ],
   "workflows": [
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "workflow_dispatch",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-03T22:19:26Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47216124171",
-    "sha": "59660c4"
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-03T22:19:55Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47216207037",
+    "sha": "bdbb127"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/npm_and_yarn/minor-and-patch-b263e4e023",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-03T22:19:51Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47216193309",
+    "sha": "9734076"
    },
    {
     "name": "Check (Journal)",
@@ -249,9 +259,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-03T22:19:20Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47216107302",
-    "sha": "59660c4"
+    "created_at": "2026-12-03T22:19:46Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47216180453",
+    "sha": "bdbb127"
    },
    {
     "name": "Live Deploy (Journal master)",
@@ -259,9 +269,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-03T22:19:20Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47216107087",
-    "sha": "59660c4"
+    "created_at": "2026-12-03T22:19:46Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47216180391",
+    "sha": "bdbb127"
    },
    {
     "name": "Check (Journal)",
@@ -365,16 +375,6 @@
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "dependabot/npm_and_yarn/minor-and-patch-b263e4e023",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-30T23:44:25Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46539257907",
-    "sha": "9734076"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "codex/ci-fix-journal-dev-dependabot",
     "event": "pull_request_target",
     "status": "completed",
@@ -466,17 +466,6 @@
   ],
   "issues": [
    {
-    "number": 73,
-    "title": "Dashboard-Lage: rot",
-    "created_at": "2026-11-30T02:15:44Z",
-    "updated_at": "2026-11-30T21:43:26Z",
-    "labels": [
-     "dashboard"
-    ],
-    "url": "https://github.com/Vital-OS/journal-dev/issues/73",
-    "author": "github-actions[bot]"
-   },
-   {
     "number": 68,
     "title": "Spätere Entscheidung: GitHub behalten oder VitalOS nach GitLab migrieren",
     "created_at": "2026-11-29T12:42:30Z",
@@ -532,21 +521,6 @@
    }
   ],
   "pulls": [
-   {
-    "number": 76,
-    "title": "deps: bump the minor-and-patch group across 1 directory with 2 updates",
-    "created_at": "2026-11-30T21:45:54Z",
-    "updated_at": "2026-11-30T23:44:22Z",
-    "labels": [
-     "dependencies",
-     "javascript"
-    ],
-    "url": "https://github.com/Vital-OS/journal-dev/pull/76",
-    "author": "dependabot[bot]",
-    "head": "dependabot/npm_and_yarn/minor-and-patch-b263e4e023",
-    "base": "master",
-    "draft": false
-   },
    {
     "number": 69,
     "title": "Cutover: dashboard engine in vitalos-org",
