@@ -47,7 +47,8 @@ on:
   # Der Org-Sweep zählt nur diese Liste nicht als Abweichung.
   workflow_run:
     workflows:
-      - ""
+      - "Check (Journal)"
+      - "Preview (Journal dev)"
     types: [completed]
   schedule:
     # Zwei Slots abseits der vollen Stunde: GitHub verwirft volle-Stunde-Slots
