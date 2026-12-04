@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-04T05:32:03+00:00",
+  "generated_at": "2026-12-04T12:41:40+00:00",
   "repo": "Vital-OS/journal-dev",
   "meta": {
    "name": "journal-dev",
    "description": "VOS Journal PWA",
    "html_url": "https://github.com/Vital-OS/journal-dev",
-   "pushed_at": "2026-12-03T23:15:07Z",
+   "pushed_at": "2026-12-04T12:41:10Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/journal-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "bdbb127 2026-12-03T22:19:42Z"
+   "master_head": "e8748be 2026-12-04T12:41:07Z"
   },
   "work": {
    "branch": "master",
-   "sha": "bdbb127a61164dde0f78edc72fa8e194f7e1b1a6"
+   "sha": "e8748be0263fb41b291f0d8c8edff8c42fe2ff2e"
   },
   "commits": [
+   {
+    "sha": "e8748be",
+    "date": "2026-12-04T12:41:07Z",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "fix(journal): retire the standalone Habits identity and isolate mini routes (#81)"
+   },
    {
     "sha": "bdbb127",
     "date": "2026-12-03T22:19:42Z",
@@ -138,12 +144,6 @@
     "date": "2026-11-29T11:35:43+01:00",
     "author": "Alpha",
     "subject": "refactor(journal): keep Observe Clarity prompts simple"
-   },
-   {
-    "sha": "762c63b",
-    "date": "2026-11-29T10:58:05+01:00",
-    "author": "Alpha",
-    "subject": "feat(journal): translate Clarity God-language as inner King guidance"
    }
   ],
   "activity": [
@@ -229,18 +229,78 @@
    },
    {
     "day": "2026-12-04",
-    "n": 0
+    "n": 1
    }
   ],
   "workflows": [
    {
     "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/mini-worker-isolation",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-04T12:41:16Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47336545622",
+    "sha": "dc03282"
+   },
+   {
+    "name": "Check (Journal)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-04T12:41:11Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47336532382",
+    "sha": "e8748be"
+   },
+   {
+    "name": "Live Deploy (Journal master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-04T12:41:11Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47336532344",
+    "sha": "e8748be"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
     "event": "workflow_run",
     "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-03T23:15:42Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47225651080",
+    "conclusion": "success",
+    "created_at": "2026-12-04T12:40:52Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47336482186",
+    "sha": "bdbb127"
+   },
+   {
+    "name": "Check (Journal)",
+    "branch": "codex/mini-worker-isolation",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-04T12:39:52Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47336324707",
+    "sha": "dc03282"
+   },
+   {
+    "name": "Preview (Journal dev)",
+    "branch": "codex/mini-worker-isolation",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-04T12:39:52Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47336324694",
+    "sha": "dc03282"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-04T09:58:38Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47311528273",
     "sha": "bdbb127"
    },
    {
@@ -285,26 +345,6 @@
    },
    {
     "name": "Check (Journal)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-03T22:19:46Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47216180453",
-    "sha": "bdbb127"
-   },
-   {
-    "name": "Live Deploy (Journal master)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-03T22:19:46Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47216180391",
-    "sha": "bdbb127"
-   },
-   {
-    "name": "Check (Journal)",
     "branch": "codex/org-bot-dependabot",
     "event": "pull_request",
     "status": "completed",
@@ -332,16 +372,6 @@
     "created_at": "2026-12-03T20:46:42Z",
     "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47199558705",
     "sha": "b64732e"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-03T19:28:53Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47185458903",
-    "sha": "c582bf3"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -402,26 +432,6 @@
     "created_at": "2026-11-30T23:44:26Z",
     "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46539260740",
     "sha": "9734076"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/ci-fix-journal-dev-dependabot",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-30T23:42:45Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46539020744",
-    "sha": "3d6b52a"
-   },
-   {
-    "name": "Check (Journal)",
-    "branch": "codex/ci-fix-journal-dev-dependabot",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-30T21:56:26Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46521933731",
-    "sha": "3d6b52a"
    }
   ],
   "issues": [
