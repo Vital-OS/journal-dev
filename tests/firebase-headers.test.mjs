@@ -8,13 +8,23 @@ import { readFileSync } from "node:fs";
 
 const cfg = JSON.parse(readFileSync(new URL("../firebase.json", import.meta.url), "utf8"));
 const WILDCARD = "**/*.@(js|css|woff2)";
-const REDIRECT_TARGETS = new Set(["door", "voice", "game", "tent", "habits"]);
+const REDIRECT_TARGETS = new Set(["door", "voice", "game", "tent"]);
 
 for (const h of cfg.hosting) {
   if (h.target === "alias") {
     test("alias: liefert mit no-cache aus", () => {
       assert.ok(Array.isArray(h.headers), "headers fehlen");
       const cc = h.headers.find((x) => x.source === "**")?.headers?.find((x) => x.key === "Cache-Control");
+      assert.equal(cc?.value, "no-cache");
+    });
+    continue;
+  }
+
+  if (h.target === "habits") {
+    test("habits: retirement worker remains updateable on the former origin", () => {
+      assert.equal(h.public, "hosting/habits-redirect");
+      assert.ok(h.redirects.every(r => r.source !== "**"), "worker URLs must not redirect to HTML");
+      const cc = h.headers.find(r => r.source === "**")?.headers.find(x => x.key === "Cache-Control");
       assert.equal(cc?.value, "no-cache");
     });
     continue;

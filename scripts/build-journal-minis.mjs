@@ -49,7 +49,6 @@ const MINIS = [
       VITE_SOLO_TABS: 'tent-v2',
     },
   },
-
 ]
 
 function runVite(outDir, base, extraEnv) {
