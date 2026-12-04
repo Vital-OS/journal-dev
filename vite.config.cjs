@@ -121,7 +121,12 @@ module.exports = defineConfig(async ({ mode }) => {
         workbox: {
           globPatterns: ["**/*.{js,css,html,ico,png,svg,woff2}"],
           navigateFallback: `${BASE}index.html`,
-          navigateFallbackDenylist: [/^\/api/, /^\/__\//],
+          // A broader worker must never answer a child app navigation with its own shell.
+          navigateFallbackDenylist: [
+            /^\/api/, /^\/__\//,
+            ...(BASE === "/" ? [/^\/mini\//] : []),
+            ...(BASE === "/mini/game/" ? [/^\/mini\/game\/(?:frame|freedom|focus|fire)\//] : []),
+          ],
           globIgnores: ["**/*.map", ...["icons", "icons-door", "icons-voice", "icons-game", "icons-tent", "icons-habits"].filter((d) => d !== (FL ? FL.dir : "icons")).map((d) => `${d}/**`)],
           // Nur Google Fonts cachen; Firebase/Auth/Firestore/Vertex bewusst ohne Route (immer Netzwerk)
           runtimeCaching: [

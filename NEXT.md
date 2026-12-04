@@ -82,3 +82,7 @@
 - [ ] Angemeldete Clarity-Abnahme im Produkt-Observe auf vitalos-prod.web.app: Spiegelung, Korrektur, Vertiefung, Journal-only vs. Tracker-Opt-in, Retry, Reload, Kontowechsel und Moduswechsel. Der Standalone-Standard hat claritySwitch=false; dort nicht irrtümlich einen aktivierten Produktmodus voraussetzen. Prüfplan: CLARITY-SWITCH.md.
 
 - [ ] 2026-12-01: Nach freigegebenem Release echten UID-Durchlauf Relax/Smart-Log → Habits in privater Shell prüfen, einschließlich Session-Löschung und Offline-Synchronisierung. Siehe docs/CONSOLIDATION.md.
+
+## 2026-12-04 — PWA audit release
+
+- [ ] Publish the scoped PWA/host corrections through the existing PR/check release flow; then repeat live installation, account round-trip and real push checks.

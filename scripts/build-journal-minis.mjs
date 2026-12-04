@@ -2,7 +2,7 @@
 /**
  * Solo-App-Icons auf DERSELBEN Origin wie vos-journal:
  *   vos-journal.web.app/mini/<id>/
- * (door|voice|game|tent|habits) — gleiche Auth/IndexedDB, keine Extra-OAuth-URI.
+ * (door|voice|game|tent) — gleiche Auth/IndexedDB, keine Extra-OAuth-URI.
  *
  * Game-Maps analog darunter: /mini/game/<frame|freedom|focus|fire>/
  *
@@ -47,15 +47,6 @@ const MINIS = [
       VITE_APP_FLAVOR: 'tent',
       VITE_DEFAULT_TAB: 'tent-v2',
       VITE_SOLO_TABS: 'tent-v2',
-    },
-  },
-  {
-    id: 'habits',
-    env: {
-      VITE_APP_FLAVOR: 'habits',
-      VITE_DEFAULT_TAB: 'journal-v2',
-      VITE_DEFAULT_MODE: 'habits',
-      VITE_SOLO_TABS: 'journal-v2',
     },
   },
 ]

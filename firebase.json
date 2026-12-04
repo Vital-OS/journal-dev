@@ -26,6 +26,13 @@
       "target": "v2",
       "public": "dist-v2",
       "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+      "redirects": [
+        { "source": "/habits", "destination": "/#v2/habits", "type": 302 },
+        { "source": "/habits/", "destination": "/#v2/habits", "type": 302 },
+        { "source": "/mini/habits", "destination": "/#v2/habits", "type": 302 },
+        { "source": "/mini/habits/", "destination": "/#v2/habits", "type": 302 },
+        { "source": "/mini/habits/index.html", "destination": "/#v2/habits", "type": 302 }
+      ],
       "rewrites": [
         { "source": "/mini/door/**", "destination": "/mini/door/index.html" },
         { "source": "/mini/voice/**", "destination": "/mini/voice/index.html" },
@@ -35,7 +42,6 @@
         { "source": "/mini/game/fire/**", "destination": "/mini/game/fire/index.html" },
         { "source": "/mini/game/**", "destination": "/mini/game/index.html" },
         { "source": "/mini/tent/**", "destination": "/mini/tent/index.html" },
-        { "source": "/mini/habits/**", "destination": "/mini/habits/index.html" },
         { "source": "**", "destination": "/index.html" }
       ],
       "headers": [
@@ -135,15 +141,17 @@
     },
     {
       "target": "habits",
-      "public": "hosting/solo-redirect",
+      "public": "hosting/habits-redirect",
       "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
       "redirects": [
         {
-          "source": "**",
-          "destination": "https://vos-journal.web.app/mini/habits/",
+          "source": "/",
+          "destination": "https://vos-journal.web.app/#v2/habits",
           "type": 301
         }
-      ]
+      ],
+      "rewrites": [{ "source": "**", "destination": "/index.html" }],
+      "headers": [{ "source": "**", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }]
     }
   ],
   "storage": {
