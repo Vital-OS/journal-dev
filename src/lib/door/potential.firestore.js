@@ -32,6 +32,7 @@ function normalize(snap) {
     title: d.title || "Untitled",
     description: d.description || "",
     source: d.source || "firestore",
+    sourceJournalId: d.sourceJournalId || null,
     status: d.status || "active",
     phase: "potential",
     created_at: d.created_at?.toDate?.()?.toISOString?.() || d.created_at_iso || "",
@@ -51,15 +52,24 @@ export async function fetchHotlist(mode = "active") {
   return items.filter((i) => i.status === "active");
 }
 
-export async function addHotlistItem(text) {
+export async function addHotlistItem(text, { sourceJournalId } = {}) {
   const title = String(text || "").trim();
   if (!title) throw new Error("title_required");
-  const ref = doc(hotlistCol()); // Id lokal erzeugen, kein Netz
+  // A journal command must be safe to repeat across reloads and retries.
+  // Stable document ID ensures one Hotlist projection per source journal entry.
+  // Manual Hotlist items continue to use fresh IDs.
+  if (sourceJournalId && !/^[a-zA-Z0-9_-]{1,128}$/.test(sourceJournalId)) throw new Error("invalid_source_journal_id");
+  const ref = sourceJournalId ? doc(hotlistCol(), `journal_${sourceJournalId}`) : doc(hotlistCol());
+  if (sourceJournalId) {
+    const existing = await getDoc(ref);
+    if (existing.exists()) return normalize(existing); // Never reactivate completed/deleted items on retry.
+  }
   track(setDoc(ref, {
     title,
     description: "",
     status: "active",
     source: "firestore",
+    ...(sourceJournalId ? { sourceJournalId } : {}),
     created_at: serverTimestamp(),
   }));
   const snap = await getDoc(ref); // aus dem lokalen Cache (inkl. ausstehendem Schreibzugriff)
