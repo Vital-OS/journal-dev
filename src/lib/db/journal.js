@@ -48,17 +48,27 @@ function journalCol(userId) {
   return collection(db, "fitness", userId, "journal");
 }
 
-// +hot im Journal → Door › Potential. Marker `hot_potential` am Eintrag verhindert Doppel-Anlage bei
-// späterem Bearbeiten; scheitert die Quelle (z. B. Taskwarrior nicht verbunden), bleibt der Marker aus
-// und der nächste Speichervorgang des Eintrags versucht es erneut. Journal-Speichern bleibt unberührt.
-async function hotToPotential(userId, id, text, tags) {
+// Journal → The Door / Potential. Explicit commands are awaited by the composer,
+// while legacy +tag routing remains best-effort. Product builds require an explicit
+// terminal action; a model-suggested tag alone never executes a command there.
+async function hotToPotential(userId, id, text, tags, { allowProduct = false } = {}) {
+  if (!hasHotTag(tags, { allowProduct })) return { status: "skipped" };
   try {
-    if (!hasHotTag(tags)) return;
     const ref = doc(journalCol(userId), id);
-    if ((await getDoc(ref)).data()?.hot_potential) return;
-    if (await addToPotential(text)) await setDoc(ref, { hot_potential: true }, { merge: true });
+    const journal = (await getDoc(ref)).data();
+    if (journal?.hot_potential) return { status: "existing", targetId: journal.hot_potential_target_id || null };
+    const target = await addToPotential(text, { sourceJournalId: id });
+    if (!target) throw new Error("hot_title_required");
+    const patch = {
+      hot_potential: true,
+      hot_potential_source: target.source,
+      ...(target.id ? { hot_potential_target_id: target.id } : {}),
+    };
+    await setDoc(ref, patch, { merge: true });
+    return { status: "created", targetId: target.id };
   } catch (e) {
     console.warn("+hot → Potential fehlgeschlagen:", e?.message || e);
+    return { status: "failed" };
   }
 }
 
@@ -198,9 +208,10 @@ export async function saveJournal(date = localToday(), text, opts = {}) {
   // Offline-first: lokal sofort fertig, der Server-Abgleich läuft im Hintergrund (`synced` löst nach Bestätigung auf).
   const ref = opts.id ? doc(journalCol(userId), String(opts.id)) : doc(journalCol(userId));
   const synced = track(opts.id ? setDoc(ref, docData, { merge: true }) : setDoc(ref, docData));
-  void hotToPotential(userId, ref.id, content, tags);
+  const hot = hotToPotential(userId, ref.id, content, tags, { allowProduct: opts.terminalCommand === "door.potential.add" });
   void profitReview(userId, ref.id, content, tags, date);
-  return { id: ref.id, date, text: content, time, startDate, endDate, synced };
+  const hotPotential = opts.awaitHotRouting ? await hot : null;
+  return { id: ref.id, date, text: content, time, startDate, endDate, synced, hotPotential };
 }
 
 export async function updateJournal(id, text, opts = {}) {
@@ -216,7 +227,7 @@ export async function updateJournal(id, text, opts = {}) {
   if (smartLog) patch.smartLog = smartLog;
   if (voiceSession) patch.voiceSession = voiceSession;
   const synced = track(setDoc(doc(journalCol(userId), id), patch, { merge: true }));
-  if (tags) { void hotToPotential(userId, id, content, tags); void profitReview(userId, id, content, tags); }
+  if (tags) { void hotToPotential(userId, id, content, tags, { allowProduct: opts.terminalCommand === "door.potential.add" }); void profitReview(userId, id, content, tags); }
   return { ok: true, id, text: content, startDate, endDate, tags, synced };
 }
 

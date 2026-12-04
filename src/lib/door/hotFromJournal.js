@@ -6,8 +6,9 @@ import { IS_STORE_BUILD } from "../storeEdition.js";
 
 // +hot, +potential und +door legen alle ein Potential-Item an.
 export const HOT_TAGS = ["hot", "potential", "door"];
-// Store-Build: kein Door-/Taskwarrior-Routing — +hot bleibt dort ein gewöhnliches Tag.
-export const hasHotTag = (tags) => !IS_STORE_BUILD && (tags || []).some((t) => HOT_TAGS.includes(String(t).replace(/^\+/, "").toLowerCase()));
+// +hot also works in the product edition. Its Door data stays inside the product Firebase project.
+export const hasHotTag = (tags, { allowProduct = false } = {}) =>
+  (!IS_STORE_BUILD || allowProduct) && (tags || []).some((t) => HOT_TAGS.includes(String(t).replace(/^\+/, "").toLowerCase()));
 
 export function hotTitle(text) {
   const line = String(text || "").split("\n").map((l) => l.trim()).find(Boolean) || "";
@@ -15,9 +16,11 @@ export function hotTitle(text) {
 }
 
 /** Legt den Eintrag als Potential-Item an (wirft bei Fehler; die Quelle entscheidet über Verfügbarkeit). */
-export async function addToPotential(text) {
+export async function addToPotential(text, { sourceJournalId } = {}) {
   const title = hotTitle(text);
   if (!title) return false;
-  await door(getSource()).addHotlistItem(title);
-  return true;
+  // Never connect a public product account to the owner's private Door/Taskwarrior sources.
+  const source = IS_STORE_BUILD ? "backend" : getSource();
+  const item = await door(source).addHotlistItem(title, { sourceJournalId });
+  return { source, id: item?.id || item?.selector || null };
 }

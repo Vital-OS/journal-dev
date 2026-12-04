@@ -21,6 +21,7 @@ import SearchView from "./JournalV2Search.jsx";
 import HabitsView from "./JournalV2Habits.jsx";
 import { TimelineOverlay, useTimelineDrag, hhmm } from "./TimelineDrag.jsx";
 import { analyzeSmartJournal, getSmartLogQuota, newSmartRequestId } from "../../lib/smartJournalLogger.js";
+import { parseJournalTerminal } from "../../lib/journalTerminal.js";
 import { browserStorage, clearSmartLogRequestId, readSmartLogRequestId, smartLogRequestKey, writeSmartLogRequestId } from "../../lib/smartLogRequestStore.js";
 import { applySmartAnalysis } from "../../lib/smartJournalApply.js";
 import { smartAnalysisForRetry, smartPendingPlannerIndexes } from "../../lib/smartJournalApplyCore.js";
@@ -403,16 +404,28 @@ export default function JournalV2View({ date, onDateChange, user, mode = "tag", 
   };
 
   const saveDraftWithoutAI = async () => {
+    const terminal = parseJournalTerminal(draft);
+    if (terminal?.invalid) {
+      setSmartMsg("Bitte nach +hot einen Titel für die Hotlist eingeben.");
+      return;
+    }
     const { text, tags } = extractTags(draft);
     if (!text || !uid || busy) return;
     const generation = account.current.generation;
     setBusy(true);
     try {
-      await saveJournal(date, text, { tags, expectedUid: uid });
+      const result = await saveJournal(date, text, {
+        tags, expectedUid: uid,
+        ...(terminal ? { terminalCommand: terminal.command, awaitHotRouting: true } : {}),
+      });
       if (account.current.generation !== generation) return;
       setDraft("");
       clearSmartRequest();
-      setSmartMsg("Als normaler Journaleintrag gespeichert.");
+      setSmartMsg(terminal
+        ? result.hotPotential?.status === "failed"
+          ? "Journal erfasst. Die Hotlist war nicht erreichbar; der Journaleintrag bleibt erhalten."
+          : "Journal erfasst und in Door › Potential vorgemerkt."
+        : "Als normaler Journaleintrag gespeichert.");
       await qc.invalidateQueries({ queryKey: ["jv2-entries", uid, date] });
     } catch (error) {
       if (account.current.generation === generation) setSmartMsg(error?.message || "Journaleintrag konnte nicht gespeichert werden.");
@@ -423,7 +436,8 @@ export default function JournalV2View({ date, onDateChange, user, mode = "tag", 
 
   const submit = async (event) => {
     event.preventDefault();
-    if (smart) return analyze();
+    // Explicit terminal commands are deterministic, including in Smart mode.
+    if (smart && !parseJournalTerminal(draft)) return analyze();
     return saveDraftWithoutAI();
   };
 
@@ -728,14 +742,14 @@ export default function JournalV2View({ date, onDateChange, user, mode = "tag", 
               disabled={!uid || busy}
             />
           )}
-          <button type="submit" disabled={!uid || busy || !draft.trim()}>{smart ? (busy && !analysis ? "…" : "Analyse") : "Log"}</button>
+          <button type="submit" disabled={!uid || busy || !draft.trim()}>{parseJournalTerminal(draft) ? (busy ? "…" : "Hotlist") : smart ? (busy && !analysis ? "…" : "Analyse") : "Log"}</button>
         </form>
         <details className="jv2-kommandos">
           <summary>Journal-Kommandos</summary>
           <ul>
             <li><b>+wort</b> im Eintragstext wird zum Tag. <b>+fitness / +fuel / +relax</b> ordnen den Eintrag dem jeweiligen Skill-Journal zu — die Chips über dem Eingabefeld sind dieselbe Abkürzung, das Tag bleibt reines Zuordnungsmerkmal (keine Pflichtfelder).</li>
             <li><b>/fit</b> ist das Schnellerfassungs-Kürzel: es wird direkt im Text zu <b>+fitness</b> expandiert (Datum = Zeitpunkt des Loggings).</li>
-            {!IS_STORE_BUILD && <li><b>+hot / +potential / +door</b> legt den Eintrag zusätzlich als Potential-Item in Door › Potential (Hot List) an — Titel ist die erste Zeile.</li>}
+            <li><b>+hot Titel</b> am Textanfang legt den Eintrag zusätzlich in Door › Potential (Hot List) ab — ohne KI. Die private Version kennt auch +potential / +door.</li>
             <li>Tag-Chip am Eintrag anklicken oder in der Suche <b>+wort</b> tippen: filtert nach Tags (Zeitraum 30 Tage bis Alles).</li>
             {allowSmartLogging && <li><b>✦ Smart Log</b> (Kontingent laut Konto) zerlegt Freitext in bearbeitbare Vorschläge für vier Tages-Deposits und Eintrag, Mahlzeiten, Wasser, Habits, Fitness, Relax und Kalender — nichts wird ohne Bestätigung übernommen.</li>}
             {!IS_STORE_BUILD && <li><b>+termin Titel:</b> Termin als Eintrag reviewen — Kalender verbinden (unten), dann am Termin auf „Rückblick →" klicken; das Tag wird vorbelegt.</li>}
