@@ -2,7 +2,7 @@
 
 **Simplicity (Owner 2026-11-11):** So simpel wie möglich. Ausnahme nur `vitalos/prod`. CI-Spine seit 2026-11-30: Check auf PR und auf `master` → Org-Bot mergt grün → Deploy. Promote `dev → master` und Dependabot-AutoMerge nach `dev` sind stillgelegt.
 
-Habits-Hosting (`habit-vos`) ist ein Journal-Flavor-Build (`deploy:habits`, Default `#v2/habits`).
+Habits ist nur noch Journal-Modus: `habit-vos` sowie `/habits` und `/mini/habits/` leiten zu `vos-journal.web.app/#v2/habits` weiter. Kein eigenes Habits-Manifest/Icon/Worker mehr. Der alte Worker-URL liefert ausschließlich eine Selbst-Abmeldung ohne Datenlöschung.
 `apps/habits` besitzt die Habits-v1-Quellen für die private VitalOS-Shell; Standalone bleibt die Journal-v2-Mini-App. Aktivitätsprojektion: `src/lib/habitEvidence.js`, siehe `docs/CONSOLIDATION.md`. Node-Backend gehört
 ausschließlich nach `~/dev/backend/`. Siehe `docs/CONSOLIDATION.md`.
 
