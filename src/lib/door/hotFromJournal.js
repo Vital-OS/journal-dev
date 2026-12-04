@@ -7,7 +7,8 @@ import { IS_STORE_BUILD } from "../storeEdition.js";
 // +hot, +potential und +door legen alle ein Potential-Item an.
 export const HOT_TAGS = ["hot", "potential", "door"];
 // +hot also works in the product edition. Its Door data stays inside the product Firebase project.
-export const hasHotTag = (tags) => (tags || []).some((t) => HOT_TAGS.includes(String(t).replace(/^\+/, "").toLowerCase()));
+export const hasHotTag = (tags, { allowProduct = false } = {}) =>
+  (!IS_STORE_BUILD || allowProduct) && (tags || []).some((t) => HOT_TAGS.includes(String(t).replace(/^\+/, "").toLowerCase()));
 
 export function hotTitle(text) {
   const line = String(text || "").split("\n").map((l) => l.trim()).find(Boolean) || "";
