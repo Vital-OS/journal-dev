@@ -1,5 +1,5 @@
 # Living Dashboard → https://vital-os.github.io/<repo>/
-# Engine + Doku: https://github.com/nimmsel23/dashboards/tree/engine
+# Engine + Doku: https://github.com/Vital-OS/dashboards/tree/engine
 # Täglich und bei Push auf master. Gebaut wird immer Branch master (Daniel 23.11.).
 # Montags zusätzlich Claude-Tiefenanalyse. Der Zeitplan läuft auf dem Default-Branch.
 name: Dashboard
@@ -27,8 +27,11 @@ concurrency:
   cancel-in-progress: false  # Montags-Tiefenanalyse nicht durch Push abbrechen
 jobs:
   dashboard:
-    uses: nimmsel23/dashboards/.github/workflows/repo-dashboard.yml@engine
+    uses: Vital-OS/dashboards/.github/workflows/repo-dashboard.yml@engine
     with:
       branch: master
       deep: ${{ github.event.schedule == '40 4 * * 1' || inputs.deep == true }}
-    secrets: inherit
+      engine_owner: Vital-OS
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
