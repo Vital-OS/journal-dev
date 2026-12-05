@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-04T12:41:40+00:00",
+  "generated_at": "2026-12-05T15:34:48+00:00",
   "repo": "Vital-OS/journal-dev",
   "meta": {
    "name": "journal-dev",
    "description": "VOS Journal PWA",
    "html_url": "https://github.com/Vital-OS/journal-dev",
-   "pushed_at": "2026-12-04T12:41:10Z",
+   "pushed_at": "2026-12-05T15:34:30Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/journal-dev/"
@@ -18,13 +18,25 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "e8748be 2026-12-04T12:41:07Z"
+   "master_head": "a46f2fe 2026-12-05T15:34:28Z"
   },
   "work": {
    "branch": "master",
-   "sha": "e8748be0263fb41b291f0d8c8edff8c42fe2ff2e"
+   "sha": "a46f2feaf164a64518d84b074fd522aa577e459e"
   },
   "commits": [
+   {
+    "sha": "a46f2fe",
+    "date": "2026-12-05T15:34:28Z",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "fix(ci): Dashboard-Engine auf Vital-OS cutovern (#90)"
+   },
+   {
+    "sha": "8e650d1",
+    "date": "2026-12-04T21:05:57Z",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "feat(journal): ELD-168 – +hot Terminal → Door Potential (#87)"
+   },
    {
     "sha": "e8748be",
     "date": "2026-12-04T12:41:07Z",
@@ -132,25 +144,9 @@
     "date": "2026-11-29T12:00:00+01:00",
     "author": "Alpha",
     "subject": "fix(journal): Clarity questions as literal translation of the book"
-   },
-   {
-    "sha": "9128728",
-    "date": "2026-11-29T11:58:53+01:00",
-    "author": "Alpha",
-    "subject": "fix(journal): plain Clarity wording without literal King language"
-   },
-   {
-    "sha": "4f02f71",
-    "date": "2026-11-29T11:35:43+01:00",
-    "author": "Alpha",
-    "subject": "refactor(journal): keep Observe Clarity prompts simple"
    }
   ],
   "activity": [
-   {
-    "day": "2026-11-14",
-    "n": 1
-   },
    {
     "day": "2026-11-15",
     "n": 0
@@ -229,10 +225,114 @@
    },
    {
     "day": "2026-12-04",
+    "n": 2
+   },
+   {
+    "day": "2026-12-05",
     "n": 1
    }
   ],
   "workflows": [
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "vibe/dashboard-engine-cutover",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-05T15:34:35Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47536994644",
+    "sha": "db113b0"
+   },
+   {
+    "name": "Live Deploy (Journal master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-05T15:34:32Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47536989649",
+    "sha": "a46f2fe"
+   },
+   {
+    "name": "Check (Journal)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-05T15:34:32Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47536989528",
+    "sha": "a46f2fe"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-05T15:34:13Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47536960109",
+    "sha": "8e650d1"
+   },
+   {
+    "name": "Check (Journal)",
+    "branch": "vibe/dashboard-engine-cutover",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-05T15:33:27Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47536885439",
+    "sha": "db113b0"
+   },
+   {
+    "name": ".github/workflows/dashboard.yml",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-05T13:42:22Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47526449096",
+    "sha": "8e650d1"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "repository_dispatch",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-05T12:42:39Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47521102983",
+    "sha": "8e650d1"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/eld-168-journal-hot-terminal",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-04T21:06:04Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47425225778",
+    "sha": "2f2b6ca"
+   },
+   {
+    "name": "Preview (Journal dev)",
+    "branch": "codex/eld-168-journal-hot-terminal",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-04T21:04:52Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47425019128",
+    "sha": "2f2b6ca"
+   },
+   {
+    "name": "Check (Journal)",
+    "branch": "codex/eld-168-journal-hot-terminal",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-04T21:04:52Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47425018988",
+    "sha": "2f2b6ca"
+   },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "codex/mini-worker-isolation",
@@ -242,36 +342,6 @@
     "created_at": "2026-12-04T12:41:16Z",
     "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47336545622",
     "sha": "dc03282"
-   },
-   {
-    "name": "Check (Journal)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-04T12:41:11Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47336532382",
-    "sha": "e8748be"
-   },
-   {
-    "name": "Live Deploy (Journal master)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-04T12:41:11Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47336532344",
-    "sha": "e8748be"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-04T12:40:52Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47336482186",
-    "sha": "bdbb127"
    },
    {
     "name": "Check (Journal)",
@@ -292,16 +362,6 @@
     "created_at": "2026-12-04T12:39:52Z",
     "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47336324694",
     "sha": "dc03282"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-04T09:58:38Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47311528273",
-    "sha": "bdbb127"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -332,109 +392,63 @@
     "created_at": "2026-12-03T23:15:17Z",
     "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47225580661",
     "sha": "30dc71e"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "dependabot/npm_and_yarn/minor-and-patch-b263e4e023",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-03T22:19:51Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47216193309",
-    "sha": "9734076"
-   },
-   {
-    "name": "Check (Journal)",
-    "branch": "codex/org-bot-dependabot",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-03T22:18:14Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47215909316",
-    "sha": "c2da9ff"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/org-bot-dependabot",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-03T22:18:11Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47215903205",
-    "sha": "c2da9ff"
-   },
-   {
-    "name": ".github/workflows/org-bot.yml",
-    "branch": "codex/org-bot-dependabot",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-03T20:46:42Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47199558705",
-    "sha": "b64732e"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "migration/vitalos-org-engine-cutover",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-01T18:55:11Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46720319863",
-    "sha": "77a86f8"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/habits-activity-view",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T15:31:48Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46680163063",
-    "sha": "35a8776"
-   },
-   {
-    "name": "Check (Journal)",
-    "branch": "codex/habits-activity-view",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T15:31:47Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46680162712",
-    "sha": "35a8776"
-   },
-   {
-    "name": "Preview (Journal dev)",
-    "branch": "codex/habits-activity-view",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T15:31:47Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46680162464",
-    "sha": "35a8776"
-   },
-   {
-    "name": "Preview (Journal dev)",
-    "branch": "dependabot/npm_and_yarn/minor-and-patch-b263e4e023",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-11-30T23:44:26Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46539260909",
-    "sha": "9734076"
-   },
-   {
-    "name": "Check (Journal)",
-    "branch": "dependabot/npm_and_yarn/minor-and-patch-b263e4e023",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-30T23:44:26Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/46539260740",
-    "sha": "9734076"
    }
   ],
   "issues": [
+   {
+    "number": 88,
+    "title": "Journal als gemeinsames Notiz-Fundament: Smart-Logging-Kontrakt für Fitness/Fuel/Relax (Vision)",
+    "created_at": "2026-12-05T12:25:52Z",
+    "updated_at": "2026-12-05T14:22:09Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/journal-dev/issues/88",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 86,
+    "title": "test(journal): Smart-Log-Opt-in, Originaltext, Retry und KI-Fallback absichern",
+    "created_at": "2026-12-04T18:50:27Z",
+    "updated_at": "2026-12-04T18:50:27Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/journal-dev/issues/86",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 85,
+    "title": "test(journal): Smart Logging → Fitness, Nutrition, Relax, Habits & Planner E2E abnehmen",
+    "created_at": "2026-12-04T18:50:24Z",
+    "updated_at": "2026-12-04T18:50:24Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/journal-dev/issues/85",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 84,
+    "title": "feat(journal): Journal-Ursprung mit Skill-Projektionen bidirektional verknüpfen",
+    "created_at": "2026-12-04T18:50:22Z",
+    "updated_at": "2026-12-04T18:50:22Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/journal-dev/issues/84",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 83,
+    "title": "refactor(journal): minimale Command Registry neben bestehender `+tag`-Syntax",
+    "created_at": "2026-12-04T18:50:20Z",
+    "updated_at": "2026-12-04T18:50:20Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/journal-dev/issues/83",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 82,
+    "title": "feat(journal): `+hot` aus dem Journal in Door → Potential → Hotlist routen",
+    "created_at": "2026-12-04T18:50:18Z",
+    "updated_at": "2026-12-04T21:06:38Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/journal-dev/issues/82",
+    "author": "nimmsel23"
+   },
    {
     "number": 68,
     "title": "Spätere Entscheidung: GitHub behalten oder VitalOS nach GitLab migrieren",
@@ -527,12 +541,27 @@
    "https://vos-journal.web.app",
    "https://vos-tent.web.app",
    "https://vos-voice.web.app"
-  ]
+  ],
+  "app_links": {
+   "live": "https://habit-vos.web.app",
+   "apk": null,
+   "twa_apk": null,
+   "twa_pending": false
+  }
  },
  "assessment": {
-  "status": "green",
-  "signals": [],
+  "status": "red",
+  "signals": [
+   {
+    "level": "red",
+    "key": "ci:.github/workflows/dashboard.yml:master",
+    "text": "„.github/workflows/dashboard.yml“ auf master ist rot (failure, 8e650d1)",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47526449096"
+   }
+  ],
   "ai": null,
   "ai_at": null
- }
+ },
+ "inventory": {},
+ "product": []
 }
