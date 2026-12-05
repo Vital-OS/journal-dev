@@ -47,7 +47,9 @@
     "tooling:biome": "pnpm dlx @biomejs/biome@2.6.6 check --formatter-enabled=true --linter-enabled=false --no-errors-on-unmatched scripts",
     "tooling:knip": "pnpm dlx knip@6.44.2 --no-progress",
     "tooling:check": "pnpm run tooling:biome && pnpm run tooling:knip",
-    "tooling:biome:lint": "pnpm dlx @biomejs/biome@2.6.6 check --formatter-enabled=true --linter-enabled=true --no-errors-on-unmatched scripts"
+    "tooling:biome:lint": "pnpm dlx @biomejs/biome@2.6.6 check --formatter-enabled=true --linter-enabled=true --no-errors-on-unmatched scripts",
+    "twa:build": "../../vitalos/scripts/twa-apk.sh build",
+    "twa:send": "../../vitalos/scripts/twa-apk.sh send"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
