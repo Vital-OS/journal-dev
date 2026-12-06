@@ -19,6 +19,13 @@ overrides:
   "motion-utils": "14.7.0"
   "@firebase/util": "1.12.1"
   "@grpc/grpc-js@<1.13.6": "^1.14.6"
+  # faye-websocket (firebase) lässt >=0.5.1; 0.8.0 ist die letzte auflösbare
+  # 0.8.x ohne Override. 0.8.3 ist der Security-Fix, weiter innerhalb 0.8.x.
+  "websocket-driver@<0.8.3": ">=0.8.3"
+  # workbox-build@7.4.1 (vite-plugin-pwa) fordert glob ^11.0.1. Der Fix
+  # GHSA-c6wh-w8c3-cv3g liegt erst in 14.0.6; globSync(cwd, follow, ignore)
+  # bleibt. Direkte Abhängigkeiten bleiben auf ihrer Major-Linie.
+  "glob@<14.0.6": "^14.0.6"
 minimumReleaseAgeExclude:
   - rolldown@1.2.18
   - rolldown@1.2.13
