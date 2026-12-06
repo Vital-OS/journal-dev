@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-05T23:20:35+00:00",
+  "generated_at": "2026-12-06T10:33:21+00:00",
   "repo": "Vital-OS/journal-dev",
   "meta": {
    "name": "journal-dev",
    "description": "VOS Journal PWA",
    "html_url": "https://github.com/Vital-OS/journal-dev",
-   "pushed_at": "2026-12-05T23:20:16Z",
+   "pushed_at": "2026-12-06T10:32:58Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/journal-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "cd1249b 2026-12-06T00:20:14+01:00"
+   "master_head": "02de1fe 2026-12-06T11:32:55+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "cd1249bdf2471e2aab915f6f648b15ebf34ebb58"
+   "sha": "02de1fed4c86fbeb8695692bcb109266cca73772"
   },
   "commits": [
+   {
+    "sha": "02de1fe",
+    "date": "2026-12-06T11:32:55+01:00",
+    "author": "nimmsel23",
+    "subject": "ci(dependabot): Fuel-Politik — monthly, minor/patch-Sammel-PR, Majors manuell"
+   },
    {
     "sha": "cd1249b",
     "date": "2026-12-06T00:20:14+01:00",
@@ -138,22 +144,12 @@
     "date": "2026-11-29T12:39:59Z",
     "author": "Daniel Nims",
     "subject": "feat(game): sync planning docs, sheets and mission tasks [skip ci]"
-   },
-   {
-    "sha": "617367e",
-    "date": "2026-11-29T12:08:47+01:00",
-    "author": "Alpha",
-    "subject": "feat(journal): v1 daily prompts from The Clarity Switch"
    }
   ],
   "activity": [
    {
-    "day": "2026-11-15",
-    "n": 0
-   },
-   {
     "day": "2026-11-16",
-    "n": 5
+    "n": 3
    },
    {
     "day": "2026-11-17",
@@ -230,18 +226,22 @@
    {
     "day": "2026-12-05",
     "n": 1
+   },
+   {
+    "day": "2026-12-06",
+    "n": 2
    }
   ],
   "workflows": [
    {
-    "name": "Live Deploy (Journal master)",
+    "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-05T23:20:18Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47581869153",
-    "sha": "cd1249b"
+    "event": "check_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-06T10:33:09Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47639047647",
+    "sha": "02de1fe"
    },
    {
     "name": "Check (Journal)",
@@ -249,19 +249,19 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-05T23:20:18Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47581869143",
-    "sha": "cd1249b"
+    "created_at": "2026-12-06T10:33:00Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47639033414",
+    "sha": "02de1fe"
    },
    {
-    "name": "Org-Bot (PR anlegen & mergen)",
+    "name": "Live Deploy (Journal master)",
     "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-05T22:51:13Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47579199322",
-    "sha": "a46f2fe"
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-06T10:33:00Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47639033404",
+    "sha": "02de1fe"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
@@ -269,9 +269,9 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-05T18:53:36Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47556378948",
-    "sha": "a46f2fe"
+    "created_at": "2026-12-06T08:42:52Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47629299371",
+    "sha": "cd1249b"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -342,40 +342,9 @@
     "created_at": "2026-12-04T12:41:16Z",
     "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47336545622",
     "sha": "dc03282"
-   },
-   {
-    "name": "Check (Journal)",
-    "branch": "codex/mini-worker-isolation",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-04T12:39:52Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47336324707",
-    "sha": "dc03282"
-   },
-   {
-    "name": "Preview (Journal dev)",
-    "branch": "codex/mini-worker-isolation",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-04T12:39:52Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47336324694",
-    "sha": "dc03282"
    }
   ],
   "issues": [
-   {
-    "number": 91,
-    "title": "Dashboard-Lage: rot",
-    "created_at": "2026-12-05T15:34:53Z",
-    "updated_at": "2026-12-05T15:34:53Z",
-    "labels": [
-     "dashboard"
-    ],
-    "url": "https://github.com/Vital-OS/journal-dev/issues/91",
-    "author": "github-actions[bot]"
-   },
    {
     "number": 88,
     "title": "Journal als gemeinsames Notiz-Fundament: Smart-Logging-Kontrakt für Fitness/Fuel/Relax (Vision)",
@@ -500,18 +469,6 @@
     "head": "dependabot/npm_and_yarn/cross-spawn-7.1.2",
     "base": "master",
     "draft": false
-   },
-   {
-    "number": 69,
-    "title": "Cutover: dashboard engine in vitalos-org",
-    "created_at": "2026-11-29T14:09:29Z",
-    "updated_at": "2026-12-01T18:55:44Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/journal-dev/pull/69",
-    "author": "nimmsel23",
-    "head": "migration/vitalos-org-engine-cutover",
-    "base": "master",
-    "draft": true
    }
   ],
   "live_sites": [
