@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-06T13:54:14+00:00",
+  "generated_at": "2026-12-06T15:11:42+00:00",
   "repo": "Vital-OS/journal-dev",
   "meta": {
    "name": "journal-dev",
    "description": "VOS Journal PWA",
    "html_url": "https://github.com/Vital-OS/journal-dev",
-   "pushed_at": "2026-12-06T10:44:51Z",
+   "pushed_at": "2026-12-06T15:11:22Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/journal-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "02de1fe 2026-12-06T11:32:55+01:00"
+   "master_head": "77849fa 2026-12-06T16:11:19+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "02de1fed4c86fbeb8695692bcb109266cca73772"
+   "sha": "77849fa46802e9be94939c5bd8ce59231b4bce24"
   },
   "commits": [
+   {
+    "sha": "77849fa",
+    "date": "2026-12-06T16:11:19+01:00",
+    "author": "dependabot[bot]",
+    "subject": "deps: bump cross-spawn from 7.0.6 to 7.1.2 (#80)"
+   },
    {
     "sha": "02de1fe",
     "date": "2026-12-06T11:32:55+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-11-29T17:13:28+01:00",
     "author": "Alpha",
     "subject": "feat(hosting): journal-vos as path-preserving alias with SW kill-switch"
-   },
-   {
-    "sha": "0cbd539",
-    "date": "2026-11-29T12:39:59Z",
-    "author": "Daniel Nims",
-    "subject": "feat(game): sync planning docs, sheets and mission tasks [skip ci]"
    }
   ],
   "activity": [
@@ -229,38 +229,38 @@
    },
    {
     "day": "2026-12-06",
-    "n": 2
+    "n": 3
    }
   ],
   "workflows": [
    {
-    "name": "Org-Bot (PR anlegen & mergen)",
+    "name": "Live Deploy (Journal master)",
     "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T13:29:53Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47655306403",
-    "sha": "02de1fe"
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-06T15:11:22Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47665372960",
+    "sha": "77849fa"
    },
    {
     "name": "Check (Journal)",
     "branch": "master",
     "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T10:33:00Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47639033414",
-    "sha": "02de1fe"
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-06T15:11:22Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47665372813",
+    "sha": "77849fa"
    },
    {
-    "name": "Live Deploy (Journal master)",
+    "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "push",
+    "event": "workflow_run",
     "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T10:33:00Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47639033404",
+    "conclusion": "skipped",
+    "created_at": "2026-12-06T15:09:52Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47665210994",
     "sha": "02de1fe"
    },
    {
@@ -332,16 +332,6 @@
     "created_at": "2026-12-04T21:04:52Z",
     "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47425018988",
     "sha": "2f2b6ca"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/mini-worker-isolation",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-04T12:41:16Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47336545622",
-    "sha": "dc03282"
    }
   ],
   "issues": [
@@ -474,23 +464,7 @@
     "author": "nimmsel23"
    }
   ],
-  "pulls": [
-   {
-    "number": 80,
-    "title": "deps: bump cross-spawn from 7.0.6 to 7.1.2",
-    "created_at": "2026-12-03T23:15:09Z",
-    "updated_at": "2026-12-03T23:15:23Z",
-    "labels": [
-     "dependencies",
-     "javascript"
-    ],
-    "url": "https://github.com/Vital-OS/journal-dev/pull/80",
-    "author": "dependabot[bot]",
-    "head": "dependabot/npm_and_yarn/cross-spawn-7.1.2",
-    "base": "master",
-    "draft": false
-   }
-  ],
+  "pulls": [],
   "live_sites": [
    "https://habit-vos.web.app",
    "https://journal-vos.web.app",
