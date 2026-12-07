@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-06T15:21:04+00:00",
+  "generated_at": "2026-12-07T16:10:09+00:00",
   "repo": "Vital-OS/journal-dev",
   "meta": {
    "name": "journal-dev",
    "description": "VOS Journal PWA",
    "html_url": "https://github.com/Vital-OS/journal-dev",
-   "pushed_at": "2026-12-06T15:20:41Z",
+   "pushed_at": "2026-12-06T15:21:09Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/journal-dev/"
@@ -148,12 +148,8 @@
   ],
   "activity": [
    {
-    "day": "2026-11-16",
-    "n": 0
-   },
-   {
     "day": "2026-11-17",
-    "n": 2
+    "n": 0
    },
    {
     "day": "2026-11-18",
@@ -230,17 +226,31 @@
    {
     "day": "2026-12-06",
     "n": 4
+   },
+   {
+    "day": "2026-12-07",
+    "n": 0
    }
   ],
   "workflows": [
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "check_run",
+    "event": "schedule",
     "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-06T15:20:46Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47666342193",
+    "conclusion": "success",
+    "created_at": "2026-12-07T13:23:55Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47830111294",
+    "sha": "d0a00cb"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T07:49:41Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47775008330",
     "sha": "d0a00cb"
    },
    {
@@ -257,8 +267,8 @@
     "name": "Live Deploy (Journal master)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-06T15:20:42Z",
     "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47666336383",
     "sha": "d0a00cb"
@@ -267,8 +277,8 @@
     "name": "Check (Journal)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-06T15:20:42Z",
     "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47666336296",
     "sha": "d0a00cb"
@@ -292,16 +302,6 @@
     "created_at": "2026-12-06T15:19:23Z",
     "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47666193113",
     "sha": "3da50a8"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T08:42:52Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47629299371",
-    "sha": "cd1249b"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -341,26 +341,6 @@
     "conclusion": "startup_failure",
     "created_at": "2026-12-04T21:06:04Z",
     "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47425225778",
-    "sha": "2f2b6ca"
-   },
-   {
-    "name": "Preview (Journal dev)",
-    "branch": "codex/eld-168-journal-hot-terminal",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-04T21:04:52Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47425019128",
-    "sha": "2f2b6ca"
-   },
-   {
-    "name": "Check (Journal)",
-    "branch": "codex/eld-168-journal-hot-terminal",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-04T21:04:52Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47425018988",
     "sha": "2f2b6ca"
    }
   ],
@@ -524,7 +504,11 @@
   "ai": null,
   "ai_at": null
  },
- "inventory": {},
+ "inventory": {
+  "status": "failed",
+  "attempted_at": "2026-12-07T16:10:17Z",
+  "source_sha": "d0a00cb"
+ },
  "product": [],
  "view_audits": []
 }
