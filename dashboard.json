@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-07T16:10:09+00:00",
+  "generated_at": "2026-12-08T07:48:45+00:00",
   "repo": "Vital-OS/journal-dev",
   "meta": {
    "name": "journal-dev",
    "description": "VOS Journal PWA",
    "html_url": "https://github.com/Vital-OS/journal-dev",
-   "pushed_at": "2026-12-06T15:21:09Z",
+   "pushed_at": "2026-12-08T07:48:23Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/journal-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "d0a00cb 2026-12-06T15:20:39Z"
+   "master_head": "006f9a8 2026-12-08T07:48:22Z"
   },
   "work": {
    "branch": "master",
-   "sha": "d0a00cbd11e28b4a03c0658225ebb7836dbef4b3"
+   "sha": "006f9a8df97389fa86b470c7d167ea039a0bd188"
   },
   "commits": [
+   {
+    "sha": "006f9a8",
+    "date": "2026-12-08T07:48:22Z",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "fix(org-bot): cursor/ als Agenten-Branch erkennen (#95)"
+   },
    {
     "sha": "d0a00cb",
     "date": "2026-12-06T15:20:39Z",
@@ -138,19 +144,9 @@
     "date": "2026-11-29T22:18:12Z",
     "author": "dependabot[bot]",
     "subject": "ci: bump the actions group with 2 updates (#70)"
-   },
-   {
-    "sha": "97215a3",
-    "date": "2026-11-29T17:17:47+01:00",
-    "author": "Alpha",
-    "subject": "chore(deploy): npm run firebase deploys all hosting targets"
    }
   ],
   "activity": [
-   {
-    "day": "2026-11-17",
-    "n": 0
-   },
    {
     "day": "2026-11-18",
     "n": 0
@@ -230,18 +226,62 @@
    {
     "day": "2026-12-07",
     "n": 0
+   },
+   {
+    "day": "2026-12-08",
+    "n": 1
    }
   ],
   "workflows": [
    {
     "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "schedule",
+    "branch": "codex/org-bot-cursor-prefix",
+    "event": "pull_request_target",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-07T13:23:55Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47830111294",
+    "created_at": "2026-12-08T07:48:28Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/48013821523",
+    "sha": "4260a22"
+   },
+   {
+    "name": "Check (Journal)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-08T07:48:25Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/48013813349",
+    "sha": "006f9a8"
+   },
+   {
+    "name": "Live Deploy (Journal master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-08T07:48:25Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/48013813320",
+    "sha": "006f9a8"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-08T07:48:04Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/48013764184",
     "sha": "d0a00cb"
+   },
+   {
+    "name": "Check (Journal)",
+    "branch": "codex/org-bot-cursor-prefix",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-08T07:47:25Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/48013672189",
+    "sha": "4260a22"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
@@ -249,8 +289,8 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-07T07:49:41Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47775008330",
+    "created_at": "2026-12-08T07:32:34Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/48011517405",
     "sha": "d0a00cb"
    },
    {
@@ -262,26 +302,6 @@
     "created_at": "2026-12-06T15:20:45Z",
     "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47666341393",
     "sha": "3da50a8"
-   },
-   {
-    "name": "Live Deploy (Journal master)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T15:20:42Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47666336383",
-    "sha": "d0a00cb"
-   },
-   {
-    "name": "Check (Journal)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T15:20:42Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47666336296",
-    "sha": "d0a00cb"
    },
    {
     "name": "Check (Journal)",
@@ -332,16 +352,6 @@
     "created_at": "2026-12-05T13:42:22Z",
     "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47526449096",
     "sha": "8e650d1"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/eld-168-journal-hot-terminal",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-04T21:06:04Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/47425225778",
-    "sha": "2f2b6ca"
    }
   ],
   "issues": [
