@@ -110,3 +110,9 @@ Verbindlich fuer alle Agenten (Vibe, Claude, Codex, Gemini) in Org-Kontexten
 ## Optionaler Clarity-Modus (2026-11-28)
 
 [CLARITY-SWITCH.md](CLARITY-SWITCH.md) beschreibt das optionale JournalV2-Feature, Originaltext-/Retry-Persistenz und den separaten Tracker-Opt-in. Der private Standardaufruf bleibt strukturiert; Produkt-Observe aktiviert Clarity in der Meta-Shell. Keine zweite View im Meta-Repo kopieren. Gesamtbericht: ~/vitalos/docs/ARBEITSSTAND-2026-11-28.md.
+
+## Commit-Nachrichten für das VOS-Changelog
+
+- Formuliere den Titel so, dass Nutzer die sichtbare Änderung ohne Commit-Diff verstehen. Nenne die betroffene Ansicht oder Aktion und das konkrete Ergebnis, etwa `fix(workout): Trainingsentwurf nach Reload wiederherstellen`.
+- Verwende `feat` für neue Funktionen und `fix` für Fehlerkorrekturen. Kennzeichne reine Technik- oder Doku-Änderungen entsprechend, damit sie aus dem Changelog herausgefiltert werden können.
+- Prüfe bei einem Squash den endgültigen Commit-Titel auf `master`. Der Changelog übernimmt die Titel der dort veröffentlichten Änderungen.
