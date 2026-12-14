@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-13T19:28:08+00:00",
+  "generated_at": "2026-12-14T21:30:52+00:00",
   "repo": "Vital-OS/journal-dev",
   "meta": {
    "name": "journal-dev",
    "description": "VOS Journal PWA",
    "html_url": "https://github.com/Vital-OS/journal-dev",
-   "pushed_at": "2026-12-12T20:02:28Z",
+   "pushed_at": "2026-12-13T19:28:14Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/journal-dev/"
@@ -148,12 +148,8 @@
   ],
   "activity": [
    {
-    "day": "2026-11-23",
-    "n": 0
-   },
-   {
     "day": "2026-11-24",
-    "n": 8
+    "n": 0
    },
    {
     "day": "2026-11-25",
@@ -230,27 +226,31 @@
    {
     "day": "2026-12-13",
     "n": 0
+   },
+   {
+    "day": "2026-12-14",
+    "n": 0
    }
   ],
   "workflows": [
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-13T14:57:23Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/49124605094",
-    "sha": "006f9a8"
-   },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-13T07:33:47Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/49082438247",
+    "created_at": "2026-12-14T10:44:10Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/49268058495",
+    "sha": "006f9a8"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-14T05:33:24Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/49220290296",
     "sha": "006f9a8"
    },
    {
@@ -468,8 +468,8 @@
  },
  "inventory": {
   "status": "failed",
-  "attempted_at": "2026-12-07T16:10:17Z",
-  "source_sha": "d0a00cb"
+  "attempted_at": "2026-12-14T21:30:58Z",
+  "source_sha": "006f9a8"
  },
  "product": [],
  "view_audits": []
