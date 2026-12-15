@@ -196,16 +196,19 @@ module.exports = defineConfig(async ({ mode }) => {
     },
     server: {
       host: "127.0.0.1",
-      port: 9001,
+      port: 5173,
+      strictPort: true,
       hmr: {
         host: "127.0.0.1",
-        port: 9001,
+        port: 5173,
+        clientPort: 5173,
+        protocol: "ws",
       },
       proxy: {
-        "/nutrition": "http://127.0.0.1:9000",
-        "/supplements": "http://127.0.0.1:9000",
-        "/fuel": "http://127.0.0.1:9000",
-        "/health": "http://127.0.0.1:9000",
+        "/nutrition": { target: "http://127.0.0.1:9150", rewrite: (p) => "/api/fuel" + p },
+        "/supplements": { target: "http://127.0.0.1:9150", rewrite: (p) => "/api/fuel" + p },
+        "/fuel": "http://127.0.0.1:9150",
+        "/health": "http://127.0.0.1:9150",
         // Door Framework (aos/door):
         // - Potential/Hot List → aos server :7001, kanonischer Bridge-Endpoint
         //   /api/hotlist (server/routers/hotlist.py), Taskwarrior-SOT.
@@ -218,7 +221,7 @@ module.exports = defineConfig(async ({ mode }) => {
         "/api/hotlist": "http://127.0.0.1:7001",
         "/api/hot": "http://127.0.0.1:7001",
         "/api/door": "http://127.0.0.1:6400",
-        "/api": "http://127.0.0.1:9080",
+        "/api": "http://127.0.0.1:9150",
       },
     },
   };

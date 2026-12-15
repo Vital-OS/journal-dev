@@ -11,7 +11,7 @@
   },
   "description": "Journal VOS — Journal + Habit PWA auf fuel-dev Shell (Firestore via fitness-aos)",
   "scripts": {
-    "dev": "VITE_APP_MODE=client vite --config vite.config.cjs",
+    "dev": "VITE_APP_MODE=client vite --config vite.config.cjs --host 127.0.0.1 --strictPort",
     "build": "VITE_APP_MODE=client vite build --config vite.config.cjs && node scripts/fix-vite-preload-markers.mjs dist-firebase",
     "preview": "vite preview --config vite.config.cjs",
     "build:firebase": "VITE_APP_MODE=client vite build --mode firebase --config vite.config.cjs && node scripts/fix-vite-preload-markers.mjs dist-firebase",
