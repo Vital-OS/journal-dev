@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-16T23:42:07+00:00",
+  "generated_at": "2026-12-17T02:50:34+00:00",
   "repo": "Vital-OS/journal-dev",
   "meta": {
    "name": "journal-dev",
    "description": "VOS Journal PWA",
    "html_url": "https://github.com/Vital-OS/journal-dev",
-   "pushed_at": "2026-12-16T23:41:45Z",
+   "pushed_at": "2026-12-17T02:50:17Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/journal-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "f92083a 2026-12-15T14:52:51+01:00"
+   "master_head": "2f560df 2026-12-17T02:50:14Z"
   },
   "work": {
    "branch": "master",
-   "sha": "f92083aeb59641508757c8919aa67c3b6458cd19"
+   "sha": "2f560dfd1f4b4786b16c201f5039247705671ad8"
   },
   "commits": [
+   {
+    "sha": "2f560df",
+    "date": "2026-12-17T02:50:14Z",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps-dev): bump vite from 8.3.6 to 8.3.7 in /apps/habits (#96)"
+   },
    {
     "sha": "f92083a",
     "date": "2026-12-15T14:52:51+01:00",
@@ -138,19 +144,9 @@
     "date": "2026-11-30T21:42:53Z",
     "author": "nimmsel23",
     "subject": "ci: trunk-basiert auf master, Org-Bot-Vorlage verteilen (#74)"
-   },
-   {
-    "sha": "0f13495",
-    "date": "2026-11-30T03:15:14+01:00",
-    "author": "nimmsel23",
-    "subject": "promote: dev nach master (#72)"
    }
   ],
   "activity": [
-   {
-    "day": "2026-11-26",
-    "n": 0
-   },
    {
     "day": "2026-11-27",
     "n": 0
@@ -230,18 +226,32 @@
    {
     "day": "2026-12-16",
     "n": 0
+   },
+   {
+    "day": "2026-12-17",
+    "n": 1
    }
   ],
   "workflows": [
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/npm_and_yarn/apps/habits/vite-8.3.7",
+    "event": "pull_request_target",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-17T02:50:22Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/49962608815",
+    "sha": "6f80dfc"
+   },
    {
     "name": "Check (Journal)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-16T23:41:48Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/49934085630",
-    "sha": "f92083a"
+    "created_at": "2026-12-17T02:50:18Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/49962600365",
+    "sha": "2f560df"
    },
    {
     "name": "Live Deploy (Journal master)",
@@ -249,9 +259,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-16T23:41:48Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/49934085525",
-    "sha": "f92083a"
+    "created_at": "2026-12-17T02:50:18Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/49962600351",
+    "sha": "2f560df"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -259,9 +269,9 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-16T22:38:00Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/49922822100",
-    "sha": "006f9a8"
+    "created_at": "2026-12-17T02:50:02Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/49962561582",
+    "sha": "f92083a"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
@@ -269,9 +279,19 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-16T18:50:01Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/49876687273",
-    "sha": "006f9a8"
+    "created_at": "2026-12-17T00:51:31Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/49945279110",
+    "sha": "f92083a"
+   },
+   {
+    "name": "Check (Journal)",
+    "branch": "dependabot/npm_and_yarn/apps/habits/vite-8.3.7",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-16T23:42:57Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/49934278738",
+    "sha": "6f80dfc"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
