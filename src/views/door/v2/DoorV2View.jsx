@@ -57,7 +57,7 @@ export default function DoorV2View({ user, mode = "potential", onModeChange = ()
   const hasLocal = isG && hasLocalData();
   const isT = source === "taskwarrior";
   const [tcCfg, setTcCfg] = useState(undefined); // undefined = lädt, null = nicht eingerichtet
-  const [form, setForm] = useState({ url: "", clientId: "", secret: "" });
+  const [form, setForm] = useState({ url: tc.taskServer, clientId: "", secret: "" });
   const [tcBusy, setTcBusy] = useState(false);
   const [tcInfo, setTcInfo] = useState("");
   useEffect(() => { if (isT) tc.getConfig().then((c) => setTcCfg(c || null)); }, [isT]);
@@ -67,7 +67,7 @@ export default function DoorV2View({ user, mode = "potential", onModeChange = ()
     catch (e) { setGerr({ "tc-body": "Antwort des Sync-Servers brach ab oder war nicht lesbar (Netz/Proxy).", "tc-format": "Unerwartetes Datenformat vom Sync-Server.", "tc-decrypt": "Entschlüsselung fehlgeschlagen – Client-ID oder Secret falsch.", "tc-network": "Sync-Server nicht erreichbar (offline, CORS oder Proxy)." }[e?.message] || e?.message || "Sync fehlgeschlagen"); }
     setTcBusy(false);
   };
-  const tcSave = (e) => { e.preventDefault(); tcRun(async () => { setTcCfg(await tc.saveConfig(form)); await tc.sync(); setForm({ url: "", clientId: "", secret: "" }); }); };
+  const tcSave = (e) => { e.preventDefault(); tcRun(async () => { setTcCfg(await tc.saveConfig(form)); await tc.sync(); setForm({ url: tc.taskServer, clientId: "", secret: "" }); }); };
   const tcSync = () => tcRun(async () => { await tc.sync(); setTcInfo(new Date().toLocaleTimeString("de-AT", { hour: "2-digit", minute: "2-digit" })); });
   const uid = user?.uid ?? null;
   const current = PANELS[mode] ? mode : "potential";

@@ -51,8 +51,8 @@ browserseitigen Sync-Clients; der CORS-Proxy gehört zu `~/dev/backend/`. Die Cl
 vos-journal (+ /mini/*) / Legacy-Redirects / vitalos.web.app
         │  Browser-Clients: src/lib/door/taskchampion.js, src/lib/door/taskwarrior.door.js
         ▼
-https://ideapad.tail7a15d6.ts.net/   ← Tailscale-Funnel-Root (internetöffentlich)
-        │  tailscale serve → 127.0.0.1:53590
+https://ideapad.tail7a15d6.ts.net/task   ← öffentlicher Funnel :443
+        │  tailscale funnel → 127.0.0.1:53590
         ▼
 tc-cors-proxy.service → ../backend/scripts/tc-cors-proxy.mjs (:53590, ergänzt nur CORS-Header)
         ▼
@@ -68,9 +68,7 @@ Regeln:
   (`sync.encryption_secret`, client_id). Die Whitelist ist **keine**
   Zugangskontrolle — Nicht-Browser-Clients (task CLI, Claw Warrior) laufen
   ohne Origin durch.
-- Der Funnel-**Root** gehört dem Sync. Andere Dienste (z.B. Coach-Pfade
-  `/fitness`, `/6pack`, `/6pack-apk`) bekommen eigene `tailscale serve`-Pfade
-  und niemals den Root.
+- TaskChampion nutzt ausschließlich `/task` am Funnel :443. Root und Serve :8443 separat belassen.
 - Ausführliche Beschreibung: `JOURNAL-V2.md` (Abschnitt Taskwarrior-Sync bzw.
   Door v2 · Sync). Übergeordnete Netz-/Funnel-Sicht: `~/COACH.md` (Abschnitt
   „Coach-API-Dienst").

@@ -6,7 +6,7 @@ const ERR = { "tc-body": "Antwort des Sync-Servers brach ab oder war nicht lesba
 export const tcError = (e) => ERR[e?.message] || e?.message || "Sync fehlgeschlagen";
 
 export default function TcSetup({ onDone }) {
-  const [form, setForm] = useState({ url: "", clientId: "", secret: "" });
+  const [form, setForm] = useState({ url: tc.taskServer, clientId: "", secret: "" });
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const submit = async (e) => {

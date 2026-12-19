@@ -49,6 +49,13 @@ const lsPut = (v) => { try { v ? localStorage.setItem(LS_KEY, JSON.stringify(v))
 const persist = () => { try { navigator.storage?.persist?.(); } catch { /* optional */ } };
 // Wahrheit pro Nutzer: Firestore journal/{uid}/settings/taskchampion – gilt für alle Apps/Geräte
 // (jede App hat eigene Origin und damit eigenen Browser-Speicher). Beim ersten Zugriff ohne lokale Config geholt.
+const legacyRoot = "https://ideapad.tail7a15d6.ts.net";
+export const taskServer = legacyRoot + "/task";
+const serverUrl = (url) => {
+  const base = String(url).trim().replace(/\/+$/, "");
+  return base === legacyRoot ? taskServer : base;
+};
+const currentConfig = (cfg) => cfg && ({ ...cfg, url: serverUrl(cfg.url) });
 const validCfg = (c) => c && c.url && c.clientId && c.secret;
 const userRef = async () => {
   if (!auth) return null;
@@ -63,7 +70,7 @@ let remoteTried = false;
 export const getConfig = async () => {
   let cfg;
   try { cfg = await get("config"); } catch { cfg = null; }
-  if (cfg) { if (!lsGet()) lsPut(cfg); return cfg; }
+  if (cfg) { if (!lsGet()) lsPut(cfg); return currentConfig(cfg); }
   cfg = lsGet();
   if (!cfg && !remoteTried) {
     remoteTried = true;
@@ -72,10 +79,10 @@ export const getConfig = async () => {
     else lsPut(cfg);
   }
   if (cfg) { try { await put("config", cfg); } catch { /* nur Spiegel verfügbar */ } }
-  return cfg || undefined;
+  return currentConfig(cfg) || undefined;
 };
 export const saveConfig = async ({ url, clientId, secret }) => {
-  const cfg = { url: String(url).trim().replace(/\/+$/, ""), clientId: String(clientId).trim().toLowerCase(), secret: String(secret) };
+  const cfg = { url: serverUrl(url), clientId: String(clientId).trim().toLowerCase(), secret: String(secret) };
   if (!/^https?:\/\//.test(cfg.url)) throw new Error("Server-URL muss mit https:// beginnen");
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(cfg.clientId)) throw new Error("Client-ID ist keine UUID");
   if (!cfg.secret) throw new Error("Secret fehlt");
