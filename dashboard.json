@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-20T10:23:06+00:00",
+  "generated_at": "2026-12-21T12:17:18+00:00",
   "repo": "Vital-OS/journal-dev",
   "meta": {
    "name": "journal-dev",
    "description": "VOS Journal PWA",
    "html_url": "https://github.com/Vital-OS/journal-dev",
-   "pushed_at": "2026-12-19T11:17:43Z",
+   "pushed_at": "2026-12-20T10:23:11Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/journal-dev/"
@@ -148,12 +148,8 @@
   ],
   "activity": [
    {
-    "day": "2026-11-30",
-    "n": 2
-   },
-   {
     "day": "2026-12-01",
-    "n": 5
+    "n": 3
    },
    {
     "day": "2026-12-02",
@@ -230,6 +226,10 @@
    {
     "day": "2026-12-20",
     "n": 0
+   },
+   {
+    "day": "2026-12-21",
+    "n": 0
    }
   ],
   "workflows": [
@@ -239,8 +239,8 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-20T08:44:57Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/50603493578",
+    "created_at": "2026-12-21T08:52:48Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/50764170512",
     "sha": "ea07ae7"
    },
    {
@@ -249,8 +249,8 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-20T06:03:15Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/50589033618",
+    "created_at": "2026-12-21T06:09:09Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/50740640885",
     "sha": "ea07ae7"
    },
    {
@@ -438,8 +438,8 @@
  },
  "inventory": {
   "status": "failed",
-  "attempted_at": "2026-12-14T21:30:58Z",
-  "source_sha": "006f9a8"
+  "attempted_at": "2026-12-21T12:17:24Z",
+  "source_sha": "ea07ae7"
  },
  "product": [],
  "view_audits": []
