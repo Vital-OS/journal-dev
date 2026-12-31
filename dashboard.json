@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-30T12:13:19+00:00",
+  "generated_at": "2026-12-31T12:41:23+00:00",
   "repo": "Vital-OS/journal-dev",
   "meta": {
    "name": "journal-dev",
    "description": "VOS Journal PWA",
    "html_url": "https://github.com/Vital-OS/journal-dev",
-   "pushed_at": "2026-12-29T13:00:21Z",
+   "pushed_at": "2026-12-30T13:16:17Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/journal-dev/"
@@ -148,10 +148,6 @@
   ],
   "activity": [
    {
-    "day": "2026-12-10",
-    "n": 0
-   },
-   {
     "day": "2026-12-11",
     "n": 0
    },
@@ -230,28 +226,62 @@
    {
     "day": "2026-12-30",
     "n": 0
+   },
+   {
+    "day": "2026-12-31",
+    "n": 0
    }
   ],
   "workflows": [
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-30T11:18:48Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/52739010732",
-    "sha": "ea07ae7"
-   },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
     "branch": "master",
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-30T07:05:55Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/52700033036",
+    "created_at": "2026-12-31T09:13:48Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/52937684746",
     "sha": "ea07ae7"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-31T06:19:48Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/52914941174",
+    "sha": "ea07ae7"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/npm_and_yarn/minimatch-11.0.30",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-30T13:16:23Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/52757854675",
+    "sha": "9cd0de3"
+   },
+   {
+    "name": "Preview (Journal dev)",
+    "branch": "dependabot/npm_and_yarn/minimatch-11.0.30",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-30T13:16:23Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/52757854247",
+    "sha": "9cd0de3"
+   },
+   {
+    "name": "Check (Journal)",
+    "branch": "dependabot/npm_and_yarn/minimatch-11.0.30",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-30T13:16:23Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/52757854246",
+    "sha": "9cd0de3"
    }
   ],
   "issues": [
@@ -373,7 +403,23 @@
     "author": "nimmsel23"
    }
   ],
-  "pulls": [],
+  "pulls": [
+   {
+    "number": 97,
+    "title": "deps: bump minimatch from 11.0.10 to 11.0.30",
+    "created_at": "2026-12-30T13:16:18Z",
+    "updated_at": "2026-12-30T13:16:19Z",
+    "labels": [
+     "dependencies",
+     "javascript"
+    ],
+    "url": "https://github.com/Vital-OS/journal-dev/pull/97",
+    "author": "dependabot[bot]",
+    "head": "dependabot/npm_and_yarn/minimatch-11.0.30",
+    "base": "master",
+    "draft": false
+   }
+  ],
   "live_sites": [
    "https://habit-vos.web.app",
    "https://journal-vos.web.app",
