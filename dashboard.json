@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-31T12:41:23+00:00",
+  "generated_at": "2027-01-01T13:09:06+00:00",
   "repo": "Vital-OS/journal-dev",
   "meta": {
    "name": "journal-dev",
    "description": "VOS Journal PWA",
    "html_url": "https://github.com/Vital-OS/journal-dev",
-   "pushed_at": "2026-12-30T13:16:17Z",
+   "pushed_at": "2026-12-31T14:50:44Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/journal-dev/"
@@ -148,10 +148,6 @@
   ],
   "activity": [
    {
-    "day": "2026-12-11",
-    "n": 0
-   },
-   {
     "day": "2026-12-12",
     "n": 0
    },
@@ -230,6 +226,10 @@
    {
     "day": "2026-12-31",
     "n": 0
+   },
+   {
+    "day": "2027-01-01",
+    "n": 0
    }
   ],
   "workflows": [
@@ -239,8 +239,8 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-31T09:13:48Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/52937684746",
+    "created_at": "2027-01-01T12:32:26Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/53138905571",
     "sha": "ea07ae7"
    },
    {
@@ -249,9 +249,39 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-31T06:19:48Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/52914941174",
+    "created_at": "2027-01-01T09:46:15Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/53121255685",
     "sha": "ea07ae7"
+   },
+   {
+    "name": "Preview (Journal dev)",
+    "branch": "dependabot/npm_and_yarn/glob-14.0.9",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-31T14:50:49Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/52985107298",
+    "sha": "a419a7b"
+   },
+   {
+    "name": "Check (Journal)",
+    "branch": "dependabot/npm_and_yarn/glob-14.0.9",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-31T14:50:49Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/52985107211",
+    "sha": "a419a7b"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/npm_and_yarn/glob-14.0.9",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-31T14:50:48Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/52985105473",
+    "sha": "a419a7b"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -285,6 +315,15 @@
    }
   ],
   "issues": [
+   {
+    "number": 99,
+    "title": "Mehrnutzer-Sync für TaskChampion: alle Wege parallel, Zugangsdaten per Provisionierung",
+    "created_at": "2026-12-31T17:40:34Z",
+    "updated_at": "2026-12-31T18:35:00Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/journal-dev/issues/99",
+    "author": "nimmdaniel"
+   },
    {
     "number": 93,
     "title": "Impeccable init: PRODUCT.md für Journal erstellen",
@@ -404,6 +443,21 @@
    }
   ],
   "pulls": [
+   {
+    "number": 98,
+    "title": "deps: bump glob from 14.0.7 to 14.0.9",
+    "created_at": "2026-12-31T14:50:44Z",
+    "updated_at": "2026-12-31T14:50:45Z",
+    "labels": [
+     "dependencies",
+     "javascript"
+    ],
+    "url": "https://github.com/Vital-OS/journal-dev/pull/98",
+    "author": "dependabot[bot]",
+    "head": "dependabot/npm_and_yarn/glob-14.0.9",
+    "base": "master",
+    "draft": false
+   },
    {
     "number": 97,
     "title": "deps: bump minimatch from 11.0.10 to 11.0.30",
