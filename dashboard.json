@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2027-01-01T13:09:06+00:00",
+  "generated_at": "2027-01-02T11:43:53+00:00",
   "repo": "Vital-OS/journal-dev",
   "meta": {
    "name": "journal-dev",
    "description": "VOS Journal PWA",
    "html_url": "https://github.com/Vital-OS/journal-dev",
-   "pushed_at": "2026-12-31T14:50:44Z",
+   "pushed_at": "2027-01-01T13:09:10Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/journal-dev/"
@@ -148,10 +148,6 @@
   ],
   "activity": [
    {
-    "day": "2026-12-12",
-    "n": 0
-   },
-   {
     "day": "2026-12-13",
     "n": 0
    },
@@ -230,27 +226,31 @@
    {
     "day": "2027-01-01",
     "n": 0
+   },
+   {
+    "day": "2027-01-02",
+    "n": 0
    }
   ],
   "workflows": [
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2027-01-01T12:32:26Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/53138905571",
-    "sha": "ea07ae7"
-   },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2027-01-01T09:46:15Z",
-    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/53121255685",
+    "created_at": "2027-01-02T10:51:38Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/53287104959",
+    "sha": "ea07ae7"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2027-01-02T08:21:22Z",
+    "url": "https://github.com/Vital-OS/journal-dev/actions/runs/53271576408",
     "sha": "ea07ae7"
    },
    {
